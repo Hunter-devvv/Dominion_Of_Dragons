@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 1509839420987753901}
   m_Layer: 0
   m_Name: camp
-  m_TagString: Untagged
+  m_TagString: camp
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

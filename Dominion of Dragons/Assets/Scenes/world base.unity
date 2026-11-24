@@ -2721,7 +2721,7 @@ Transform:
   m_GameObject: {fileID: 1555954892}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 428, y: 19.99999, z: 254}
+  m_LocalPosition: {x: 114.9, y: 19.99999, z: 89.7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2874,16 +2874,13 @@ MonoBehaviour:
   campX: 0
   campZ: 0
   campY: 0
-  Randomcampx: 0
-  randomcampZ: 0
-  randomcampY: 0
-  limitXmin: 7.1
-  limitXmax: 450
-  limitymin: 206
-  limitymax: 254
+  limitXmin: -31.3
+  limitXmax: 114.9
+  limitzmin: -206
+  limitzmax: 254
   camps: 0
-  campslimit: 5
-  areahight: 2
+  campslimit: 500
+  areahight: 20
 --- !u!4 &1625204556
 Transform:
   m_ObjectHideFlags: 0
@@ -2912,6 +2909,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::hotkeychanging
   hotkey: 6100000062000000630000006400000065000000i
+  hotkeymenu: {fileID: 0}
+  Ob_Settings2: {fileID: 0}
 --- !u!1 &1643312251
 GameObject:
   m_ObjectHideFlags: 0
