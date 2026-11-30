@@ -186951,6 +186951,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1698671548}
   m_LocalEulerAnglesHint: {x: 0, y: 53.797, z: 0}
+--- !u!1 &252220955
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 252220956}
+  m_Layer: 3
+  m_Name: fakepoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &252220956
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 252220955}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 288496587}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &252317735
 GameObject:
   m_ObjectHideFlags: 0
@@ -215429,6 +215460,7 @@ Transform:
   - {fileID: 1329403005}
   - {fileID: 866365201}
   - {fileID: 1150773439}
+  - {fileID: 252220956}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &288496588
@@ -215449,6 +215481,7 @@ MonoBehaviour:
   desiredCampos: 0
   cam: {fileID: 330585545}
   camrotation: {fileID: 1329403005}
+  fake_camRotation: {fileID: 252220956}
   mousescroll: {x: 0, y: 0, z: 0}
   mousescroll2: 0
   meshurer: {fileID: 171343195}
@@ -215457,8 +215490,12 @@ MonoBehaviour:
   oldmousepos: {x: 0, y: 0, z: 0}
   scrollweel: {x: 0, y: 0}
   thingy: 0
+  tilt_started: 0
+  player_movement: {fileID: 0}
   l_cam: {fileID: 1259389011}
   r_cam: {fileID: 2138283940}
+  tilt_turn_camera_ofset_multiplier: 1
+  tilt_cam_rotate_speed: 1
 --- !u!54 &288496589
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -215501,11 +215538,14 @@ MonoBehaviour:
   player: {fileID: 288496589}
   Force: {fileID: 288496592}
   point: {fileID: 1329403005}
+  fakepoint: {fileID: 252220956}
+  move_l: {fileID: 1259389011}
+  move_r: {fileID: 2138283940}
+  Model: {fileID: 867563967}
+  dragon: {fileID: 1150773439}
   momentumDown: 0
   momentumforward: 0
   TOTALMOMENTUM: 0
-  Model: {fileID: 867563967}
-  dragon: {fileID: 1150773439}
   stanima: 100
   MAX_stanima: 100
   tilt: 0
@@ -215513,9 +215553,13 @@ MonoBehaviour:
   fastfly: 0
   fly_l_r_present: 0
   boost: 0
-  move_l: {fileID: 1259389011}
-  move_r: {fileID: 2138283940}
   mode: 119
+  fast_fly_forward_turn_speed_multiplier: 1
+  Left_right_fly_momentum_change_speed_multipler: 1
+  frount_back_fly_momentum_change_speed_multipler: 1
+  fly_slow_down_multiplyer: 1
+  glide_speed_mutiplyer: 0.8
+  tilt_speed_multiplyer: 0
 --- !u!75 &288496592
 ConstantForce:
   m_ObjectHideFlags: 0

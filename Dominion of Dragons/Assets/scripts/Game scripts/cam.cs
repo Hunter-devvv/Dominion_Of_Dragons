@@ -16,6 +16,7 @@ public class CAMERA : MonoBehaviour
     public Camera cam;
 
     public Transform camrotation;
+    public Transform fake_camRotation;
     public Vector3 mousescroll;
     public float mousescroll2;
     public Transform meshurer;
@@ -27,13 +28,30 @@ public class CAMERA : MonoBehaviour
     public Vector2 scrollweel;
     public float thingy;
 
+    public bool tilt_started = false;
+
+    public Movement player_movement;
+
     public Transform l_cam;
 
     public Transform r_cam;
+
+
+    [Header("EDITABLE VAREABLES")]
+
+
+    [Header("set from anywhere between 0.2 and 1")]
+
+    public float tilt_turn_camera_ofset_multiplier = 1;
+
+   [Header("can be any number")]
+
+    public float tilt_cam_rotate_speed = 1;
+
     // Start is called before the first frame update
     void Start()
     {
-     
+        tilt_started = false;
         oldmousepos = Input.mousePosition;
         mousescroll = new Vector3(0, 0, 0);
         desiredCampos = cam.transform.localPosition.z;
@@ -51,6 +69,8 @@ public class CAMERA : MonoBehaviour
         {
             mousescroll = Input.mousePosition - oldmousepos;
 
+
+
             if (camrotation.rotation.eulerAngles.x > 70 && (mousescroll.y*  (-0.3f)  ) > 0 && camrotation.rotation.eulerAngles.x < 100)
              {
                 mousescroll.y = 0;
@@ -66,14 +86,62 @@ public class CAMERA : MonoBehaviour
             mousescroll = new Vector3(0, 0, 0);
         }
 
+    
+            if (Input.GetMouseButton(1))
+            {
 
-        if (Input.GetMouseButton(1))
-        {
 
 
+            if (player_movement.tilt > 10)
+            {
+                tilt_started = true;
+                camrotation.rotation = Quaternion.Euler(camrotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f) + (((player_movement.tilt - 10) * tilt_cam_rotate_speed) * tilt_turn_camera_ofset_multiplier), 0);
+                fake_camRotation.rotation = Quaternion.Euler(fake_camRotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f) + ((player_movement.tilt - 10)*tilt_cam_rotate_speed) , 0);
 
-            camrotation.rotation = Quaternion.Euler(camrotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f), 0);
-        }
+            }
+            else if (player_movement.tilt < (-10))
+            {
+                tilt_started = true;
+                camrotation.rotation = Quaternion.Euler(camrotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f) + (((player_movement.tilt + 10) * tilt_cam_rotate_speed) * tilt_turn_camera_ofset_multiplier), 0);
+                fake_camRotation.rotation = Quaternion.Euler(fake_camRotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f) + ((player_movement.tilt + 10) * tilt_cam_rotate_speed), 0);
+            }
+            else
+            {
+             
+                if (tilt_started == false)
+                {
+                    camrotation.rotation = Quaternion.Euler(camrotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f), 0);
+                    fake_camRotation.rotation = camrotation.rotation;
+                }
+                else
+                {
+                    fake_camRotation.rotation = Quaternion.Euler(fake_camRotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), fake_camRotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f), 0);
+
+                    float camroation_Y_Current = camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f);
+                    float Fake_camroation_Y_Current = fake_camRotation.rotation.eulerAngles.y ;
+
+                    float cam_dif = Fake_camroation_Y_Current - camroation_Y_Current;
+
+                    
+
+
+                    camrotation.rotation = Quaternion.Euler(fake_camRotation.rotation.eulerAngles.x, camroation_Y_Current+(cam_dif*Time.deltaTime), 0);
+
+                    camroation_Y_Current = camrotation.rotation.eulerAngles.y;
+                    Fake_camroation_Y_Current = fake_camRotation.rotation.eulerAngles.y;
+                    cam_dif = Mathf.Abs(Fake_camroation_Y_Current - camroation_Y_Current);
+
+                    if (cam_dif <= 0.1f)
+                    {
+                        tilt_started = false;
+                    }
+
+                }
+            }
+
+            
+            }
+        
         if (mousescroll2 < 0)
         {
             if (cam.transform.localPosition.z >= -35)
