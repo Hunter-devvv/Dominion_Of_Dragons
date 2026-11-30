@@ -2,16 +2,16 @@ using UnityEngine;
 
 public class destroyscript : MonoBehaviour
 {
-    GameObject currentobj;
-    void start()
+    static GameObject curobj;
+    void Start()
     {
-        currentobj = gameObject;
+        curobj = gameObject;
     }
-    void fixedUpdate()
+    void OnCollisionEnter(Collision collision)
     {
-        //if (Collision.currentobj.CompareTag(""))
+        if (collision.gameObject.CompareTag("camp") || collision.gameObject.CompareTag("city"))
         {
-
+            //code
         }
     }
 }
