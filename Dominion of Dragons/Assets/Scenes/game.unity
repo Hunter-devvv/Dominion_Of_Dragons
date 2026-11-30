@@ -215491,7 +215491,7 @@ MonoBehaviour:
   scrollweel: {x: 0, y: 0}
   thingy: 0
   tilt_started: 0
-  player_movement: {fileID: 0}
+  player_movement: {fileID: 288496591}
   l_cam: {fileID: 1259389011}
   r_cam: {fileID: 2138283940}
   tilt_turn_camera_ofset_multiplier: 1
@@ -215559,7 +215559,7 @@ MonoBehaviour:
   frount_back_fly_momentum_change_speed_multipler: 1
   fly_slow_down_multiplyer: 1
   glide_speed_mutiplyer: 0.8
-  tilt_speed_multiplyer: 0
+  tilt_speed_multiplyer: 1
 --- !u!75 &288496592
 ConstantForce:
   m_ObjectHideFlags: 0
