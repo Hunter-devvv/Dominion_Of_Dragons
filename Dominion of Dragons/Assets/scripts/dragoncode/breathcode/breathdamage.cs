@@ -5,13 +5,20 @@ using UnityEngine;
 
 public class breathdamage : MonoBehaviour
 {
+    
     public ParticleSystem ps;
-    //private helth_current helth_current;
+    public NewMonoBehaviourScript Enemyscript;
+
+    private void Start()
+    {
+        Debug.Log("Meow");
+    }
+
     private void OnParticleCollision(GameObject other)
     {
-        if (other.CompareTag("humans"))
+        if (other.CompareTag("enemy"))
         {
-
+            Enemyscript.helth_current = Enemyscript.helth_current - 10;
         }
     }
 }
