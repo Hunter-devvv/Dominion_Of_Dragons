@@ -388,7 +388,7 @@ GameObject:
   - component: {fileID: 106933137}
   m_Layer: 0
   m_Name: Cylinder (1)
-  m_TagString: Untagged
+  m_TagString: city
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -905,7 +905,7 @@ GameObject:
   - component: {fileID: 472111986}
   m_Layer: 0
   m_Name: Cylinder
-  m_TagString: Untagged
+  m_TagString: city
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1019,7 +1019,7 @@ GameObject:
   - component: {fileID: 488232283}
   m_Layer: 0
   m_Name: Cylinder
-  m_TagString: Untagged
+  m_TagString: city
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1245,7 +1245,7 @@ GameObject:
   - component: {fileID: 590443300}
   m_Layer: 0
   m_Name: Cylinder (1)
-  m_TagString: Untagged
+  m_TagString: city
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1777,9 +1777,109 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -8408318763185260096, guid: 1fb0e6890a8604b4f9fbb8fb60446431, type: 3}
+      propertyPath: m_TagString
+      value: city
+      objectReference: {fileID: 0}
+    - target: {fileID: -8391222552659086748, guid: 1fb0e6890a8604b4f9fbb8fb60446431, type: 3}
+      propertyPath: m_TagString
+      value: city
+      objectReference: {fileID: 0}
+    - target: {fileID: -6841237432568603939, guid: 1fb0e6890a8604b4f9fbb8fb60446431, type: 3}
+      propertyPath: m_TagString
+      value: city
+      objectReference: {fileID: 0}
+    - target: {fileID: -6733177361254619370, guid: 1fb0e6890a8604b4f9fbb8fb60446431, type: 3}
+      propertyPath: m_TagString
+      value: city
+      objectReference: {fileID: 0}
+    - target: {fileID: -6290698631262484530, guid: 1fb0e6890a8604b4f9fbb8fb60446431, type: 3}
+      propertyPath: m_TagString
+      value: city
+      objectReference: {fileID: 0}
+    - target: {fileID: -5568371526223589888, guid: 1fb0e6890a8604b4f9fbb8fb60446431, type: 3}
+      propertyPath: m_TagString
+      value: city
+      objectReference: {fileID: 0}
+    - target: {fileID: -3292142108944278809, guid: 1fb0e6890a8604b4f9fbb8fb60446431, type: 3}
+      propertyPath: m_TagString
+      value: city
+      objectReference: {fileID: 0}
+    - target: {fileID: -2486696961713762135, guid: 1fb0e6890a8604b4f9fbb8fb60446431, type: 3}
+      propertyPath: m_TagString
+      value: city
+      objectReference: {fileID: 0}
+    - target: {fileID: -2462578333869935164, guid: 1fb0e6890a8604b4f9fbb8fb60446431, type: 3}
+      propertyPath: m_TagString
+      value: city
+      objectReference: {fileID: 0}
+    - target: {fileID: -1018664272722485354, guid: 1fb0e6890a8604b4f9fbb8fb60446431, type: 3}
+      propertyPath: m_TagString
+      value: city
+      objectReference: {fileID: 0}
+    - target: {fileID: -842178258022670068, guid: 1fb0e6890a8604b4f9fbb8fb60446431, type: 3}
+      propertyPath: m_TagString
+      value: city
+      objectReference: {fileID: 0}
+    - target: {fileID: -652209905907201759, guid: 1fb0e6890a8604b4f9fbb8fb60446431, type: 3}
+      propertyPath: m_TagString
+      value: city
+      objectReference: {fileID: 0}
+    - target: {fileID: 631958232286351609, guid: 1fb0e6890a8604b4f9fbb8fb60446431, type: 3}
+      propertyPath: m_TagString
+      value: city
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 1fb0e6890a8604b4f9fbb8fb60446431, type: 3}
       propertyPath: m_Name
       value: citytemp
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 1fb0e6890a8604b4f9fbb8fb60446431, type: 3}
+      propertyPath: m_TagString
+      value: city
+      objectReference: {fileID: 0}
+    - target: {fileID: 1254238592755688731, guid: 1fb0e6890a8604b4f9fbb8fb60446431, type: 3}
+      propertyPath: m_TagString
+      value: city
+      objectReference: {fileID: 0}
+    - target: {fileID: 2065711461434833007, guid: 1fb0e6890a8604b4f9fbb8fb60446431, type: 3}
+      propertyPath: m_TagString
+      value: city
+      objectReference: {fileID: 0}
+    - target: {fileID: 3510223478688040871, guid: 1fb0e6890a8604b4f9fbb8fb60446431, type: 3}
+      propertyPath: m_TagString
+      value: city
+      objectReference: {fileID: 0}
+    - target: {fileID: 4202565940556707982, guid: 1fb0e6890a8604b4f9fbb8fb60446431, type: 3}
+      propertyPath: m_TagString
+      value: city
+      objectReference: {fileID: 0}
+    - target: {fileID: 4311603452123971688, guid: 1fb0e6890a8604b4f9fbb8fb60446431, type: 3}
+      propertyPath: m_TagString
+      value: city
+      objectReference: {fileID: 0}
+    - target: {fileID: 4957895627751469546, guid: 1fb0e6890a8604b4f9fbb8fb60446431, type: 3}
+      propertyPath: m_TagString
+      value: city
+      objectReference: {fileID: 0}
+    - target: {fileID: 5294735631252368894, guid: 1fb0e6890a8604b4f9fbb8fb60446431, type: 3}
+      propertyPath: m_TagString
+      value: city
+      objectReference: {fileID: 0}
+    - target: {fileID: 5449161034477462596, guid: 1fb0e6890a8604b4f9fbb8fb60446431, type: 3}
+      propertyPath: m_TagString
+      value: city
+      objectReference: {fileID: 0}
+    - target: {fileID: 5904911827255762928, guid: 1fb0e6890a8604b4f9fbb8fb60446431, type: 3}
+      propertyPath: m_TagString
+      value: city
+      objectReference: {fileID: 0}
+    - target: {fileID: 8513859187771203891, guid: 1fb0e6890a8604b4f9fbb8fb60446431, type: 3}
+      propertyPath: m_TagString
+      value: city
+      objectReference: {fileID: 0}
+    - target: {fileID: 8700725330082129686, guid: 1fb0e6890a8604b4f9fbb8fb60446431, type: 3}
+      propertyPath: m_TagString
+      value: city
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
@@ -1799,7 +1899,7 @@ GameObject:
   - component: {fileID: 883853756}
   m_Layer: 0
   m_Name: mout
-  m_TagString: Untagged
+  m_TagString: city
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1900,7 +2000,7 @@ GameObject:
   - component: {fileID: 971003656}
   m_Layer: 0
   m_Name: Cylinder
-  m_TagString: Untagged
+  m_TagString: city
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2046,7 +2146,7 @@ GameObject:
   - component: {fileID: 1195671812}
   m_Layer: 0
   m_Name: Cylinder
-  m_TagString: Untagged
+  m_TagString: city
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2629,7 +2729,7 @@ ParticleSystemRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_RenderMode: 4
+  m_RenderMode: 0
   m_MeshDistribution: 1
   m_SortMode: 0
   m_MinParticleSize: 0
@@ -5697,7 +5797,7 @@ GameObject:
   - component: {fileID: 1713871703}
   m_Layer: 0
   m_Name: Cylinder
-  m_TagString: Untagged
+  m_TagString: city
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5948,7 +6048,7 @@ GameObject:
   - component: {fileID: 1763575761}
   m_Layer: 0
   m_Name: Cylinder
-  m_TagString: Untagged
+  m_TagString: city
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6174,7 +6274,7 @@ GameObject:
   - component: {fileID: 1808059558}
   m_Layer: 0
   m_Name: Cylinder
-  m_TagString: Untagged
+  m_TagString: city
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6400,7 +6500,7 @@ GameObject:
   - component: {fileID: 2056200423}
   m_Layer: 0
   m_Name: Cylinder
-  m_TagString: Untagged
+  m_TagString: city
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
