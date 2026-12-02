@@ -18,7 +18,7 @@ public class breathdamage : MonoBehaviour
     {
         if (other.CompareTag("enemy"))
         {
-            Enemyscript.helth_current = Enemyscript.helth_current - 10;
+            Enemyscript.helth_current -= 10;
         }
     }
 }

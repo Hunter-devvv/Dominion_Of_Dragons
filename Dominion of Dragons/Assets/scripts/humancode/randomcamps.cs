@@ -25,7 +25,7 @@ public class randomcamps : MonoBehaviour
 
     }
 
-    void fixedUpdate()
+    void FixedUpdate()
     {
         while (camps <= campslimit)
         {
@@ -35,7 +35,7 @@ public class randomcamps : MonoBehaviour
             Vector3 spawnPos = new Vector3(Randomcampx, areahight, randomcampY);
             var campsspawn = Instantiate(camp, spawnPos, Quaternion.identity);
             campsspawn.transform.transform.parent = Adultobj.transform;
-            camps = camps + 1;
+            camps = camps ++;
         }
 
     }
