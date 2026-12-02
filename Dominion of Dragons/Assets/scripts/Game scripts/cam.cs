@@ -129,11 +129,11 @@ public class CAMERA : MonoBehaviour
 
 
             //ether they are going slow and going forward and sideways, or they are going fast, and just going sideways.
-            if (player_movement.tilt > 1 && (player_movement.fastfly == false || (player_movement.fastfly == true && player_movement.forward==0) ) ) 
+            if (player_movement.tilt > 1 && (player_movement.fastfly == false || (player_movement.fastfly == true && player_movement.forward == 0)))
             {
                 tilt_started = true;
                 camrotation.rotation = Quaternion.Euler(camrotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f) - (((player_movement.tilt - 1) * tilt_cam_rotate_speed) * tilt_turn_camera_ofset_multiplier), 0);
-                fake_camRotation.rotation = Quaternion.Euler(fake_camRotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f) - ((player_movement.tilt - 1)*tilt_cam_rotate_speed) , 0);
+                fake_camRotation.rotation = Quaternion.Euler(fake_camRotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f) - ((player_movement.tilt - 1) * tilt_cam_rotate_speed), 0);
 
             }
             else if (player_movement.tilt < (-1) && (player_movement.fastfly == false || (player_movement.fastfly == true && player_movement.forward == 0)))
@@ -142,9 +142,16 @@ public class CAMERA : MonoBehaviour
                 camrotation.rotation = Quaternion.Euler(camrotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f) - (((player_movement.tilt + 1) * tilt_cam_rotate_speed) * tilt_turn_camera_ofset_multiplier), 0);
                 fake_camRotation.rotation = Quaternion.Euler(fake_camRotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f) - ((player_movement.tilt + 1) * tilt_cam_rotate_speed), 0);
             }
+            else if (player_movement.camera_correct != 0)
+            {
+                tilt_started = true;
+                camrotation.rotation = Quaternion.Euler(camrotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f) - ((player_movement.camera_correct  * tilt_cam_rotate_speed) * tilt_turn_camera_ofset_multiplier), 0);
+                fake_camRotation.rotation = Quaternion.Euler(fake_camRotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f) - (player_movement.camera_correct  * tilt_cam_rotate_speed), 0);
+                player_movement.camera_correct = 0;
+            }
             else
             {
-             
+
                 if (tilt_started == false)
                 {
                     camrotation.rotation = Quaternion.Euler(camrotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f), 0);
@@ -155,14 +162,14 @@ public class CAMERA : MonoBehaviour
                     fake_camRotation.rotation = Quaternion.Euler(fake_camRotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), fake_camRotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f), 0);
 
                     float camroation_Y_Current = camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f);
-                    float Fake_camroation_Y_Current = fake_camRotation.rotation.eulerAngles.y ;
+                    float Fake_camroation_Y_Current = fake_camRotation.rotation.eulerAngles.y;
 
                     float cam_dif = Fake_camroation_Y_Current - camroation_Y_Current;
 
-                    
 
 
-                    camrotation.rotation = Quaternion.Euler(fake_camRotation.rotation.eulerAngles.x, camroation_Y_Current+(cam_dif*Time.deltaTime), 0);
+
+                    camrotation.rotation = Quaternion.Euler(fake_camRotation.rotation.eulerAngles.x, camroation_Y_Current + (cam_dif * Time.deltaTime), 0);
 
                     camroation_Y_Current = camrotation.rotation.eulerAngles.y;
                     Fake_camroation_Y_Current = fake_camRotation.rotation.eulerAngles.y;
@@ -175,9 +182,10 @@ public class CAMERA : MonoBehaviour
 
                 }
             }
+            }
 
             
-            }
+            
         
         if (mousescroll2 < 0)
         {

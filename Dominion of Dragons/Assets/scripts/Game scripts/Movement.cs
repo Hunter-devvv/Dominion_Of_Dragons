@@ -22,6 +22,7 @@ public class Movement : MonoBehaviour
 
     [Header("debuging vareables")]
 
+    public float camera_correct = 0;
     public float momentumDown;
 
     public float momentumforward;
@@ -39,13 +40,15 @@ public class Movement : MonoBehaviour
 
     public float boost = 0;
 
+    public float dragon_rotation;
 
-   
+    
 
     public char mode = 'w';
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        camera_correct = 0;
         tilt = 0;
         mode = 'w';
         momentumDown = 0.5f;
@@ -53,6 +56,7 @@ public class Movement : MonoBehaviour
         TOTALMOMENTUM = 5;
         fastfly = false;
         boost = 0;
+        dragon_rotation = 0;
 
     }
 
@@ -61,6 +65,10 @@ public class Movement : MonoBehaviour
 
     [Header("editable vareables")]
 
+    public float walkspeed;
+
+    public float dragon_walk_rotate_multiplier = 1;
+    public float sprint_multiplier;
     public float fast_fly_forward_turn_speed_multiplier;
     public float fast_fly_forward_turn_forward_multiplier;
 
@@ -78,6 +86,29 @@ public class Movement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        forward = 0;
+        side = 0;
+
+        if (Input.GetKey(KeyCode.W))   //gets keybinds
+        {
+            forward++;
+
+        }
+        if (Input.GetKey(KeyCode.A))
+        {
+
+            side--;
+        }
+        if (Input.GetKey(KeyCode.S))
+        {
+            forward--;
+        }
+        if (Input.GetKey(KeyCode.D))
+        {
+            side++;
+
+        }
+
         print(point.rotation.eulerAngles.x);
 
         Vector3 velocetyXZY = new Vector3((player.position.x - Camera.main.transform.position.x), (player.position.y - Camera.main.transform.position.y), (player.position.z - Camera.main.transform.position.z)).normalized * 7;
@@ -131,18 +162,21 @@ public class Movement : MonoBehaviour
         {
 
             case 'w':
+
+                
                 player.useGravity = true;
                 Force.enabled = false;
                 stanima += Time.deltaTime * 5;
 
-                float disired_rotation_y = fakepoint.rotation.y;
+                float disired_rotation_y = fakepoint.rotation.eulerAngles.y;
                 float d_rot_y = dragon.rotation.eulerAngles.y;
 
+                dragon_rotation = d_rot_y;
                 if (forward != 0 && side == 0)
                 {
 
                     //rotation
-                    if (dragon.eulerAngles.y == disired_rotation_y)
+                    if (d_rot_y == disired_rotation_y)
                     {
                         dragon.rotation = Quaternion.Euler(0, disired_rotation_y, 0);
                     
@@ -151,27 +185,214 @@ public class Movement : MonoBehaviour
                     {
 
                         float dif = disired_rotation_y - d_rot_y;
-                        dragon.rotation = Quaternion.Euler(0, d_rot_y + ((100 * Time.deltaTime) * (dif / 2)), 0);
-                    
-}
+
+                        if (dif > 180 || dif < (-180))
+                        {
+                            dif = d_rot_y - disired_rotation_y;
+                        }
+
+                        if (dif > 0)
+                        {
+
+                            float change = (500 * Time.deltaTime)*dragon_walk_rotate_multiplier;
+                            if (Mathf.Abs(change) > Mathf.Abs(dif))
+                            {
+                                dragon.rotation = Quaternion.Euler(0, disired_rotation_y, 0);
+
+                            }
+                            else
+                            {
+                                dragon.Rotate(0, change, 0);
+
+                            }
+
+
+                        }
+                        else
+                        {
+                            float change = ((-500) * Time.deltaTime) * dragon_walk_rotate_multiplier;
+
+                            if (Mathf.Abs(change) > Mathf.Abs(dif))
+                            {
+                                dragon.rotation = Quaternion.Euler(0, disired_rotation_y, 0);
+
+                            }
+                            else
+                            {
+                                dragon.Rotate(0, change, 0);
+
+                            }
+                        }
+                    }
 
 
                     //movement
-                    if (forward == 1)
+               
+                    if (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift))
+                    {
+                        player.linearVelocity = new Vector3(velocetyXZY.x * (((0.5f * forward)*walkspeed)*sprint_multiplier), player.linearVelocity.y, velocetyXZY.z * (((0.5f * forward) * walkspeed) * sprint_multiplier));
+
+                    }
+                    else
+                    {
+                        player.linearVelocity = new Vector3(velocetyXZY.x * ((0.5f * forward) * walkspeed), player.linearVelocity.y, velocetyXZY.z * ((0.5f * forward) * walkspeed));
+
+                    }
+
+
+
+
+
+                }
+                else if (forward == 0 && side != 0)
+                {
+
+                    //rotation
+
+                    float disired_rotation_y2 = disired_rotation_y + (90 * side);
+                    if (d_rot_y == disired_rotation_y2)
+                    {
+                        dragon.rotation = Quaternion.Euler(0, disired_rotation_y2, 0);
+
+                    }
+                    else
+                    {
+                        float dif = disired_rotation_y - d_rot_y;
+
+                        if (dif > 180 || dif < (-180))
+                        {
+                            dif = d_rot_y - disired_rotation_y;
+                        }
+
+                        if (dif > 0)
+                        {
+
+                            float change = (500 * Time.deltaTime) * dragon_walk_rotate_multiplier;
+                            if (Mathf.Abs(change) > Mathf.Abs(dif))
+                            {
+                                dragon.rotation = Quaternion.Euler(0, disired_rotation_y, 0);
+
+                            }
+                            else
+                            {
+                                dragon.Rotate(0, change, 0);
+
+                            }
+
+
+                        }
+                        else
+                        {
+                            float change = ((-500) * Time.deltaTime) * dragon_walk_rotate_multiplier;
+
+                            if (Mathf.Abs(change) > Mathf.Abs(dif))
+                            {
+                                dragon.rotation = Quaternion.Euler(0, disired_rotation_y, 0);
+
+                            }
+                            else
+                            {
+                                dragon.Rotate(0, change, 0);
+
+                            }
+                        }
+
+                    }
+
+                    //movement
+
+
+                    if (side == 1)
                     {
 
-                        player.linearVelocity = new Vector3(velocetyXZY.x * 0.5f, player.linearVelocity.y, velocetyXZY.z * 0.5f);
+                        player.linearVelocity = new Vector3(velocetyRIGHT.x * 0.3f, player.linearVelocity.y, velocetyRIGHT.z * 0.3f);
 
 
                     }
                     else
                     {
-                        player.linearVelocity = new Vector3(velocetyXZY.x * (-0.5f), player.linearVelocity.y, velocetyXZY.z * (-0.5f));
+                        player.linearVelocity = new Vector3((velocetyLEFT.x * 0.3f)*walkspeed, player.linearVelocity.y, (velocetyLEFT.z * 0.3f)*walkspeed);
 
                     }
 
 
                 }
+                else if (forward != 0 && side != 0)
+                {
+                    if (forward == 1)
+                    {
+                        camera_correct = ((side * -2000) * Time.deltaTime);
+                    }
+                    
+                    //rotation
+                    if (d_rot_y == disired_rotation_y)
+                    {
+                        dragon.rotation = Quaternion.Euler(0, disired_rotation_y, 0);
+
+                    }
+                    else
+                    {
+
+                        float dif = disired_rotation_y - d_rot_y;
+
+                        if (dif > 180 || dif < (-180))
+                        {
+                            dif = d_rot_y - disired_rotation_y;
+                        }
+
+                        if (dif > 0)
+                        {
+
+                            float change = (500 * Time.deltaTime) * dragon_walk_rotate_multiplier;
+                            if (Mathf.Abs(change) > Mathf.Abs(dif))
+                            {
+                                dragon.rotation = Quaternion.Euler(0, disired_rotation_y, 0);
+
+                            }
+                            else
+                            {
+                                dragon.Rotate(0, change, 0);
+
+                            }
+
+
+                        }
+                        else
+                        {
+                            float change = ((-500) * Time.deltaTime) * dragon_walk_rotate_multiplier;
+
+                            if (Mathf.Abs(change) > Mathf.Abs(dif))
+                            {
+                                dragon.rotation = Quaternion.Euler(0, disired_rotation_y, 0);
+
+                            }
+                            else
+                            {
+                                dragon.Rotate(0, change, 0);
+
+                            }
+                        }
+
+                    }
+
+
+                    //movement
+
+
+                    if (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift))
+                    {
+                        player.linearVelocity = new Vector3(velocetyXZY.x * (((0.5f * forward) * walkspeed) * sprint_multiplier), player.linearVelocity.y, velocetyXZY.z * (((0.5f * forward) * walkspeed) * sprint_multiplier));
+
+                    }
+                    else
+                    {
+                        player.linearVelocity = new Vector3(velocetyXZY.x * ((0.5f * forward) * walkspeed), player.linearVelocity.y, velocetyXZY.z * ((0.5f * forward) * walkspeed));
+
+                    }
+
+
+                }
+
 
 
                 break;
@@ -184,28 +405,7 @@ public class Movement : MonoBehaviour
                 player.useGravity = false;
                 Force.enabled = false;
 
-                 forward = 0;
-                 side = 0;
-
-                if (Input.GetKey(KeyCode.W))   //gets keybinds
-                {
-                    forward++;
-
-                }
-                if (Input.GetKey(KeyCode.A))
-                {
-
-                    side--;
-                }
-                if (Input.GetKey(KeyCode.S))
-                {
-                    forward--;
-                }
-                if (Input.GetKey(KeyCode.D))
-                {
-                    side++;
-
-                }
+               
 
                   if (side == 0)
                         {
