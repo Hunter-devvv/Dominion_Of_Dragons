@@ -134,11 +134,51 @@ public class Movement : MonoBehaviour
                 player.useGravity = true;
                 Force.enabled = false;
                 stanima += Time.deltaTime * 5;
+
+                float disired_rotation_y = fakepoint.rotation.y;
+                float d_rot_y = dragon.rotation.eulerAngles.y;
+
+                if (forward != 0 && side == 0)
+                {
+
+                    //rotation
+                    if (dragon.eulerAngles.y == disired_rotation_y)
+                    {
+                        dragon.rotation = Quaternion.Euler(0, disired_rotation_y, 0);
+                    
+}
+                    else
+                    {
+
+                        float dif = disired_rotation_y - d_rot_y;
+                        dragon.rotation = Quaternion.Euler(0, d_rot_y + ((100 * Time.deltaTime) * (dif / 2)), 0);
+                    
+}
+
+
+                    //movement
+                    if (forward == 1)
+                    {
+
+                        player.linearVelocity = new Vector3(velocetyXZY.x * 0.5f, player.linearVelocity.y, velocetyXZY.z * 0.5f);
+
+
+                    }
+                    else
+                    {
+                        player.linearVelocity = new Vector3(velocetyXZY.x * (-0.5f), player.linearVelocity.y, velocetyXZY.z * (-0.5f));
+
+                    }
+
+
+                }
+
+
                 break;
             case 'f': //what to do on each frame while flying
 
                 //dragon rotation
-                dragon.rotation = Quaternion.Euler((point.rotation.eulerAngles.x)-5, point.rotation.eulerAngles.y, tilt);
+                dragon.rotation = Quaternion.Euler((fakepoint.rotation.eulerAngles.x)-5, fakepoint.rotation.eulerAngles.y, tilt);
 
 
                 player.useGravity = false;
