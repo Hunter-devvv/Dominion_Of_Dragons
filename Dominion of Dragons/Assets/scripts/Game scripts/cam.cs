@@ -2,27 +2,34 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UIElements;
+using UnityEngine.InputSystem;
+
 
 public class CAMERA : MonoBehaviour
 {
+    [Header("asighned objects/components vareables")]
 
     public Movement mmovement;
-    public bool cam_colllide = false;
-    public bool Previus_cam_collide = false;
 
-    public float desiredCampos;
 
     public Camera cam;
 
     public Transform camrotation;
     public Transform fake_camRotation;
-    public Vector3 mousescroll;
-    public float mousescroll2;
     public Transform meshurer;
-
     public Transform FAKECAM;
     public Transform meshurer2;
+    public Movement player_movement;
+    public Transform l_cam;
+    public Transform r_cam;
+
+    [Header("DEBUGGING/VIEWING VAREABLES")]
+    public bool cam_colllide = false;
+    public float desiredCampos;
+    public bool Previus_cam_collide = false;
+    public float mousescroll2;
+
+    public Vector3 mousescroll;
 
     public Vector3 oldmousepos;
     public Vector2 scrollweel;
@@ -30,15 +37,13 @@ public class CAMERA : MonoBehaviour
 
     public bool tilt_started = false;
 
-    public Movement player_movement;
 
-    public Transform l_cam;
+    public bool camera_locked=true;
 
-    public Transform r_cam;
-
-
+    public Vector2 delta=new Vector2(0,0);
     [Header("EDITABLE VAREABLES")]
 
+    public float mousesensitivity = 1;
 
     [Header("set from anywhere between 0.2 and 1")]
 
@@ -51,6 +56,8 @@ public class CAMERA : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        delta = new Vector2(0,0);
+        camera_locked = true;
         tilt_started = false;
         oldmousepos = Input.mousePosition;
         mousescroll = new Vector3(0, 0, 0);
@@ -61,15 +68,45 @@ public class CAMERA : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-      
+         delta = Mouse.current.delta.ReadValue();
+
+
+        if (camera_locked==true)
+        {
+        
+                Cursor.lockState = CursorLockMode.Locked;
+
+            Cursor.visible = false;
+
+            if (Input.GetKeyDown(KeyCode.L))
+            {
+                camera_locked = false;
+            }
+
+        }
+        else
+        {
+           
+                Cursor.lockState = CursorLockMode.None;
+
+                Cursor.visible = true;
+
+            if (Input.GetKeyDown(KeyCode.L))
+            {
+                camera_locked = true;
+            }
+
+        }
+
+
         mousescroll2 = Input.GetAxis("Mouse ScrollWheel");
         thingy = camrotation.rotation.eulerAngles.x;
 
-        if (oldmousepos != Input.mousePosition)
+        if (delta.x!=0 || delta.y!=0)
         {
-            mousescroll = Input.mousePosition - oldmousepos;
 
-
+           // mousescroll = Input.mousePosition - oldmousepos;
+            mousescroll = new Vector3(delta.x*mousesensitivity, delta.y*mousesensitivity, 0);
 
             if (camrotation.rotation.eulerAngles.x > 70 && (mousescroll.y*  (-0.3f)  ) > 0 && camrotation.rotation.eulerAngles.x < 100)
              {
@@ -86,24 +123,24 @@ public class CAMERA : MonoBehaviour
             mousescroll = new Vector3(0, 0, 0);
         }
 
-    
-            if (Input.GetMouseButton(1))
+
+             if (camera_locked == true)
             {
 
 
-
-            if (player_movement.tilt > 10)
+            //ether they are going slow and going forward and sideways, or they are going fast, and just going sideways.
+            if (player_movement.tilt > 1 && (player_movement.fastfly == false || (player_movement.fastfly == true && player_movement.forward==0) ) ) 
             {
                 tilt_started = true;
-                camrotation.rotation = Quaternion.Euler(camrotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f) + (((player_movement.tilt - 10) * tilt_cam_rotate_speed) * tilt_turn_camera_ofset_multiplier), 0);
-                fake_camRotation.rotation = Quaternion.Euler(fake_camRotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f) + ((player_movement.tilt - 10)*tilt_cam_rotate_speed) , 0);
+                camrotation.rotation = Quaternion.Euler(camrotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f) - (((player_movement.tilt - 1) * tilt_cam_rotate_speed) * tilt_turn_camera_ofset_multiplier), 0);
+                fake_camRotation.rotation = Quaternion.Euler(fake_camRotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f) - ((player_movement.tilt - 1)*tilt_cam_rotate_speed) , 0);
 
             }
-            else if (player_movement.tilt < (-10))
+            else if (player_movement.tilt < (-1) && (player_movement.fastfly == false || (player_movement.fastfly == true && player_movement.forward == 0)))
             {
                 tilt_started = true;
-                camrotation.rotation = Quaternion.Euler(camrotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f) + (((player_movement.tilt + 10) * tilt_cam_rotate_speed) * tilt_turn_camera_ofset_multiplier), 0);
-                fake_camRotation.rotation = Quaternion.Euler(fake_camRotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f) + ((player_movement.tilt + 10) * tilt_cam_rotate_speed), 0);
+                camrotation.rotation = Quaternion.Euler(camrotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f) - (((player_movement.tilt + 1) * tilt_cam_rotate_speed) * tilt_turn_camera_ofset_multiplier), 0);
+                fake_camRotation.rotation = Quaternion.Euler(fake_camRotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f) - ((player_movement.tilt + 1) * tilt_cam_rotate_speed), 0);
             }
             else
             {
@@ -315,8 +352,7 @@ public class CAMERA : MonoBehaviour
         l_cam.localPosition = new Vector3(CP_d*-1, 0, 0);
 
 
-
-
+        
 
     }
 
