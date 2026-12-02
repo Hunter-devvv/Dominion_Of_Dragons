@@ -5,7 +5,6 @@ public class NewMonoBehaviourScript : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public float helth_maximum = 100;
-    public NewMonoBehaviourScript Enemyscript;
 
     public float helth_current = 0;
 
