@@ -9,7 +9,6 @@ public class randomcamps : MonoBehaviour
     public float campZ = 0.00f;
     public float campY = 0.00f;
     float Randomcampx = 0.00f;
-    float randomcampZ = 0.00f;
     float randomcampY = 0.00f;
     public float limitXmin = -7.1f;
     public float limitXmax = 450f;
