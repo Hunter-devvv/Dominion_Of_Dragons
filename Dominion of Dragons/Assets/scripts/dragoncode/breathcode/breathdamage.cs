@@ -14,11 +14,12 @@ public class breathdamage : MonoBehaviour
         Debug.Log("Meow");
     }
 
-    private void OnParticleCollision(GameObject other)
+    private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("enemy"))
+        if (CompareTag("enemy"))
         {
             Enemyscript.helth_current -= 10;
+            Debug.Log("Hit");
         }
     }
 }

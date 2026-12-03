@@ -19,22 +19,20 @@ public class randomcamps : MonoBehaviour
     [Header("area")]
     public float areahight = 2;
 
-    void Start()
-    {
-
-    }
-
     void FixedUpdate()
     {
         while (camps <= campslimit)
         {
-            Vector3 citylimit = new Vector3();
+            if (camp == null || Adultobj == null)
+            {
+                return;
+            }
             randomcampY = Random.Range(limitzmin, limitzmax);
             Randomcampx = Random.Range(limitXmin, limitXmax);
-            Vector3 spawnPos = new Vector3(Randomcampx, areahight, randomcampY);
+            Vector3 spawnPos = new(Randomcampx, areahight, randomcampY);
             var campsspawn = Instantiate(camp, spawnPos, Quaternion.identity);
             campsspawn.transform.transform.parent = Adultobj.transform;
-            camps = camps ++;
+            camps ++;
         }
 
     }
