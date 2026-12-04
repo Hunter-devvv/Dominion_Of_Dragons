@@ -23,6 +23,9 @@ public class CAMERA : MonoBehaviour
     public Transform l_cam;
     public Transform r_cam;
 
+    public Transform l_cam_f;
+    public Transform r_cam_F;
+
     [Header("DEBUGGING/VIEWING VAREABLES")]
     public bool cam_colllide = false;
     public float desiredCampos;
@@ -360,7 +363,12 @@ public class CAMERA : MonoBehaviour
         l_cam.localPosition = new Vector3(CP_d*-1, 0, 0);
 
 
-        
+        float present_left_right = (MathF.Abs(player_movement.fly_l_r_present) / 1.5f);
+
+        r_cam_F.localPosition = new Vector3(CP_d* present_left_right, 0, CP_d );
+
+        l_cam_f.localPosition = new Vector3((CP_d * -1)*present_left_right, 0, CP_d);
+
 
     }
 
