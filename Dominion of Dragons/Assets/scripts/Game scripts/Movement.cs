@@ -2,6 +2,7 @@ using Unity.Mathematics;
 using UnityEngine;
 using System.Reflection;
 using System.Collections;
+using UnityEngine.InputSystem;
 
 public class Movement : MonoBehaviour
 {
@@ -23,6 +24,13 @@ public class Movement : MonoBehaviour
     public GameObject Model;
 
     public Transform dragon;
+    public PlayerInput input2;
+
+    public InputActionReference up1;
+    public InputActionReference down1;
+    public InputActionReference left1;
+    public InputActionReference right1;
+
 
     [Header("debuging vareables")]
 
@@ -47,7 +55,7 @@ public class Movement : MonoBehaviour
     public float dragon_rotation;
 
     public float canfly = 0;
-    
+
 
     public char mode = 'w';
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -71,6 +79,9 @@ public class Movement : MonoBehaviour
 
     [Header("editable vareables")]
 
+    public float max_fast_fly = 7;
+    public float fly_aceleration_modifier;
+
     public float walkspeed;
 
     public float dragon_walk_rotate_multiplier = 1;
@@ -79,7 +90,6 @@ public class Movement : MonoBehaviour
     public float fast_fly_forward_turn_forward_multiplier;
 
     public float Left_right_fly_momentum_change_speed_multipler;
-    public float frount_back_fly_momentum_change_speed_multipler;
 
     public float fly_slow_down_multiplyer;
 
@@ -95,21 +105,21 @@ public class Movement : MonoBehaviour
         forward = 0;
         side = 0;
 
-        if (Input.GetKey(KeyCode.W))   //gets keybinds
+        if (Input.GetKey(KeyCode.W) || up1.action.IsPressed() )   //gets keybinds
         {
             forward++;
 
         }
-        if (Input.GetKey(KeyCode.A))
+        if (Input.GetKey(KeyCode.A) || left1.action.IsPressed())
         {
 
             side--;
         }
-        if (Input.GetKey(KeyCode.S))
+        if (Input.GetKey(KeyCode.S) || down1.action.IsPressed())
         {
             forward--;
         }
-        if (Input.GetKey(KeyCode.D))
+        if (Input.GetKey(KeyCode.D) || right1.action.IsPressed())
         {
             side++;
 
@@ -478,7 +488,7 @@ public class Movement : MonoBehaviour
 
                             }
 
-                            flytime = Mathf.Clamp(flytime - (Time.deltaTime*(4*frount_back_fly_momentum_change_speed_multipler)),-2.1f, 2f);
+                            flytime = Mathf.Clamp(flytime - (Time.deltaTime*(4*fly_aceleration_modifier)),-2.1f, 2f);
                             
 
                             player.linearVelocity = new Vector3(velocetyXZY.x * (0.7f + flytime), velocetyXZY.y * (0.7f + flytime), velocetyXZY.z * (0.7f + flytime));
@@ -491,12 +501,12 @@ public class Movement : MonoBehaviour
 
                             if (flytime > 4)
                             {
-                                flytime = Mathf.Clamp(flytime - (Time.deltaTime * math.clamp(flytime * (1.2f*frount_back_fly_momentum_change_speed_multipler), 1, 1000)), 0, flytime);
+                                flytime = Mathf.Clamp(flytime - (Time.deltaTime * math.clamp(flytime * (1.2f* fly_aceleration_modifier), 1, 1000)), 0, flytime);
                                 player.linearVelocity /= (1 + (Time.deltaTime * 1.2f));
                             }
                             else
                             {
-                                flytime = Mathf.Clamp(flytime - (Time.deltaTime * math.clamp(flytime * (3*frount_back_fly_momentum_change_speed_multipler), 1, 1000)), 0, flytime);
+                                flytime = Mathf.Clamp(flytime - (Time.deltaTime * math.clamp(flytime * (3* fly_aceleration_modifier), 1, 1000)), 0, flytime);
                                 player.linearVelocity /= (1 + (Time.deltaTime * 3));
 
                             }
@@ -517,17 +527,17 @@ public class Movement : MonoBehaviour
 
                             if (flytime < 1)
                             {
-                                flytime = Mathf.Clamp(flytime + ( (Time.deltaTime) * frount_back_fly_momentum_change_speed_multipler), 0f, 2f);
+                                flytime = Mathf.Clamp(flytime + ( (Time.deltaTime) * fly_aceleration_modifier), 0f, 2f);
 
                             }
                             else if (flytime < 1.5f)
                             {
-                                flytime = Mathf.Clamp(flytime + ( (Time.deltaTime/2) *frount_back_fly_momentum_change_speed_multipler) , 0f, 2f);
+                                flytime = Mathf.Clamp(flytime + ( (Time.deltaTime/2) * fly_aceleration_modifier) , 0f, 2f);
 
                             }
                             else
                             {
-                                flytime = Mathf.Clamp(flytime + ( (Time.deltaTime/8) * frount_back_fly_momentum_change_speed_multipler), 0f, 2f);
+                                flytime = Mathf.Clamp(flytime + ( (Time.deltaTime/8) * fly_aceleration_modifier), 0f, 2f);
 
                             }
                             
@@ -540,7 +550,7 @@ public class Movement : MonoBehaviour
                             if (Input.GetKeyDown(KeyCode.E))
                             {
                                 fastfly = true;
-                                boost = 3.5f;
+                                boost = 5f;
                             }
                         }
                         else
@@ -549,22 +559,22 @@ public class Movement : MonoBehaviour
                             //slowly reduces boost
                             if (boost > 0)
                             {
-                                boost = Mathf.Clamp ( boost - ((Time.deltaTime*3f)*frount_back_fly_momentum_change_speed_multipler) , 0, 100);
+                                boost = Mathf.Clamp ( boost - ((Time.deltaTime*5f)* fly_aceleration_modifier) , 0, 100);
                             }
 
                             if (flytime < 2)
                             {
-                                flytime = Mathf.Clamp(flytime + ((Time.deltaTime/2f)*frount_back_fly_momentum_change_speed_multipler), 1.5f, 7f);
+                                flytime = Mathf.Clamp(flytime + ((Time.deltaTime/2f)* fly_aceleration_modifier), 1.5f, max_fast_fly);
 
                             }
                             else if (flytime < 4)
                             {
-                                flytime = Mathf.Clamp(flytime + ((Time.deltaTime/3f)*frount_back_fly_momentum_change_speed_multipler), 1.5f, 7f);
+                                flytime = Mathf.Clamp(flytime + ((Time.deltaTime/3f)* fly_aceleration_modifier), 1.5f, max_fast_fly);
 
                             }
                             else
                             {
-                                flytime = Mathf.Clamp(flytime + ((Time.deltaTime/4)*frount_back_fly_momentum_change_speed_multipler), 1.5f, 7f);
+                                flytime = Mathf.Clamp(flytime + ((Time.deltaTime/4)* fly_aceleration_modifier), 1.5f, max_fast_fly);
 
                             }
                         }
