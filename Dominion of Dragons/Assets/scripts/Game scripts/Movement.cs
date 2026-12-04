@@ -16,6 +16,10 @@ public class Movement : MonoBehaviour
 
     public Transform move_r;
 
+    public Transform move_l_f;
+
+    public Transform move_r_f;
+
     public GameObject Model;
 
     public Transform dragon;
@@ -42,12 +46,14 @@ public class Movement : MonoBehaviour
 
     public float dragon_rotation;
 
+    public float canfly = 0;
     
 
     public char mode = 'w';
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        canfly = 0;
         camera_correct = 0;
         tilt = 0;
         mode = 'w';
@@ -114,7 +120,8 @@ public class Movement : MonoBehaviour
         Vector3 velocetyXZY = new Vector3((player.position.x - Camera.main.transform.position.x), (player.position.y - Camera.main.transform.position.y), (player.position.z - Camera.main.transform.position.z)).normalized * 7;
         Vector3 velocetyLEFT = new Vector3((player.position.x - move_l.position.x), (player.position.y - move_l.position.y), (player.position.z - move_l.position.z)).normalized * 7;
         Vector3 velocetyRIGHT = new Vector3((player.position.x - move_r.position.x), (player.position.y - move_r.position.y), (player.position.z - move_r.position.z)).normalized * 7;
-
+        Vector3 velocetyLEFT_FORWARD = new Vector3((player.position.x - move_l_f.position.x), (player.position.y - move_l_f.position.y), (player.position.z - move_l_f.position.z)).normalized * 7;
+        Vector3 velocetyRIGHT_FOREARD = new Vector3((player.position.x - move_r_f.position.x), (player.position.y - move_r_f.position.y), (player.position.z - move_r_f.position.z)).normalized * 7;
         stanima = Mathf.Clamp(stanima, 0, MAX_stanima);
 
         player.rotation = quaternion.Euler(0, 0, 0);
@@ -124,7 +131,11 @@ public class Movement : MonoBehaviour
             switch (mode)
             {
                 case 'w':
-                    mode = 'f';
+                    if (canfly == 0)
+                    {
+
+                        mode = 'f';
+                    }
 
 
                     break;
@@ -538,22 +549,22 @@ public class Movement : MonoBehaviour
                             //slowly reduces boost
                             if (boost > 0)
                             {
-                                boost = Mathf.Clamp ( boost - ((Time.deltaTime*3.5f)*frount_back_fly_momentum_change_speed_multipler) , 0, 100);
+                                boost = Mathf.Clamp ( boost - ((Time.deltaTime*3f)*frount_back_fly_momentum_change_speed_multipler) , 0, 100);
                             }
 
                             if (flytime < 2)
                             {
-                                flytime = Mathf.Clamp(flytime + ((Time.deltaTime/2f)*frount_back_fly_momentum_change_speed_multipler), 1.5f, 6f);
+                                flytime = Mathf.Clamp(flytime + ((Time.deltaTime/2f)*frount_back_fly_momentum_change_speed_multipler), 1.5f, 7f);
 
                             }
                             else if (flytime < 4)
                             {
-                                flytime = Mathf.Clamp(flytime + ((Time.deltaTime/3f)*frount_back_fly_momentum_change_speed_multipler), 1.5f, 6f);
+                                flytime = Mathf.Clamp(flytime + ((Time.deltaTime/3f)*frount_back_fly_momentum_change_speed_multipler), 1.5f, 7f);
 
                             }
                             else
                             {
-                                flytime = Mathf.Clamp(flytime + ((Time.deltaTime/4)*frount_back_fly_momentum_change_speed_multipler), 1.5f, 6f);
+                                flytime = Mathf.Clamp(flytime + ((Time.deltaTime/4)*frount_back_fly_momentum_change_speed_multipler), 1.5f, 7f);
 
                             }
                         }
@@ -623,12 +634,14 @@ public class Movement : MonoBehaviour
                             {
                                 if (fly_l_r_present > 0)
                                 {
-                                    player.linearVelocity = new Vector3(((velocetyXZY.x * (0.7f + flytime + boost)) * fast_fly_forward_turn_forward_multiplier) + ((velocetyRIGHT.x * (Mathf.Abs(fly_l_r_present))) * fast_fly_forward_turn_speed_multiplier), ((velocetyXZY.y * (0.7f + flytime + boost)) * fast_fly_forward_turn_forward_multiplier) + ((velocetyRIGHT.y * (Mathf.Abs(fly_l_r_present))) * fast_fly_forward_turn_speed_multiplier), ((velocetyXZY.z * (0.7f + flytime + boost)) * fast_fly_forward_turn_forward_multiplier) + ((velocetyRIGHT.x * (Mathf.Abs(fly_l_r_present))) * fast_fly_forward_turn_speed_multiplier));
+                                    //player.linearVelocity = new Vector3(((velocetyXZY.x * (0.7f + flytime + boost)) * fast_fly_forward_turn_forward_multiplier) + ((velocetyRIGHT.x * (Mathf.Abs(fly_l_r_present))) * fast_fly_forward_turn_speed_multiplier), ((velocetyXZY.y * (0.7f + flytime + boost)) * fast_fly_forward_turn_forward_multiplier) + ((velocetyRIGHT.y * (Mathf.Abs(fly_l_r_present))) * fast_fly_forward_turn_speed_multiplier), ((velocetyXZY.z * (0.7f + flytime + boost)) * fast_fly_forward_turn_forward_multiplier) + ((velocetyRIGHT.x * (Mathf.Abs(fly_l_r_present))) * fast_fly_forward_turn_speed_multiplier));
+                                    player.linearVelocity = new Vector3(velocetyRIGHT_FOREARD.x * (0.7f + flytime + boost), velocetyRIGHT_FOREARD.y * (0.7f + flytime + boost), velocetyRIGHT_FOREARD.z * (0.7f + flytime + boost));
 
                                 }
                                 else
                                 {
-                                    player.linearVelocity = new Vector3( ((velocetyXZY.x * (0.7f + flytime + boost)) *fast_fly_forward_turn_forward_multiplier) + ((velocetyLEFT.x * (Mathf.Abs(fly_l_r_present)))*fast_fly_forward_turn_speed_multiplier), ((velocetyXZY.y * (0.7f + flytime + boost))*fast_fly_forward_turn_forward_multiplier) + ((velocetyLEFT.y * (Mathf.Abs(fly_l_r_present)))*fast_fly_forward_turn_speed_multiplier), ((velocetyXZY.z * (0.7f + flytime + boost))*fast_fly_forward_turn_forward_multiplier) + ((velocetyLEFT.x * (Mathf.Abs(fly_l_r_present)))*fast_fly_forward_turn_speed_multiplier) );
+                                    //player.linearVelocity = new Vector3( ((velocetyXZY.x * (0.7f + flytime + boost)) *fast_fly_forward_turn_forward_multiplier) + ((velocetyLEFT.x * (Mathf.Abs(fly_l_r_present)))*fast_fly_forward_turn_speed_multiplier), ((velocetyXZY.y * (0.7f + flytime + boost))*fast_fly_forward_turn_forward_multiplier) + ((velocetyLEFT.y * (Mathf.Abs(fly_l_r_present)))*fast_fly_forward_turn_speed_multiplier), ((velocetyXZY.z * (0.7f + flytime + boost))*fast_fly_forward_turn_forward_multiplier) + ((velocetyLEFT.x * (Mathf.Abs(fly_l_r_present)))*fast_fly_forward_turn_speed_multiplier) );
+                                    player.linearVelocity = new Vector3(velocetyLEFT_FORWARD.x * (0.7f + flytime + boost), velocetyLEFT_FORWARD.y * (0.7f + flytime + boost), velocetyLEFT_FORWARD.z * (0.7f + flytime + boost));
 
 
                                 }
@@ -838,5 +851,22 @@ public class Movement : MonoBehaviour
 
 
         }
+
+        if (canfly > 0)
+        {
+           
+                canfly -= Time.deltaTime;
+            
+            if (canfly < 0)
+            {
+                canfly = 0;
+            }
+        }
+
+
+
     }
+
+
+
 }
