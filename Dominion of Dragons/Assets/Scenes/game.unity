@@ -215359,7 +215359,6 @@ GameObject:
   - component: {fileID: 288496591}
   - component: {fileID: 288496592}
   - component: {fileID: 288496593}
-  - component: {fileID: 288496595}
   - component: {fileID: 288496594}
   m_Layer: 3
   m_Name: player
@@ -215694,14 +215693,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!81 &288496595
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 288496583}
-  m_Enabled: 1
 --- !u!1 &288655651
 GameObject:
   m_ObjectHideFlags: 0
