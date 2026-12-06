@@ -1360,7 +1360,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 380891266e514f84c8b91d7b140eaf05, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BreathCode
-  breath: {fileID: 0}
+  breathcode: {fileID: 0}
+  breath: {fileID: 956998892854926665, guid: 2ebfac9070406cd4484b0c37d6d48253, type: 3}
+  player: {fileID: 0}
   distancemax: 1000
 --- !u!1 &652820036
 GameObject:
