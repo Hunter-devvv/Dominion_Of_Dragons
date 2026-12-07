@@ -41,8 +41,7 @@ public class Movement : MonoBehaviour
 
     public float TOTALMOMENTUM;
 
-    public float stanima = 100;
-    public float MAX_stanima = 100;
+
 
     public float tilt = 0;
     public float flytime = 0;
@@ -59,23 +58,12 @@ public class Movement : MonoBehaviour
 
     public char mode = 'w';
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        canfly = 0;
-        camera_correct = 0;
-        tilt = 0;
-        mode = 'w';
-        momentumDown = 0.5f;
-        momentumforward = 0.5f;
-        TOTALMOMENTUM = 5;
-        fastfly = false;
-        boost = 0;
-        dragon_rotation = 0;
-
-    }
+   
 
     public int forward = 0;
     public int side = 0;
+
+    public bool fastbackwards = false;
 
     [Header("editable vareables")]
 
@@ -99,9 +87,74 @@ public class Movement : MonoBehaviour
 
     public float tilt_speed_multiplyer;
 
+    [Header("stanima vareables")]
+
+    
+    public float stanima = 100;
+    public float MAX_stanima = 100;
+    public float slow_down_threashhold = 20f;
+
+    public float STANIMA_stand_multiplier = 1;
+
+    public float STANIMA_walk_multiplier=1;
+
+    public float STANIMA_sprint_multiplier=1;
+
+    public float STANIMA_fast_fly_multiplier=1;
+
+    public float STANIMA_slow_fly_multiplier=1;
+
+
+    public float STANIMA_stand_fly_multiplier = 1;
+
+    public int tired = 0;
+
     // Update is called once per frame
+
+    void Start()
+    {
+        canfly = 0;
+        camera_correct = 0;
+        tilt = 0;
+        mode = 'w';
+        momentumDown = 0.5f;
+        momentumforward = 0.5f;
+        TOTALMOMENTUM = 5;
+        fastfly = false;
+        boost = 0;
+        dragon_rotation = 0;
+        tired = 0;
+    }
+
     void Update()
     {
+
+        if (stanima <= 1)
+        {
+            mode = 'w';
+            tired = 2;
+        }
+
+        if (stanima <= slow_down_threashhold)
+        {
+            tired = 1;
+        }
+        else
+        {
+            if (tired == 2)
+            {
+                if (stanima >= MAX_stanima)
+                {
+                    tired = 0;
+                }
+            }
+            else
+            {
+                tired = 0;
+            }
+        }
+
+
         forward = 0;
         side = 0;
 
@@ -125,6 +178,10 @@ public class Movement : MonoBehaviour
 
         }
 
+        if (forward != (-1))
+        {
+            fastbackwards = false;
+        }
         print(point.rotation.eulerAngles.x);
 
         Vector3 velocetyXZY = new Vector3((player.position.x - Camera.main.transform.position.x), (player.position.y - Camera.main.transform.position.y), (player.position.z - Camera.main.transform.position.z)).normalized * 7;
@@ -141,12 +198,15 @@ public class Movement : MonoBehaviour
             switch (mode)
             {
                 case 'w':
-                    if (canfly == 0)
+                    if (canfly == 0 && stanima>5)
                     {
 
                         mode = 'f';
                     }
-
+                    else
+                    {
+                        mode = 'w';
+                    }
 
                     break;
                 case 'f' or 'g':
@@ -167,12 +227,19 @@ public class Movement : MonoBehaviour
                     break;
                 case 'f':
 
-                    mode = 'g';
+
+
+
+                        mode = 'g';
+                    
 
                     break;
                 case 'g':
+                    
 
-                    mode = 'f';
+
+                        mode = 'f';
+                    
 
                     break;
 
@@ -186,13 +253,16 @@ public class Movement : MonoBehaviour
 
                 
                 player.useGravity = true;
-                Force.enabled = false;
-                stanima += Time.deltaTime * 5;
+                Force.enabled = false; 
+
+               
 
                 float disired_rotation_y = fakepoint.rotation.eulerAngles.y;
                 float d_rot_y = dragon.rotation.eulerAngles.y;
 
                 dragon_rotation = d_rot_y;
+
+
                 if (forward != 0 && side == 0)
                 {
 
@@ -249,14 +319,23 @@ public class Movement : MonoBehaviour
 
                     //movement
                
-                    if (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift))
+                    if (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift) && tired==0)
                     {
                         player.linearVelocity = new Vector3(velocetyXZY.x * (((0.5f * forward)*walkspeed)*sprint_multiplier), player.linearVelocity.y, velocetyXZY.z * (((0.5f * forward) * walkspeed) * sprint_multiplier));
+
+                      
+                            stanima -= Time.deltaTime * STANIMA_sprint_multiplier;
+
+                        
+
 
                     }
                     else
                     {
                         player.linearVelocity = new Vector3(velocetyXZY.x * ((0.5f * forward) * walkspeed), player.linearVelocity.y, velocetyXZY.z * ((0.5f * forward) * walkspeed));
+
+                        stanima -= Time.deltaTime * STANIMA_sprint_multiplier;
+
 
                     }
 
@@ -327,12 +406,14 @@ public class Movement : MonoBehaviour
                     {
 
                         player.linearVelocity = new Vector3(velocetyRIGHT.x * 0.3f, player.linearVelocity.y, velocetyRIGHT.z * 0.3f);
+                        stanima -= Time.deltaTime * STANIMA_sprint_multiplier;
 
 
                     }
                     else
                     {
                         player.linearVelocity = new Vector3((velocetyLEFT.x * 0.3f)*walkspeed, player.linearVelocity.y, (velocetyLEFT.z * 0.3f)*walkspeed);
+                        stanima -= Time.deltaTime * STANIMA_walk_multiplier;
 
                     }
 
@@ -400,8 +481,9 @@ public class Movement : MonoBehaviour
                     //movement
 
 
-                    if (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift))
+                    if (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift) && tired==0)
                     {
+                    
                         player.linearVelocity = new Vector3(velocetyXZY.x * (((0.5f * forward) * walkspeed) * sprint_multiplier), player.linearVelocity.y, velocetyXZY.z * (((0.5f * forward) * walkspeed) * sprint_multiplier));
 
                     }
@@ -472,9 +554,9 @@ public class Movement : MonoBehaviour
                 {
                     if (forward < 0 )
                     {
-                      //fly backwards code
+                        //fly backwards code
 
-                        if (fastfly ==false)
+                        if (fastfly == false && fastbackwards == false)
                         {
                            
                             if (presentageUP2 < 0)
@@ -488,7 +570,7 @@ public class Movement : MonoBehaviour
 
                             }
 
-                            flytime = Mathf.Clamp(flytime - (Time.deltaTime*(4*fly_aceleration_modifier)),-2.1f, 2f);
+                            flytime = Mathf.Clamp(flytime - (Time.deltaTime*(4*fly_aceleration_modifier)),-2.1f, 2f / (tired + 1) );
                             
 
                             player.linearVelocity = new Vector3(velocetyXZY.x * (0.7f + flytime), velocetyXZY.y * (0.7f + flytime), velocetyXZY.z * (0.7f + flytime));
@@ -497,17 +579,22 @@ public class Movement : MonoBehaviour
                         }
                         else
                         {
-                            stanima -= 2f * Time.deltaTime;
 
-                            if (flytime > 4)
+                            fastbackwards = true;
+
+                            if (flytime > 3)
                             {
                                 flytime = Mathf.Clamp(flytime - (Time.deltaTime * math.clamp(flytime * (1.2f* fly_aceleration_modifier), 1, 1000)), 0, flytime);
                                 player.linearVelocity /= (1 + (Time.deltaTime * 1.2f));
+                                stanima -= 5f * Time.deltaTime;
+
                             }
                             else
                             {
                                 flytime = Mathf.Clamp(flytime - (Time.deltaTime * math.clamp(flytime * (3* fly_aceleration_modifier), 1, 1000)), 0, flytime);
                                 player.linearVelocity /= (1 + (Time.deltaTime * 3));
+                                stanima -= 0.5f * Time.deltaTime;
+
 
                             }
 
@@ -527,17 +614,17 @@ public class Movement : MonoBehaviour
 
                             if (flytime < 1)
                             {
-                                flytime = Mathf.Clamp(flytime + ( (Time.deltaTime) * fly_aceleration_modifier), 0f, 2f);
+                                flytime = Mathf.Clamp(flytime + ( (Time.deltaTime) * fly_aceleration_modifier), 0f, 2f/(tired+1));
 
                             }
                             else if (flytime < 1.5f)
                             {
-                                flytime = Mathf.Clamp(flytime + ( (Time.deltaTime/2) * fly_aceleration_modifier) , 0f, 2f);
+                                flytime = Mathf.Clamp(flytime + ( (Time.deltaTime/2) * fly_aceleration_modifier) , 0f, 2f / (tired + 1));
 
                             }
                             else
                             {
-                                flytime = Mathf.Clamp(flytime + ( (Time.deltaTime/8) * fly_aceleration_modifier), 0f, 2f);
+                                flytime = Mathf.Clamp(flytime + ( (Time.deltaTime/8) * fly_aceleration_modifier), 0f, 2f / (tired + 1));
 
                             }
                             
@@ -559,22 +646,22 @@ public class Movement : MonoBehaviour
                             //slowly reduces boost
                             if (boost > 0)
                             {
-                                boost = Mathf.Clamp ( boost - ((Time.deltaTime*5f)* fly_aceleration_modifier) , 0, 100);
+                                boost = Mathf.Clamp ( boost - ((Time.deltaTime*5f)* fly_aceleration_modifier) , 0, 100 / (tired + 1));
                             }
 
                             if (flytime < 2)
                             {
-                                flytime = Mathf.Clamp(flytime + ((Time.deltaTime/2f)* fly_aceleration_modifier), 1.5f, max_fast_fly);
+                                flytime = Mathf.Clamp(flytime + ((Time.deltaTime/2f)* fly_aceleration_modifier), 1.5f, max_fast_fly / (tired + 1));
 
                             }
                             else if (flytime < 4)
                             {
-                                flytime = Mathf.Clamp(flytime + ((Time.deltaTime/3f)* fly_aceleration_modifier), 1.5f, max_fast_fly);
+                                flytime = Mathf.Clamp(flytime + ((Time.deltaTime/3f)* fly_aceleration_modifier), 1.5f, max_fast_fly / (tired + 1));
 
                             }
                             else
                             {
-                                flytime = Mathf.Clamp(flytime + ((Time.deltaTime/4)* fly_aceleration_modifier), 1.5f, max_fast_fly);
+                                flytime = Mathf.Clamp(flytime + ((Time.deltaTime/4)* fly_aceleration_modifier), 1.5f, max_fast_fly / (tired + 1));
 
                             }
                         }
@@ -582,12 +669,32 @@ public class Movement : MonoBehaviour
 
                         if (presentageUP2 < 0)
                         {
-                            stanima -= (0.5f * Time.deltaTime);
+                            if (fastfly == true)
+                            {
+                                stanima -= (STANIMA_fast_fly_multiplier * Time.deltaTime);
+
+                            }
+                            else
+                            {
+                                stanima -= (STANIMA_slow_fly_multiplier * Time.deltaTime);
+
+                            }
+
 
                         }
                         else
                         {
-                            stanima -= (0.5f + presentageUP2) * Time.deltaTime;
+                            if (fastfly == true)
+                            {
+                                stanima -= (STANIMA_fast_fly_multiplier + presentageUP2) * Time.deltaTime;
+
+                            }
+                            else
+                            {
+                                stanima -= (STANIMA_slow_fly_multiplier + presentageUP2) * Time.deltaTime;
+
+                            }
+
 
                         }
 
@@ -621,14 +728,14 @@ public class Movement : MonoBehaviour
                             {
                                 //fly forward and left code
 
-                                fly_l_r_present = Mathf.Clamp(fly_l_r_present - (Time.deltaTime * Left_right_fly_momentum_change_speed_multipler), -1.5f, 1.5f);
+                                fly_l_r_present = Mathf.Clamp(fly_l_r_present - (Time.deltaTime * Left_right_fly_momentum_change_speed_multipler), -1.5f / (tired+1), 1.5f / (tired + 1));
                                 tilt = Mathf.Clamp((tilt + (Time.deltaTime*(25*tilt_speed_multiplyer))), -60, 60); 
                             }
                             else
                             {
                                 //fly forward and right code
 
-                                fly_l_r_present = Mathf.Clamp(fly_l_r_present + (Time.deltaTime * Left_right_fly_momentum_change_speed_multipler), -1.5f, 1.5f);
+                                fly_l_r_present = Mathf.Clamp(fly_l_r_present + (Time.deltaTime * Left_right_fly_momentum_change_speed_multipler), -1.5f / (tired + 1), 1.5f / (tired + 1));
                                 tilt = Mathf.Clamp((tilt - (Time.deltaTime * (25*tilt_speed_multiplyer))), -60, 60);
                                 
                             }
@@ -666,7 +773,7 @@ public class Movement : MonoBehaviour
 
                             if (fastfly == true)
                             {
-                                fly_l_r_present = Mathf.Clamp(fly_l_r_present + (Time.deltaTime * Left_right_fly_momentum_change_speed_multipler), -1.5f, 1.5f);
+                                fly_l_r_present = Mathf.Clamp(fly_l_r_present + (Time.deltaTime * Left_right_fly_momentum_change_speed_multipler), -1.5f / (tired + 1), 1.5f / (tired + 1));
                                 tilt = Mathf.Clamp((tilt - (Time.deltaTime * (25 * tilt_speed_multiplyer))), -60, 60);
 
                                 player.linearVelocity = new Vector3((velocetyXZY.x * (0.7f + flytime + boost))*fast_fly_forward_turn_forward_multiplier, (velocetyXZY.y * (0.7f + flytime + boost))* fast_fly_forward_turn_forward_multiplier, (velocetyXZY.z * (0.7f + flytime + boost)))* fast_fly_forward_turn_forward_multiplier;
@@ -679,13 +786,13 @@ public class Movement : MonoBehaviour
 
                                 if (fly_l_r_present < -0.1f)
                                 {
-                                    fly_l_r_present = Mathf.Clamp(fly_l_r_present + (Time.deltaTime * (8*Left_right_fly_momentum_change_speed_multipler)), -1, 0);
+                                    fly_l_r_present = Mathf.Clamp(fly_l_r_present + (Time.deltaTime * (8*Left_right_fly_momentum_change_speed_multipler)), -1 / (tired + 1), 0);
                                     player.linearVelocity = new Vector3(velocetyLEFT.x * (fly_l_r_present * (-1)), velocetyLEFT.y * (fly_l_r_present * (-1)), velocetyLEFT.z * (fly_l_r_present * (-1)));
 
                                 }
                                 else 
                                 {
-                                    fly_l_r_present = Mathf.Clamp(fly_l_r_present + (Time.deltaTime * (2*Left_right_fly_momentum_change_speed_multipler) ), 0, 1);
+                                    fly_l_r_present = Mathf.Clamp(fly_l_r_present + (Time.deltaTime * (2*Left_right_fly_momentum_change_speed_multipler) ), 0, 1 / (tired + 1));
                                     player.linearVelocity = new Vector3(velocetyRIGHT.x * (fly_l_r_present), velocetyRIGHT.y * (fly_l_r_present), velocetyRIGHT.z * (fly_l_r_present));
 
                                 }
@@ -705,7 +812,7 @@ public class Movement : MonoBehaviour
 
                             if (fastfly == true)
                             {
-                                fly_l_r_present = Mathf.Clamp(fly_l_r_present - (Time.deltaTime * Left_right_fly_momentum_change_speed_multipler), -1.5f, 1.5f);
+                                fly_l_r_present = Mathf.Clamp(fly_l_r_present - (Time.deltaTime * Left_right_fly_momentum_change_speed_multipler), -1.5f / (tired + 1), 1.5f / (tired + 1));
                                 tilt = Mathf.Clamp((tilt + (Time.deltaTime * (25 * tilt_speed_multiplyer))), -60, 60);
 
                                 player.linearVelocity = new Vector3((velocetyXZY.x * (0.7f + flytime + boost)) * fast_fly_forward_turn_forward_multiplier, (velocetyXZY.y * (0.7f + flytime + boost)) * fast_fly_forward_turn_forward_multiplier, (velocetyXZY.z * (0.7f + flytime + boost))) * fast_fly_forward_turn_forward_multiplier;
@@ -715,13 +822,13 @@ public class Movement : MonoBehaviour
                             {
                                 if (fly_l_r_present > 0.1f)
                                 {
-                                    fly_l_r_present = Mathf.Clamp(fly_l_r_present - (Time.deltaTime * (8*Left_right_fly_momentum_change_speed_multipler)), 0, 1);
+                                    fly_l_r_present = Mathf.Clamp(fly_l_r_present - (Time.deltaTime * (8*Left_right_fly_momentum_change_speed_multipler)), 0, 1 / (tired + 1));
                                     player.linearVelocity = new Vector3(velocetyRIGHT.x * (fly_l_r_present), velocetyRIGHT.y * (fly_l_r_present), velocetyRIGHT.z * (fly_l_r_present));
 
                                 }
                                 else
                                 {
-                                    fly_l_r_present = Mathf.Clamp(fly_l_r_present - (Time.deltaTime * (2*Left_right_fly_momentum_change_speed_multipler)), -1, 0);
+                                    fly_l_r_present = Mathf.Clamp(fly_l_r_present - (Time.deltaTime * (2*Left_right_fly_momentum_change_speed_multipler)), -1 / (tired + 1), 0);
                                     player.linearVelocity = new Vector3(velocetyLEFT.x * (fly_l_r_present*(-1)), velocetyLEFT.y * (fly_l_r_present * (-1)), velocetyLEFT.z * (fly_l_r_present * (-1)));
 
                                 }
@@ -762,7 +869,7 @@ public class Movement : MonoBehaviour
                         }
 
                         //slows flytime 
-                        flytime = Mathf.Clamp(flytime - (Time.deltaTime * Mathf.Clamp((flytime/(4*fly_slow_down_multiplyer)),1f,1000)  ), 0, MAX_stanima);
+                        flytime = Mathf.Clamp(flytime - (Time.deltaTime * Mathf.Clamp((flytime/(4*fly_slow_down_multiplyer)),1f,1000)  ), 0, MAX_stanima / (tired + 1));
                         player.linearVelocity /= (1 + (Time.deltaTime));
 
 
@@ -770,7 +877,7 @@ public class Movement : MonoBehaviour
 
 
 
-                    stanima -= 0.3f * Time.deltaTime;
+                    stanima -= STANIMA_stand_fly_multiplier * Time.deltaTime;
 
 
 

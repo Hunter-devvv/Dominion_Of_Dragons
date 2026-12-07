@@ -9,6 +9,8 @@ public class BreathCode : MonoBehaviour
     public GameObject player;
     public float distancemax = 1000f;
 
+    
+
     void Start()
     {
         breathcode = GetComponent<BreathCode>();
