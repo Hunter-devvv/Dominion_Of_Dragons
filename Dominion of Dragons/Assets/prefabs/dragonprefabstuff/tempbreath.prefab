@@ -125,3 +125,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5712b5dfdf794342a6e530853b595ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::breathvisualmovement
+  breathcode: {fileID: 0}
+  player: {fileID: 2185797496894360116, guid: aacd0dd2c3956d34dbdc25c978931665, type: 3}

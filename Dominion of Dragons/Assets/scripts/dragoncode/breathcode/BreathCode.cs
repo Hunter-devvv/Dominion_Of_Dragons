@@ -1,3 +1,6 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using static UnityEngine.UI.Image;
@@ -8,6 +11,9 @@ public class BreathCode : MonoBehaviour
     public GameObject breath;
     public GameObject player;
     public float distancemax = 1000f;
+    public Vector3 playerpos;
+    public float timer = 0;
+    public Vector3 hitpoint;
 
     
 
@@ -15,22 +21,35 @@ public class BreathCode : MonoBehaviour
     {
         breathcode = GetComponent<BreathCode>();
         player = gameObject;
+        StartCoroutine(buildtimmer());
     }
 
-    void Update()
+   public void Update()
     {
         if (Input.GetKey(KeyCode.Mouse0))
         {
-            Vector3 playerpos = transform.position;
+            playerpos = transform.position;
             Vector3 fwd = transform.TransformDirection(Vector3.forward);
             if (Physics.Raycast(transform.position, fwd, out RaycastHit hit, distancemax))
             {
                 Debug.DrawRay(transform.position, fwd * distancemax, Color.yellow);
-                Vector3 hitpoint = hit.point;
+                hitpoint = hit.point;
                 Debug.Log("hit point = " + hitpoint);
                 //test thing
             }
-            Instantiate(breath, playerpos, transform.rotation);
+            if (timer == 0.5)
+            {
+                timer = 0;
+                Instantiate(breath, playerpos, transform.rotation);
+            }
+
         }
+    }
+
+    IEnumerator buildtimmer()
+    {
+        yield return new WaitForSeconds(0.5f);
+        timer = 0.5f;
+        StartCoroutine(buildtimmer());
     }
 }
