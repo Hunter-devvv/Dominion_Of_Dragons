@@ -87339,7 +87339,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &114359084
 RectTransform:
   m_ObjectHideFlags: 0
@@ -105904,7 +105904,7 @@ RectTransform:
   m_Father: {fileID: 1141803806}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 0.556, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -123387,6 +123387,9 @@ MonoBehaviour:
 
     Fast fly mode (while flying): E
 
+
+    Sprint (while walking): hold shift
+
 '
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -123414,7 +123417,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 17.25
+  m_fontSize: 16.1
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -123453,7 +123456,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: -102.96615, y: 23.959099, z: -113.24077, w: -157.45563}
+  m_margin: {x: -102.96615, y: 23.959099, z: -113.24077, w: -188.74855}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -215636,7 +215639,7 @@ Rigidbody:
   serializedVersion: 5
   m_Mass: 1
   m_LinearDamping: 0
-  m_AngularDamping: 0
+  m_AngularDamping: 0.01
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -215680,6 +215683,8 @@ MonoBehaviour:
   down1: {fileID: -8277707002921191730, guid: 4ec72ae0f6cd62e4f961ad3271e04ba6, type: 3}
   left1: {fileID: -7700822874216314194, guid: 4ec72ae0f6cd62e4f961ad3271e04ba6, type: 3}
   right1: {fileID: -1732773635568214631, guid: 4ec72ae0f6cd62e4f961ad3271e04ba6, type: 3}
+  player_hitbox: {fileID: 887724457}
+  player_stats: {fileID: 288496595}
   camera_correct: 0
   momentumDown: 0
   momentumforward: 0
@@ -215694,6 +215699,7 @@ MonoBehaviour:
   mode: 119
   forward: 0
   side: 0
+  falling: 0
   fastbackwards: 0
   max_fast_fly: 7
   fly_aceleration_modifier: 1
@@ -372613,7 +372619,7 @@ RectTransform:
   m_Father: {fileID: 114359084}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 0.877, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -559776,7 +559782,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &763600023
 RectTransform:
   m_ObjectHideFlags: 0
@@ -645575,6 +645581,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::player_collide
   player_move: {fileID: 288496591}
   stat: {fileID: 288496595}
+  collideing: 0
+  collideing_old: 0
 --- !u!1 &887756078
 GameObject:
   m_ObjectHideFlags: 0
@@ -694645,7 +694653,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &952212645
 RectTransform:
   m_ObjectHideFlags: 0
@@ -944637,7 +944645,7 @@ RectTransform:
   m_Father: {fileID: 328156403}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 0.846, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -1039135,7 +1039143,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1426621262
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1218376,7 +1218384,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1683932285
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1418545,7 +1418553,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1945252815
 RectTransform:
   m_ObjectHideFlags: 0

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class stats : MonoBehaviour
 {
@@ -31,6 +32,9 @@ public class stats : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if (health <= 0)
+        {
+            SceneManager.LoadScene("game");
+        }
     }
 }

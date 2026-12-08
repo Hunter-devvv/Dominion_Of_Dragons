@@ -3,6 +3,7 @@ using UnityEngine;
 using System.Reflection;
 using System.Collections;
 using UnityEngine.InputSystem;
+using System;
 
 public class Movement : MonoBehaviour
 {
@@ -30,6 +31,10 @@ public class Movement : MonoBehaviour
     public InputActionReference down1;
     public InputActionReference left1;
     public InputActionReference right1;
+
+    public player_collide player_hitbox;
+
+    public stats player_stats;
 
 
     [Header("debuging vareables")]
@@ -63,8 +68,11 @@ public class Movement : MonoBehaviour
     public int forward = 0;
     public int side = 0;
 
+    public float falling = 0;
+
     public bool fastbackwards = false;
 
+    
     [Header("editable vareables")]
 
     public float max_fast_fly = 7;
@@ -113,6 +121,7 @@ public class Movement : MonoBehaviour
 
     void Start()
     {
+        falling = 0;
         canfly = 0;
         camera_correct = 0;
         tilt = 0;
@@ -128,31 +137,34 @@ public class Movement : MonoBehaviour
 
     void Update()
     {
+           
 
-        if (stanima <= 1)
+        if (tired == 2)
         {
-            mode = 'w';
             tired = 2;
-        }
-
-        if (stanima <= slow_down_threashhold)
-        {
-            tired = 1;
+           
+            if (stanima >= MAX_stanima)
+            {
+                tired = 0;
+            }
         }
         else
         {
-            if (tired == 2)
+            if (stanima <= 1)
             {
-                if (stanima >= MAX_stanima)
-                {
-                    tired = 0;
-                }
+                mode = 'w';
+                tired = 2;
+            }
+            else if (stanima <= slow_down_threashhold)
+            {
+                tired = 1;
             }
             else
             {
                 tired = 0;
             }
         }
+       
 
 
         forward = 0;
@@ -182,7 +194,6 @@ public class Movement : MonoBehaviour
         {
             fastbackwards = false;
         }
-        print(point.rotation.eulerAngles.x);
 
         Vector3 velocetyXZY = new Vector3((player.position.x - Camera.main.transform.position.x), (player.position.y - Camera.main.transform.position.y), (player.position.z - Camera.main.transform.position.z)).normalized * 7;
         Vector3 velocetyLEFT = new Vector3((player.position.x - move_l.position.x), (player.position.y - move_l.position.y), (player.position.z - move_l.position.z)).normalized * 7;
@@ -198,17 +209,16 @@ public class Movement : MonoBehaviour
             switch (mode)
             {
                 case 'w':
-                    if (canfly == 0 && stanima>5)
+
+                    if (canfly <= 0 && stanima>5 && tired<2)
                     {
 
                         mode = 'f';
                     }
-                    else
-                    {
-                        mode = 'w';
-                    }
+              
 
                     break;
+
                 case 'f' or 'g':
                     mode = 'w';
                     break;
@@ -229,16 +239,26 @@ public class Movement : MonoBehaviour
 
 
 
+                    if (canfly <= 0)
+                    {
 
                         mode = 'g';
-                    
+                        if (TOTALMOMENTUM < 3.5f)
+                        {
+                            TOTALMOMENTUM = 3.5f;
+
+                        }
+                    }
 
                     break;
                 case 'g':
                     
 
+                    if (canfly <= 0)
+                    {
 
                         mode = 'f';
+                    }
                     
 
                     break;
@@ -251,7 +271,27 @@ public class Movement : MonoBehaviour
 
             case 'w':
 
-                
+                if ( (player_hitbox.collideing == 0 && player.linearVelocity.y < -0.5f)  || (player.linearVelocity.y < -10 && player_hitbox.collideing_old==player_hitbox.collideing))
+                {
+                    falling += Time.deltaTime;
+                }
+                else
+                {
+                    if (falling > 3f)
+                    {
+                        player_stats.health -= (falling * 3);
+                        falling = 0;
+
+                    }
+                    else
+                    {
+                        falling = 0;
+                    }
+
+
+                }
+                tilt = 0;
+
                 player.useGravity = true;
                 Force.enabled = false; 
 
@@ -262,245 +302,264 @@ public class Movement : MonoBehaviour
 
                 dragon_rotation = d_rot_y;
 
-
-                if (forward != 0 && side == 0)
+                 if (falling<2)
                 {
-
-                    //rotation
-                    if (d_rot_y == disired_rotation_y)
-                    {
-                        dragon.rotation = Quaternion.Euler(0, disired_rotation_y, 0);
-                    
-}
-                    else
+                    if (forward != 0 && side == 0)
                     {
 
-                        float dif = disired_rotation_y - d_rot_y;
-
-                        if (dif > 180 || dif < (-180))
+                        //rotation
+                        if (d_rot_y == disired_rotation_y)
                         {
-                            dif = d_rot_y - disired_rotation_y;
-                        }
-
-                        if (dif > 0)
-                        {
-
-                            float change = (500 * Time.deltaTime)*dragon_walk_rotate_multiplier;
-                            if (Mathf.Abs(change) > Mathf.Abs(dif))
-                            {
-                                dragon.rotation = Quaternion.Euler(0, disired_rotation_y, 0);
-
-                            }
-                            else
-                            {
-                                dragon.Rotate(0, change, 0);
-
-                            }
-
+                            dragon.rotation = Quaternion.Euler(0, disired_rotation_y, 0);
 
                         }
                         else
                         {
-                            float change = ((-500) * Time.deltaTime) * dragon_walk_rotate_multiplier;
 
-                            if (Mathf.Abs(change) > Mathf.Abs(dif))
+                            float dif = disired_rotation_y - d_rot_y;
+
+                            if (dif > 180 || dif < (-180))
                             {
-                                dragon.rotation = Quaternion.Euler(0, disired_rotation_y, 0);
+                                dif = d_rot_y - disired_rotation_y;
+                            }
+
+                            if (dif > 0)
+                            {
+
+                                float change = (500 * Time.deltaTime) * dragon_walk_rotate_multiplier;
+                                if (Mathf.Abs(change) > Mathf.Abs(dif))
+                                {
+                                    dragon.rotation = Quaternion.Euler(0, disired_rotation_y, 0);
+
+                                }
+                                else
+                                {
+                                    dragon.Rotate(0, change, 0);
+
+                                }
+
 
                             }
                             else
                             {
-                                dragon.Rotate(0, change, 0);
+                                float change = ((-500) * Time.deltaTime) * dragon_walk_rotate_multiplier;
 
+                                if (Mathf.Abs(change) > Mathf.Abs(dif))
+                                {
+                                    dragon.rotation = Quaternion.Euler(0, disired_rotation_y, 0);
+
+                                }
+                                else
+                                {
+                                    dragon.Rotate(0, change, 0);
+
+                                }
                             }
                         }
-                    }
 
 
-                    //movement
-               
-                    if (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift) && tired==0)
-                    {
-                        player.linearVelocity = new Vector3(velocetyXZY.x * (((0.5f * forward)*walkspeed)*sprint_multiplier), player.linearVelocity.y, velocetyXZY.z * (((0.5f * forward) * walkspeed) * sprint_multiplier));
+                        //movement
 
-                      
+                        if (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift) && tired == 0)
+                        {
+                            player.linearVelocity = new Vector3(velocetyXZY.x * (((0.5f * forward) * walkspeed) * sprint_multiplier), player.linearVelocity.y, velocetyXZY.z * (((0.5f * forward) * walkspeed) * sprint_multiplier));
+
+
                             stanima -= Time.deltaTime * STANIMA_sprint_multiplier;
 
-                        
 
-
-                    }
-                    else
-                    {
-                        player.linearVelocity = new Vector3(velocetyXZY.x * ((0.5f * forward) * walkspeed), player.linearVelocity.y, velocetyXZY.z * ((0.5f * forward) * walkspeed));
-
-                        stanima -= Time.deltaTime * STANIMA_sprint_multiplier;
-
-
-                    }
-
-
-
-
-
-                }
-                else if (forward == 0 && side != 0)
-                {
-
-                    //rotation
-
-                    float disired_rotation_y2 = disired_rotation_y + (90 * side);
-                    if (d_rot_y == disired_rotation_y2)
-                    {
-                        dragon.rotation = Quaternion.Euler(0, disired_rotation_y2, 0);
-
-                    }
-                    else
-                    {
-                        float dif = disired_rotation_y - d_rot_y;
-
-                        if (dif > 180 || dif < (-180))
-                        {
-                            dif = d_rot_y - disired_rotation_y;
-                        }
-
-                        if (dif > 0)
-                        {
-
-                            float change = (500 * Time.deltaTime) * dragon_walk_rotate_multiplier;
-                            if (Mathf.Abs(change) > Mathf.Abs(dif))
-                            {
-                                dragon.rotation = Quaternion.Euler(0, disired_rotation_y, 0);
-
-                            }
-                            else
-                            {
-                                dragon.Rotate(0, change, 0);
-
-                            }
 
 
                         }
                         else
                         {
-                            float change = ((-500) * Time.deltaTime) * dragon_walk_rotate_multiplier;
+                            player.linearVelocity = new Vector3(velocetyXZY.x * ((0.5f * forward) * walkspeed), player.linearVelocity.y, velocetyXZY.z * ((0.5f * forward) * walkspeed));
 
-                            if (Mathf.Abs(change) > Mathf.Abs(dif))
+                            stanima -= Time.deltaTime * STANIMA_walk_multiplier;
+
+
+                        }
+
+
+
+
+
+                    }
+                    else if (forward == 0 && side != 0)
+                    {
+
+                        //rotation
+
+                        float disired_rotation_y2 = disired_rotation_y + (90 * side);
+                        if (d_rot_y == disired_rotation_y2)
+                        {
+                            dragon.rotation = Quaternion.Euler(0, disired_rotation_y2, 0);
+
+                        }
+                        else
+                        {
+                            float dif = disired_rotation_y - d_rot_y;
+
+                            if (dif > 180 || dif < (-180))
                             {
-                                dragon.rotation = Quaternion.Euler(0, disired_rotation_y, 0);
+                                dif = d_rot_y - disired_rotation_y;
+                            }
+
+                            if (dif > 0)
+                            {
+
+                                float change = (500 * Time.deltaTime) * dragon_walk_rotate_multiplier;
+                                if (Mathf.Abs(change) > Mathf.Abs(dif))
+                                {
+                                    dragon.rotation = Quaternion.Euler(0, disired_rotation_y, 0);
+
+                                }
+                                else
+                                {
+                                    dragon.Rotate(0, change, 0);
+
+                                }
+
 
                             }
                             else
                             {
-                                dragon.Rotate(0, change, 0);
+                                float change = ((-500) * Time.deltaTime) * dragon_walk_rotate_multiplier;
 
+                                if (Mathf.Abs(change) > Mathf.Abs(dif))
+                                {
+                                    dragon.rotation = Quaternion.Euler(0, disired_rotation_y, 0);
+
+                                }
+                                else
+                                {
+                                    dragon.Rotate(0, change, 0);
+
+                                }
                             }
+
                         }
 
-                    }
-
-                    //movement
+                        //movement
 
 
-                    if (side == 1)
-                    {
-
-                        player.linearVelocity = new Vector3(velocetyRIGHT.x * 0.3f, player.linearVelocity.y, velocetyRIGHT.z * 0.3f);
-                        stanima -= Time.deltaTime * STANIMA_sprint_multiplier;
-
-
-                    }
-                    else
-                    {
-                        player.linearVelocity = new Vector3((velocetyLEFT.x * 0.3f)*walkspeed, player.linearVelocity.y, (velocetyLEFT.z * 0.3f)*walkspeed);
-                        stanima -= Time.deltaTime * STANIMA_walk_multiplier;
-
-                    }
-
-
-                }
-                else if (forward != 0 && side != 0)
-                {
-                    if (forward == 1)
-                    {
-                        camera_correct = ((side * -2000) * Time.deltaTime);
-                    }
-                    
-                    //rotation
-                    if (d_rot_y == disired_rotation_y)
-                    {
-                        dragon.rotation = Quaternion.Euler(0, disired_rotation_y, 0);
-
-                    }
-                    else
-                    {
-
-                        float dif = disired_rotation_y - d_rot_y;
-
-                        if (dif > 180 || dif < (-180))
-                        {
-                            dif = d_rot_y - disired_rotation_y;
-                        }
-
-                        if (dif > 0)
+                        if (side == 1)
                         {
 
-                            float change = (500 * Time.deltaTime) * dragon_walk_rotate_multiplier;
-                            if (Mathf.Abs(change) > Mathf.Abs(dif))
-                            {
-                                dragon.rotation = Quaternion.Euler(0, disired_rotation_y, 0);
-
-                            }
-                            else
-                            {
-                                dragon.Rotate(0, change, 0);
-
-                            }
+                            player.linearVelocity = new Vector3((velocetyRIGHT.x * 0.3f) * walkspeed, player.linearVelocity.y, (velocetyRIGHT.z * 0.3f) * walkspeed);
+                            stanima -= Time.deltaTime * STANIMA_walk_multiplier;
 
 
                         }
                         else
                         {
-                            float change = ((-500) * Time.deltaTime) * dragon_walk_rotate_multiplier;
+                            player.linearVelocity = new Vector3((velocetyLEFT.x * 0.3f) * walkspeed, player.linearVelocity.y, (velocetyLEFT.z * 0.3f) * walkspeed);
+                            stanima -= Time.deltaTime * STANIMA_walk_multiplier;
 
-                            if (Mathf.Abs(change) > Mathf.Abs(dif))
+                        }
+
+
+                    }
+                    else if (forward != 0 && side != 0)
+                    {
+                        if (forward == 1)
+                        {
+                            camera_correct = ((side * -2000) * Time.deltaTime);
+                        }
+
+                        //rotation
+                        if (d_rot_y == disired_rotation_y)
+                        {
+                            dragon.rotation = Quaternion.Euler(0, disired_rotation_y, 0);
+
+                        }
+                        else
+                        {
+
+                            float dif = disired_rotation_y - d_rot_y;
+
+                            if (dif > 180 || dif < (-180))
                             {
-                                dragon.rotation = Quaternion.Euler(0, disired_rotation_y, 0);
+                                dif = d_rot_y - disired_rotation_y;
+                            }
+
+                            if (dif > 0)
+                            {
+
+                                float change = (500 * Time.deltaTime) * dragon_walk_rotate_multiplier;
+                                if (Mathf.Abs(change) > Mathf.Abs(dif))
+                                {
+                                    dragon.rotation = Quaternion.Euler(0, disired_rotation_y, 0);
+
+                                }
+                                else
+                                {
+                                    dragon.Rotate(0, change, 0);
+
+                                }
+
 
                             }
                             else
                             {
-                                dragon.Rotate(0, change, 0);
+                                float change = ((-500) * Time.deltaTime) * dragon_walk_rotate_multiplier;
 
+                                if (Mathf.Abs(change) > Mathf.Abs(dif))
+                                {
+                                    dragon.rotation = Quaternion.Euler(0, disired_rotation_y, 0);
+
+                                }
+                                else
+                                {
+                                    dragon.Rotate(0, change, 0);
+
+                                }
                             }
+
                         }
 
-                    }
+
+                        //movement
 
 
-                    //movement
+                        if (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift) && tired == 0)
+                        {
 
+                            player.linearVelocity = new Vector3(velocetyXZY.x * (((0.5f * forward) * walkspeed) * sprint_multiplier), player.linearVelocity.y, velocetyXZY.z * (((0.5f * forward) * walkspeed) * sprint_multiplier));
+                            stanima -= Time.deltaTime * STANIMA_sprint_multiplier;
 
-                    if (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift) && tired==0)
-                    {
-                    
-                        player.linearVelocity = new Vector3(velocetyXZY.x * (((0.5f * forward) * walkspeed) * sprint_multiplier), player.linearVelocity.y, velocetyXZY.z * (((0.5f * forward) * walkspeed) * sprint_multiplier));
+                        }
+                        else
+                        {
+                            player.linearVelocity = new Vector3(velocetyXZY.x * ((0.5f * forward) * walkspeed), player.linearVelocity.y, velocetyXZY.z * ((0.5f * forward) * walkspeed));
+                            stanima -= Time.deltaTime * STANIMA_walk_multiplier;
+
+                        }
+
 
                     }
                     else
                     {
-                        player.linearVelocity = new Vector3(velocetyXZY.x * ((0.5f * forward) * walkspeed), player.linearVelocity.y, velocetyXZY.z * ((0.5f * forward) * walkspeed));
-
+                        stanima -= Time.deltaTime * STANIMA_stand_multiplier;
                     }
 
 
                 }
+                 else
+                {
+                    stanima -= (Time.deltaTime*0.5f) * STANIMA_stand_multiplier;
+
+                }
+
+
 
 
 
                 break;
             case 'f': //what to do on each frame while flying
+                falling = 0;
 
+                camera_correct = 0;
                 //dragon rotation
                 dragon.rotation = Quaternion.Euler((fakepoint.rotation.eulerAngles.x)-5, fakepoint.rotation.eulerAngles.y, tilt);
 
@@ -887,6 +946,9 @@ public class Movement : MonoBehaviour
 
                 break;
             case 'g':
+                falling = 0;
+                tilt = 0;
+                camera_correct = 0;
                 dragon.rotation = Quaternion.Euler((fakepoint.rotation.eulerAngles.x)-5, fakepoint.rotation.eulerAngles.y, tilt);
 
 
@@ -905,7 +967,7 @@ public class Movement : MonoBehaviour
 
                     print(" step 3 " + Mathf.Clamp(((point.localRotation.eulerAngles.x) - 5), 0, 90));
 
-                    TOTALMOMENTUM = Mathf.Clamp(TOTALMOMENTUM + ((Time.deltaTime*0.8f) * Mathf.Abs(presentageUP)), 0.3f, 15);
+                    TOTALMOMENTUM = Mathf.Clamp(TOTALMOMENTUM + ((Time.deltaTime*0.8f) * Mathf.Abs(presentageUP)), 0.3f, 13);
 
                     momentumDown = TOTALMOMENTUM * presentageUP;
                     momentumforward = TOTALMOMENTUM*(1 - presentageUP);
@@ -936,11 +998,11 @@ public class Movement : MonoBehaviour
                     print("A");
 
 
-                    TOTALMOMENTUM = Mathf.Clamp(TOTALMOMENTUM - ((Time.deltaTime*0.8f) * Mathf.Abs(presentageUP)), 0.3f, 15);
+                    TOTALMOMENTUM = Mathf.Clamp(TOTALMOMENTUM - ((Time.deltaTime*1.8f) * Mathf.Abs(presentageUP)), 0.3f, 13);
 
-                    if (TOTALMOMENTUM <=0.1f)
+                    if (TOTALMOMENTUM <=0.5f)
                     {
-                        player.useGravity = true;
+                        mode = 'w';
                     }
                     else
                     {
@@ -972,12 +1034,9 @@ public class Movement : MonoBehaviour
         if (canfly > 0)
         {
            
-                canfly -= Time.deltaTime;
+           canfly = Mathf.Clamp(canfly- Time.deltaTime,0,10000);
             
-            if (canfly < 0)
-            {
-                canfly = 0;
-            }
+           
         }
 
 
