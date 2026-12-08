@@ -4,6 +4,7 @@ using System.Reflection;
 using System.Collections;
 using UnityEngine.InputSystem;
 using System;
+using System.Diagnostics.CodeAnalysis;
 
 public class Movement : MonoBehaviour
 {
@@ -114,6 +115,8 @@ public class Movement : MonoBehaviour
 
 
     public float STANIMA_stand_fly_multiplier = 1;
+
+    public float STANIMA_glide_multiplier = -0.5f;
 
     public int tired = 0;
 
@@ -271,6 +274,9 @@ public class Movement : MonoBehaviour
 
             case 'w':
 
+                flytime = 0;
+                fastfly = false;
+
                 if ( (player_hitbox.collideing == 0 && player.linearVelocity.y < -0.5f)  || (player.linearVelocity.y < -10 && player_hitbox.collideing_old==player_hitbox.collideing))
                 {
                     falling += Time.deltaTime;
@@ -302,8 +308,6 @@ public class Movement : MonoBehaviour
 
                 dragon_rotation = d_rot_y;
 
-                 if (falling<2)
-                {
                     if (forward != 0 && side == 0)
                     {
 
@@ -540,16 +544,22 @@ public class Movement : MonoBehaviour
                     }
                     else
                     {
-                        stanima -= Time.deltaTime * STANIMA_stand_multiplier;
+                    
+                    
+                    if (player_hitbox.collideing==0 || falling>1)
+                    {
+                        stanima -= (Time.deltaTime*0.15f) * STANIMA_stand_multiplier;
+
+                    }
+                    else
+                    {
+                        stanima -= (Time.deltaTime) * STANIMA_stand_multiplier;
+
                     }
 
-
                 }
-                 else
-                {
-                    stanima -= (Time.deltaTime*0.5f) * STANIMA_stand_multiplier;
 
-                }
+
 
 
 
@@ -696,7 +706,7 @@ public class Movement : MonoBehaviour
                             if (Input.GetKeyDown(KeyCode.E))
                             {
                                 fastfly = true;
-                                boost = 5f;
+                                boost = 6f;
                             }
                         }
                         else
@@ -950,6 +960,7 @@ public class Movement : MonoBehaviour
                 tilt = 0;
                 camera_correct = 0;
                 dragon.rotation = Quaternion.Euler((fakepoint.rotation.eulerAngles.x)-5, fakepoint.rotation.eulerAngles.y, tilt);
+                stanima -= Time.deltaTime * STANIMA_glide_multiplier;
 
 
 
