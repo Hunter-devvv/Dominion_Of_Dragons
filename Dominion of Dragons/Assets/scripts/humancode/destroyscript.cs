@@ -11,7 +11,7 @@ public class destroyscript : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("camp") || collision.gameObject.CompareTag("city"))
         {
-            //code
+           //kinda usless script rn, but might make use out of it later
         }
     }
 }
