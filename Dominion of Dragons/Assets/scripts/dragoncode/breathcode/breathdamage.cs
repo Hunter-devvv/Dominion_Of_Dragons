@@ -47,8 +47,8 @@ public class breathdamage : MonoBehaviour
                 }
                 if (Flamebreath == true)
                 {
-                    //work in progress
-                    //targets.GetComponent<NewMonoBehaviourScript>().raypos = hitpoint;
+                    //testing rn
+                    Enemyscript.dammage_over_time = new(1,2,3);
                 }
             }
 
