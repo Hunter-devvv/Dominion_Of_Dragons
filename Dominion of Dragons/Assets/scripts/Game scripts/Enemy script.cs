@@ -1,10 +1,43 @@
+using System;
+using System.Collections;
 using Unity.VisualScripting;
+using Unity.VisualScripting.Antlr3.Runtime.Misc;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class NewMonoBehaviourScript : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    public float helth_maximum = 100;
+
+
+   [Header("assigned vareables")]
+
+     public Rigidbody player;
+
+    public stats player_stats;
+
+    public Movement player_movement;
+
+    private Rigidbody enemy;
+
+    public GameObject projectile;
+
+    public LayerMask Map_objects;
+
+
+    public LineRenderer Line;
+
+    
+
+    [Header("debugging/viewing vareables")]
+
+    public bool attacking = false;
+
+    public float cooldown = 0;
+
+    public Vector3 distanceXYZ;
+    public float distanceTOTAL;
+
+    public bool see_player;
 
     public float helth_current = 0;
 
@@ -31,12 +64,111 @@ public class NewMonoBehaviourScript : MonoBehaviour
     [Header("how much longer each of the custom condishions will last")]
     public float[] Condishions_durations = new float[5] {0,0,0,0,0};
 
+    [Header("editing vareables")]
+    public float helth_maximum = 100;
+
+    public bool standing_guard;
+
+    public float sight_distance_far;
+
+    public float sight_distance_close;
+
+    public float speed;
+
+
+    [Header("a=archer k=knight m=mage")]
+    public char type;
+
+
 
     void Start()
     {
+        cooldown = 0;
+        attacking = false;
         //NewMonoBehaviourScript = GetComponent<NewMonoBehaviourScript>();
         helth_current = helth_maximum;
         is_alive = true;
+
+        enemy = gameObject.GetComponent<Rigidbody>();
+
+        see_player = false;
+        Line.gameObject.SetActive(false);
+    }
+
+     IEnumerator Melle_attack()
+    {
+        attacking = true;
+        yield return new WaitForSeconds(0.2f);
+
+        if (distanceTOTAL <= 5)
+        {
+         player_stats.health -= 5;
+            cooldown = 1;
+        }
+        else
+        {
+            cooldown = 0.4f;
+        }
+        attacking = false;
+    }
+
+    IEnumerator shoot_arrow()
+    {
+        attacking = true;
+        yield return new WaitForSeconds(0.3f);
+
+        GameObject arrow = Instantiate(projectile,enemy.gameObject.transform);
+
+        Rigidbody arrow_force = arrow.GetComponent<Rigidbody>();
+
+        arrow_force.AddForce(distanceXYZ);
+
+        cooldown = 3;
+        attacking = false;
+    }
+
+    IEnumerator magic_blast()
+    {
+        attacking = true;
+        yield return new WaitForSeconds(1f);
+
+        float count = 0;
+        Line.gameObject.SetActive(true);
+
+        while (count<3)
+        {
+            Line.SetPosition(0, enemy.position);
+            Line.SetPosition(1, player.position);
+
+            count += Time.deltaTime;
+
+            float angle_y = MathF.Atan(distanceXYZ.z / distanceXYZ.x);
+            float angle_x = MathF.Atan(distanceXYZ.y / distanceXYZ.z);
+
+
+            if (Physics.Raycast(new Ray(enemy.position, new Vector3(angle_x, angle_y, 0)), out RaycastHit hit, 500))
+            {
+                if (hit.collider.gameObject.CompareTag("player"))
+                {
+                    player_stats.health -= (Time.deltaTime * 3f);
+                    player_stats.stanima_breath = Mathf.Clamp(player_stats.stanima_breath - (Time.deltaTime * 3f), 0, 1000000);
+                    player_movement.stanima = Mathf.Clamp( player_movement.stanima-(Time.deltaTime * 3f),0,1000000);
+
+
+                }
+
+
+            }
+
+        }
+        Line.gameObject.SetActive(false);
+
+
+
+
+
+        cooldown = 5;
+        attacking = false;
     }
 
     // Update is called once per frame
@@ -97,6 +229,185 @@ public class NewMonoBehaviourScript : MonoBehaviour
                 }
             }
         }
+
+
+        //-----------------------------------
+        //combat and player detection code
+        //-----------------------------------
+
+        if (cooldown > 0)
+        {
+            cooldown = Mathf.Clamp(cooldown - Time.deltaTime, 0, 500);
+        }
+
+        //distance check
+
+        distanceXYZ = new Vector3(player.position.x - enemy.position.x, player.position.y - enemy.position.y, player.position.z - enemy.position.z);
+
+        distanceTOTAL = MathF.Sqrt( (distanceXYZ.x * distanceXYZ.x) + (distanceXYZ.y * distanceXYZ.y) + (distanceXYZ.z * distanceXYZ.z)  );
+
+
+        //checks if enemy can see player
+
+        if (distanceTOTAL <= sight_distance_close || (distanceTOTAL <= (sight_distance_close * 2) && player_movement.mode =='f'))
+        {
+            see_player = true;
+        }
+        else if (distanceTOTAL <= sight_distance_far || (distanceTOTAL <= (sight_distance_far * 2) && player_movement.mode =='f'))
+        {
+
+            if (Physics.Linecast(enemy.position,player.position, Map_objects) )
+            {
+                see_player = false;
+            }
+            else
+            {
+                see_player = true;
+            }
+
+
+        }
+        else
+        {
+            see_player = false;
+        }
+
+
+
+        if (see_player == true)
+        {
+
+        //attacks start
+            if (player_movement.mode == 'w')
+            {
+
+                //ground attacks start
+
+                if (type == 'k')
+                {
+                    if (distanceTOTAL <= 7 && attacking==false && cooldown==0)
+                    {
+                        StartCoroutine(Melle_attack());
+                    }
+                }
+                else if (type=='a')
+                {
+                    if ( attacking == false && cooldown == 0)
+                    {
+                        StartCoroutine(shoot_arrow());
+                    }
+                }
+                else if (type == 'm')
+                {
+                    if (attacking == false && cooldown == 0)
+                    {
+                        StartCoroutine(magic_blast());
+
+                    }
+
+                }
+                //ground attacks end
+
+            }
+            else
+            {
+                //air attacks start
+
+                if (type =='k' || type == 'a')
+                {
+                    StartCoroutine(shoot_arrow());
+
+                }
+                else if (type == 'm')
+                {
+                    if (attacking == false && cooldown == 0)
+                    {
+                        StartCoroutine(magic_blast());
+
+                    }
+
+
+                }
+                //air attacks end
+
+            }
+            //attacks end
+
+
+            //movement start
+            if (player_movement.mode == 'w' && standing_guard==false)
+            {
+                switch (type)
+                {
+                    case 'k':
+
+                        if (distanceTOTAL > 1f)
+                        {
+
+                            enemy.linearVelocity = new Vector3(distanceXYZ.normalized.x * speed, enemy.linearVelocity.y, distanceXYZ.normalized.z * speed);
+                        }
+                        else
+                        {
+                            enemy.linearVelocity = new Vector3(0, enemy.linearVelocity.y, 0);
+
+                        }
+                        break;
+
+                    case 'a':
+
+                        if (distanceTOTAL < 8)
+                        {
+
+                            enemy.linearVelocity = new Vector3(distanceXYZ.normalized.x *(speed*(-0.3f)), enemy.linearVelocity.y, distanceXYZ.normalized.z * (speed * (-0.3f)));
+                        }
+                        else
+                        {
+
+                            enemy.linearVelocity = new Vector3(0, enemy.linearVelocity.y, 0);
+
+                        }
+
+                        break;
+
+                    case 'm':
+
+                        if (distanceTOTAL < 12)
+                        {
+
+                            enemy.linearVelocity = new Vector3(distanceXYZ.normalized.x * (speed * (-0.3f)), enemy.linearVelocity.y, distanceXYZ.normalized.z * (speed * (-0.3f)));
+                        }
+                        else
+                        {
+
+                            enemy.linearVelocity = new Vector3(0, enemy.linearVelocity.y, 0);
+
+                        }
+                        break;
+                }
+            }
+            else
+            {
+                if (distanceTOTAL < 8)
+                {
+
+                    enemy.linearVelocity = new Vector3(distanceXYZ.normalized.x * (speed * (-0.3f)), enemy.linearVelocity.y, distanceXYZ.normalized.z * (speed * (-0.3f)));
+                }
+                else
+                {
+
+                    enemy.linearVelocity = new Vector3(0, enemy.linearVelocity.y, 0);
+
+                }
+            }
+          
+        }
+
+
+
+
+
+
+
 
     }
 }

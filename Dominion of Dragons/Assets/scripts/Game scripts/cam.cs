@@ -135,15 +135,15 @@ public class CAMERA : MonoBehaviour
             if (player_movement.tilt > 1 && (player_movement.fastfly == false || (player_movement.fastfly == true && player_movement.forward == 0) )  )
             {
                 tilt_started = true;
-                camrotation.rotation = Quaternion.Euler(camrotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f) - (((player_movement.tilt - 1) * tilt_cam_rotate_speed) * tilt_turn_camera_ofset_multiplier), 0);
-                fake_camRotation.rotation = Quaternion.Euler(fake_camRotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f) - ((player_movement.tilt - 1) * tilt_cam_rotate_speed), 0);
+                camrotation.rotation = Quaternion.Euler(camrotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f) - ((((player_movement.tilt - 1)/2) * tilt_cam_rotate_speed) * tilt_turn_camera_ofset_multiplier), 0);
+                fake_camRotation.rotation = Quaternion.Euler(fake_camRotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f) - (((player_movement.tilt - 1) / 2) * tilt_cam_rotate_speed), 0);
 
             }
             else if (player_movement.tilt < (-1) && (player_movement.fastfly == false || (player_movement.fastfly == true && player_movement.forward == 0)))
             {
                 tilt_started = true;
-                camrotation.rotation = Quaternion.Euler(camrotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f) - (((player_movement.tilt + 1) * tilt_cam_rotate_speed) * tilt_turn_camera_ofset_multiplier), 0);
-                fake_camRotation.rotation = Quaternion.Euler(fake_camRotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f) - ((player_movement.tilt + 1) * tilt_cam_rotate_speed), 0);
+                camrotation.rotation = Quaternion.Euler(camrotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f) - ((((player_movement.tilt - 1) / 2) * tilt_cam_rotate_speed) * tilt_turn_camera_ofset_multiplier), 0);
+                fake_camRotation.rotation = Quaternion.Euler(fake_camRotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f) - (((player_movement.tilt - 1) / 2) * tilt_cam_rotate_speed), 0);
             }
             else if (player_movement.camera_correct != 0)
             {
