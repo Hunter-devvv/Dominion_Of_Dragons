@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class stats : MonoBehaviour
 {
@@ -15,6 +16,7 @@ public class stats : MonoBehaviour
 
     public int lightning_breath_level = 0;
 
+    
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -30,6 +32,9 @@ public class stats : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if (health <= 0)
+        {
+            SceneManager.LoadScene("game");
+        }
     }
 }

@@ -1,5 +1,4 @@
 using TMPro;
-using UnityEditor.Search;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -50,9 +49,14 @@ public class GUISCRIPT : MonoBehaviour
     {
 
         
-        if (movement_stats.tired > 0)
+        if (movement_stats.tired == 1)
         {
             stanima_fill.color = Color.red;
+        }
+        else if (movement_stats.tired == 2)
+        {
+            stanima_fill.color = Color.yellow;
+
         }
         else
         {
