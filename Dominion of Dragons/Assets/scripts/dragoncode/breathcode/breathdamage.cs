@@ -9,6 +9,7 @@ public class breathdamage : MonoBehaviour
     public bool Flamebreath = true;
     public bool iceBreath = false;
     public bool lightnighbreath = false;
+    public List<GameObject> targets = new List<GameObject>();
 
     void Update()
     {
@@ -26,23 +27,38 @@ public class breathdamage : MonoBehaviour
         Debug.Log("Meow");
     }
 
-    void OnTriggerEnter(Collider other)
+    private void OnTriggerEnter(Collider other)
     {
-        if (CompareTag("enemy"))
+        if (!targets.Contains(other.gameObject))
         {
-            Enemyscript.helth_current -= 10;
-            if(lightnighbreath == true)
+            targets.Add(other.gameObject);
+        }
+        foreach (GameObject obj in targets)
+        {
+            if (obj != null && obj.TryGetComponent<NewMonoBehaviourScript>(out Enemyscript))
             {
-                //stun
+                if (lightnighbreath == true)
+                {
+                    //stun
+                }
+                if (iceBreath == true)
+                {
+                    //icethingy
+                }
+                if (Flamebreath == true)
+                {
+                    //testing rn
+                    Enemyscript.dammage_over_time = new(1,2,3);
+                }
             }
-            if (iceBreath == true)
-            {
-                //icethingy
-            }
-            if(Flamebreath == true)
-            {
 
-            }
+        }
+    }
+    private void OnTriggerExit(Collider other)
+    {
+        if (targets.Contains(other.gameObject))
+        {
+            targets.Remove(other.gameObject);
         }
     }
 }

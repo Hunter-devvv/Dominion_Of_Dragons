@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
 using static UnityEngine.UI.Image;
 
 public class BreathCode : MonoBehaviour
@@ -15,7 +16,8 @@ public class BreathCode : MonoBehaviour
     public float distancemax = 1000f;
     public Vector3 playerpos;
     public float timer = 0;
-    public Vector3 hitpoint;
+    public float breathtimermax = 0.3f;
+    public Vector3 hitpoint = new(1f,1f,1f);
 
     
 
@@ -25,12 +27,12 @@ public class BreathCode : MonoBehaviour
         player = gameObject;
         StartCoroutine(buildtimmer());
     }
-    float speed = 10f;
+   public float speed = 10f;
    public void Update()
    {
         if (Input.GetKey(KeyCode.Mouse0))
         {
-            float step = speed * Time.deltaTime;
+            
             damagecollider.SetActive(true);
             playerpos = player.transform.position;
             Vector3 fwd = transform.TransformDirection(Vector3.forward);
@@ -46,17 +48,21 @@ public class BreathCode : MonoBehaviour
                 timer = 0;
                 Instantiate(breath, playerpos, transform.rotation);
             }
-            transform.position = Vector3.MoveTowards(transform.position, hitpoint, step);
+            
         }
         if (Input.GetKeyUp(KeyCode.Mouse0))
         {
             damagecollider.SetActive(false);
         }
-   }
+        float step = speed * Time.deltaTime;
+        Vector3 movetoo = new(-200f, 93.6147f, 12.0893f);
+        transform.position = Vector3.MoveTowards(transform.position, movetoo, step);
+    }
+
 
     IEnumerator buildtimmer()
     {
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSeconds(0.2f);
         timer = 0.5f;
         StartCoroutine(buildtimmer());
     }
