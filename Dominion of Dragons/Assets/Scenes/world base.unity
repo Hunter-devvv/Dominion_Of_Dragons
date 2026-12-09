@@ -2896,7 +2896,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: 002c22bc883cb2747b9ab7edf39129f4, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2937,8 +2937,8 @@ Transform:
   m_GameObject: {fileID: 1475950847}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.6694981, z: -0, w: 0.7428138}
-  m_LocalPosition: {x: 5.2150702, y: 90.125, z: 32.294174}
-  m_LocalScale: {x: 1, y: 25.750696, z: 26.499283}
+  m_LocalPosition: {x: -112.5326, y: 90.125, z: 44.5522}
+  m_LocalScale: {x: 1, y: 25.750696, z: 263.26773}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -3754,13 +3754,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1761033403}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.43312794, y: -0.56662375, z: 0.48438114, w: 0.5066682}
-  m_LocalPosition: {x: 4.8, y: 114.31, z: 20.43}
+  m_LocalRotation: {x: -0.037694056, y: -0.71220887, z: 0.6972865, w: 0.07161903}
+  m_LocalPosition: {x: -76.8, y: 288.1, z: 11.3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 81.051, y: -96.395, z: 0}
+  m_LocalEulerAnglesHint: {x: 81.051, y: -96.395, z: 80.848}
 --- !u!114 &1761033407
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4499,6 +4499,18 @@ PrefabInstance:
       propertyPath: m_TagString
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 5649867224042366182, guid: aacd0dd2c3956d34dbdc25c978931665, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 002c22bc883cb2747b9ab7edf39129f4, type: 2}
+    - target: {fileID: 7283067109601272674, guid: aacd0dd2c3956d34dbdc25c978931665, type: 3}
+      propertyPath: speed
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 7283067109601272674, guid: aacd0dd2c3956d34dbdc25c978931665, type: 3}
+      propertyPath: breathtimermax
+      value: 0.4
+      objectReference: {fileID: 0}
     - target: {fileID: 7283067109601272674, guid: aacd0dd2c3956d34dbdc25c978931665, type: 3}
       propertyPath: damagecollider
       value: 
@@ -4517,7 +4529,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7925323574286319757, guid: aacd0dd2c3956d34dbdc25c978931665, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 6.8804
+      value: 11.1
       objectReference: {fileID: 0}
     - target: {fileID: 7925323574286319757, guid: aacd0dd2c3956d34dbdc25c978931665, type: 3}
       propertyPath: m_LocalPosition.y
