@@ -341,7 +341,7 @@ public class NewMonoBehaviourScript : MonoBehaviour
                 {
                     case 'k':
 
-                        if (distanceTOTAL > 1f)
+                        if (distanceTOTAL > 2.5f)
                         {
 
                             enemy.linearVelocity = new Vector3(distanceXYZ.normalized.x * speed, enemy.linearVelocity.y, distanceXYZ.normalized.z * speed);
