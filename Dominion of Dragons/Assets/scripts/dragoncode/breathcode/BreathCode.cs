@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEditor.Build;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
@@ -16,21 +17,23 @@ public class BreathCode : MonoBehaviour
     public Vector3 playerpos;
     public float timer = 0f;
     public float timerlimit = 0f; //the max timer, used for damage and effect timer
-    public Vector3 hitpoint = new(1f,1f,1f);
+    public Vector3 hitpoint = new(1f, 1f, 1f);
 
-    
+
 
     void Start()
     {
         player = gameObject;
         StartCoroutine(buildtimmer());
+        //damagecollider = GameObject.Find("hitbox"); would like to have something that does this, but when the model changes, will need to change it, so WIP
+        damagecollider.SetActive(false);
     }
-   public float speed = 10f;
-   public void Update()
-   {
+    public float speed = 10f;
+    public void Update()
+    {
         if (Input.GetKey(KeyCode.Mouse0))
         {
-            
+
             damagecollider.SetActive(true);
             playerpos = player.transform.position;
             Vector3 fwd = transform.TransformDirection(Vector3.forward);
@@ -45,7 +48,7 @@ public class BreathCode : MonoBehaviour
                 timer = 0;
                 Instantiate(breath, playerpos, transform.rotation);
             }
-            
+
         }
         if (Input.GetKeyUp(KeyCode.Mouse0))
         {
@@ -63,7 +66,7 @@ public class BreathCode : MonoBehaviour
 
     void OnCollisionExit(Collision collision)
     {
-        Targeteffect = collision.gameObject;
-        Targeteffect.GetComponent<breathvisualmovement>().raypos = hitpoint;
+            Targeteffect = collision.gameObject;
+            Targeteffect.GetComponent<breathvisualmovement>().raypos = hitpoint;
     }
 }
