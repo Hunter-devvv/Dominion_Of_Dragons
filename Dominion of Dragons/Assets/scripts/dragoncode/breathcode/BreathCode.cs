@@ -8,22 +8,20 @@ using static UnityEngine.UI.Image;
 
 public class BreathCode : MonoBehaviour
 {
-    public BreathCode breathcode;
-    public GameObject breath;
-    public GameObject player;
-    public GameObject damagecollider;
-    public GameObject Targeteffect;
-    public float distancemax = 1000f;
+    public GameObject breath; //breath effect
+    public GameObject player; //player
+    public GameObject damagecollider; //damage hitbox
+    public GameObject Targeteffect; //the breath effect obj, used to set the transform for that
+    public float distancemax = 1000f; //the max distance for the ray
     public Vector3 playerpos;
-    public float timer = 0;
-    public float breathtimermax = 0.3f;
+    public float timer = 0f;
+    public float timerlimit = 0f; //the max timer, used for damage and effect timer
     public Vector3 hitpoint = new(1f,1f,1f);
 
     
 
     void Start()
     {
-        breathcode = GetComponent<BreathCode>();
         player = gameObject;
         StartCoroutine(buildtimmer());
     }
@@ -41,9 +39,8 @@ public class BreathCode : MonoBehaviour
                 Debug.DrawRay(transform.position, fwd * distancemax, Color.yellow);
                 hitpoint = hit.point;
                 Debug.Log("hit point = " + hitpoint);
-                //test thing
             }
-            if (timer == 0.5)
+            if (timer == timerlimit)
             {
                 timer = 0;
                 Instantiate(breath, playerpos, transform.rotation);
@@ -54,16 +51,13 @@ public class BreathCode : MonoBehaviour
         {
             damagecollider.SetActive(false);
         }
-        float step = speed * Time.deltaTime;
-        Vector3 movetoo = new(-200f, 93.6147f, 12.0893f);
-        transform.position = Vector3.MoveTowards(transform.position, movetoo, step);
     }
 
 
     IEnumerator buildtimmer()
     {
-        yield return new WaitForSeconds(0.2f);
-        timer = 0.5f;
+        yield return new WaitForSeconds(timerlimit);
+        timer = timerlimit;
         StartCoroutine(buildtimmer());
     }
 
