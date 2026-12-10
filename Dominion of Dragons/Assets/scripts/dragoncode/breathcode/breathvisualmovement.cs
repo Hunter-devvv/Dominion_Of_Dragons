@@ -14,7 +14,6 @@ public class breathvisualmovement : MonoBehaviour
     void Update()
     {
         float step = particlespeed * Time.deltaTime;
-        //transform.position = raypos;
         transform.position = Vector3.MoveTowards(transform.position, raypos, step);
     }
     private void FixedUpdate()

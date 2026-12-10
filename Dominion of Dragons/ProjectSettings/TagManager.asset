@@ -9,6 +9,7 @@ TagManager:
   - city
   - the world
   - dragonarea
+  - effects
   layers:
   - Default
   - TransparentFX
