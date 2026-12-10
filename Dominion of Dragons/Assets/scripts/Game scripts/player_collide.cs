@@ -20,23 +20,23 @@ public class player_collide : MonoBehaviour
         if (player_move.mode == 'f')
         {
 
-            if (player_move.fastfly == true)
+            if (player_move.fast_fly == true)
             {
-                if (player_move.flytime > 6)
+                if (player_move.fly_time > 6)
                 {
                     player_move.mode = 'w';
                     player_move.canfly = 10;
                     stat.health -= 15;
                     print("hit 3");
-                    player_move.flytime = 0;
+                    player_move.fly_time = 0;
 
                 }
-                else if (player_move.flytime > 3)
+                else if (player_move.fly_time > 3)
                 {
                     player_move.mode = 'w';
                     player_move.canfly = 5;
                     print("hit 2");
-                    player_move.flytime = 0;
+                    player_move.fly_time = 0;
 
 
                 }
@@ -44,7 +44,7 @@ public class player_collide : MonoBehaviour
                 {
                     player_move.mode = 'w';
                     print("hit 1");
-                    player_move.flytime = 0;
+                    player_move.fly_time = 0;
 
 
                 }
@@ -54,7 +54,7 @@ public class player_collide : MonoBehaviour
         if (player_move.mode == 'g')
         {
             player_move.mode = 'w';
-            player_move.flytime = 0;
+            player_move.fly_time = 0;
 
 
         }

@@ -117,14 +117,35 @@ public class NewMonoBehaviourScript : MonoBehaviour
         attacking = true;
         yield return new WaitForSeconds(0.3f);
 
-        GameObject arrow = Instantiate(projectile,enemy.gameObject.transform);
+        GameObject arrow = Instantiate(projectile);
+        arrow.SetActive(true);
+        arrow.name = "arrow";
+        arrow.transform.position = enemy.position;
 
         Rigidbody arrow_force = arrow.GetComponent<Rigidbody>();
 
-        arrow_force.AddForce(distanceXYZ);
+        arrow_force.position = enemy.position;
+        
+        arrow_force.AddForce(distanceXYZ*65);
 
-        cooldown = 3;
+        arrow_force.AddForce(UnityEngine.Random.Range(-3, 3), 0.5f , UnityEngine.Random.Range(-3, 3));
+
+        arrow_force.useGravity = false;
+        cooldown = 3f;
         attacking = false;
+
+        yield return new WaitForSeconds(0.1f);
+
+        arrow_force.useGravity = true;
+
+
+        yield return new WaitForSeconds(5f);
+        if (arrow)
+        {
+            Destroy(arrow);
+
+        }
+
     }
 
     IEnumerator magic_blast()
@@ -135,30 +156,44 @@ public class NewMonoBehaviourScript : MonoBehaviour
         float count = 0;
         Line.gameObject.SetActive(true);
 
-        while (count<3)
+        while (count<=4)
         {
-            Line.SetPosition(0, enemy.position);
-            Line.SetPosition(1, player.position);
+            Line.SetPosition(0,new Vector3(0,0,0));
+            Line.SetPosition(1, distanceXYZ);
 
             count += Time.deltaTime;
 
-            float angle_y = MathF.Atan(distanceXYZ.z / distanceXYZ.x);
-            float angle_x = MathF.Atan(distanceXYZ.y / distanceXYZ.z);
+            float angle_y = MathF.Atan((distanceXYZ.z * Mathf.Rad2Deg) / (distanceXYZ.x * Mathf.Rad2Deg));
+            float angle_x = MathF.Atan((distanceXYZ.y * Mathf.Rad2Deg) / (distanceXYZ.z * Mathf.Rad2Deg));
 
 
             if (Physics.Raycast(new Ray(enemy.position, new Vector3(angle_x, angle_y, 0)), out RaycastHit hit, 500))
             {
-                if (hit.collider.gameObject.CompareTag("player"))
+                if (hit.collider.gameObject.CompareTag("Player"))
                 {
                     player_stats.health -= (Time.deltaTime * 3f);
                     player_stats.stanima_breath = Mathf.Clamp(player_stats.stanima_breath - (Time.deltaTime * 3f), 0, 1000000);
                     player_movement.stanima = Mathf.Clamp( player_movement.stanima-(Time.deltaTime * 3f),0,1000000);
 
+                    Line.SetPosition(1, distanceXYZ);
+                    print("HIT REAL");
+                }
+                else
+                {
+                    Line.SetPosition(1, hit.collider.gameObject.transform.position - enemy.position);
+                    print("HIT");
 
                 }
 
 
             }
+            else
+            {
+                Line.SetPosition(1, distanceXYZ);
+
+            }
+
+            yield return null;
 
         }
         Line.gameObject.SetActive(false);
@@ -315,7 +350,11 @@ public class NewMonoBehaviourScript : MonoBehaviour
 
                 if (type =='k' || type == 'a')
                 {
-                    StartCoroutine(shoot_arrow());
+                    if (attacking == false && cooldown == 0)
+                    {
+                        StartCoroutine(shoot_arrow());
+
+                    }
 
                 }
                 else if (type == 'm')
