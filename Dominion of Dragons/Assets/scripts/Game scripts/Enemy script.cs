@@ -166,8 +166,11 @@ public class NewMonoBehaviourScript : MonoBehaviour
             float angle_y = MathF.Atan((distanceXYZ.z * Mathf.Rad2Deg) / (distanceXYZ.x * Mathf.Rad2Deg));
             float angle_x = MathF.Atan((distanceXYZ.y * Mathf.Rad2Deg) / (distanceXYZ.z * Mathf.Rad2Deg));
 
+            RaycastHit hit;
 
-            if (Physics.Raycast(new Ray(enemy.position, new Vector3(angle_x, angle_y, 0)), out RaycastHit hit, 500))
+            //if (Physics.Raycast(new Ray(enemy.position, new Vector3(angle_x, angle_y, 0)), out RaycastHit hit, 500))
+
+            if (Physics.Linecast(enemy.position,player.position, out hit))
             {
                 if (hit.collider.gameObject.CompareTag("Player"))
                 {
@@ -394,7 +397,7 @@ public class NewMonoBehaviourScript : MonoBehaviour
 
                     case 'a':
 
-                        if (distanceTOTAL < 8)
+                        if (distanceTOTAL < 10)
                         {
 
                             enemy.linearVelocity = new Vector3(distanceXYZ.normalized.x *(speed*(-0.3f)), enemy.linearVelocity.y, distanceXYZ.normalized.z * (speed * (-0.3f)));
@@ -410,7 +413,7 @@ public class NewMonoBehaviourScript : MonoBehaviour
 
                     case 'm':
 
-                        if (distanceTOTAL < 12)
+                        if (distanceTOTAL < 15)
                         {
 
                             enemy.linearVelocity = new Vector3(distanceXYZ.normalized.x * (speed * (-0.3f)), enemy.linearVelocity.y, distanceXYZ.normalized.z * (speed * (-0.3f)));

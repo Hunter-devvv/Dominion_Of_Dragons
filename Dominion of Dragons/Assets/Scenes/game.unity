@@ -128061,7 +128061,7 @@ GameObject:
   - component: {fileID: 171343197}
   m_Layer: 3
   m_Name: meshurer
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -128192,7 +128192,7 @@ Rigidbody:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 8
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 1
@@ -404122,7 +404122,7 @@ Transform:
   m_GameObject: {fileID: 546769053}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1.9000034, y: 0.6999999, z: 6.920002}
+  m_LocalPosition: {x: -6.699998, y: 0.6999999, z: 47.07}
   m_LocalScale: {x: 1.312, y: 1.4092, z: 1.3507}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -509332,7 +509332,7 @@ GameObject:
   - component: {fileID: 694033035}
   m_Layer: 3
   m_Name: meshurer 2
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -624596,12 +624596,12 @@ BoxCollider:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 128
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 895
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -744943,13 +744943,13 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1021829930}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: breathstuff
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1021829930
 Transform:
   m_ObjectHideFlags: 0
@@ -1439245,9 +1439245,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1970598129}
   - component: {fileID: 1970598128}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: GameObject
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
