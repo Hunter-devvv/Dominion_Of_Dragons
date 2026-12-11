@@ -3,6 +3,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Threading;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class breathdamage : MonoBehaviour
@@ -14,7 +15,7 @@ public class breathdamage : MonoBehaviour
     BreathCode code2;
     public GameObject player2;
     public List<GameObject> targets = new List<GameObject>();
-    public List<NewMonoBehaviourScript> testcode = new List<NewMonoBehaviourScript>();
+    // public List<NewMonoBehaviourScript> testcode = new List<NewMonoBehaviourScript>();
     private float timer2 = 0f;
     private float timerlimit2 = 0f;
 
@@ -34,19 +35,19 @@ public class breathdamage : MonoBehaviour
     {
         player2 = GameObject.Find("player");
         code2 = player2.GetComponent<BreathCode>();
-       // timerlimit2 = code2.timerlimit;
+        // timerlimit2 = code2.timerlimit;
     }
-    GameObject obj;
-    private void OnTriggerEnter(Collider other)
+    void OnTriggerEnter(Collider other)
     {
-        //if (!targets.Contains(other.gameObject))
-        //{
-        //    targets.Add(other.gameObject);
-        //    obj.TryGetComponent<NewMonoBehaviourScript>(out Enemyscript);
-        //}
+        if (!this.targets.Contains(other.gameObject))
+        {
+            //this.targets.Add(other.obj);
+            other.TryGetComponent<NewMonoBehaviourScript>(out Enemyscript);
+        }
         if(other.TryGetComponent<NewMonoBehaviourScript>(out var targets))
         {
             Debug.Log("Meow");
+            //testing
         }
         //foreach (GameObject obj in code2)
         //{
@@ -69,7 +70,6 @@ public class breathdamage : MonoBehaviour
         //            }
         //        }
         //    }
-
         //}
     }
 
