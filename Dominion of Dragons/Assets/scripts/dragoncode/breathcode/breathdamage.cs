@@ -12,72 +12,51 @@ public class breathdamage : MonoBehaviour
     public bool Flamebreath = true;
     public bool iceBreath = false;
     public bool lightnighbreath = false;
+    public bool candamage = false;
     BreathCode code2;
     public GameObject player2;
-    public List<GameObject> targets = new List<GameObject>();
-    // public List<NewMonoBehaviourScript> testcode = new List<NewMonoBehaviourScript>();
-    private float timer2 = 0f;
-    private float timerlimit2 = 0f;
+
 
     void Update()
     {
-        //timer2 = code2.timer;
-        if (Input.GetKeyDown(KeyCode.Alpha1))
-        {
-            Flamebreath = true;
-            iceBreath = false;
-            lightnighbreath=false;
-        }
-        if (Input.GetKeyDown(KeyCode.Alpha2)) { lightnighbreath = true; Flamebreath = false; iceBreath = false; }
-        if (Input.GetKeyDown(KeyCode.Alpha3)) { iceBreath = true; lightnighbreath = false; Flamebreath = false; }
+        //if (Input.GetKeyDown(KeyCode.Alpha1))
+        //{
+        //    Flamebreath = true;
+        //    iceBreath = false;
+        //    lightnighbreath=false;
+        //}
+        //if (Input.GetKeyDown(KeyCode.Alpha2)) { lightnighbreath = true; Flamebreath = false; iceBreath = false; }
+        //if (Input.GetKeyDown(KeyCode.Alpha3)) { iceBreath = true; lightnighbreath = false; Flamebreath = false; }
     }
     private void Start()
     {
-        player2 = GameObject.Find("player");
+        player2 = GameObject.Find("playertemp");
         code2 = player2.GetComponent<BreathCode>();
-        // timerlimit2 = code2.timerlimit;
     }
+    GameObject obj;
     void OnTriggerEnter(Collider other)
     {
-        if (!this.targets.Contains(other.gameObject))
+
+        if (other.CompareTag("enemy"))
         {
-            //this.targets.Add(other.obj);
-            other.TryGetComponent<NewMonoBehaviourScript>(out Enemyscript);
-        }
-        if(other.TryGetComponent<NewMonoBehaviourScript>(out var targets))
-        {
+            obj = other.gameObject;
             Debug.Log("Meow");
-            //testing
+            candamage = true;
+            obj.GetComponent<NewMonoBehaviourScript>().candamageE = candamage;
         }
-        //foreach (GameObject obj in code2)
-        //{
-        //    if (obj != null)
-        //    {
-        //        if (timer2 == timerlimit2)
-        //        {
-        //            if (lightnighbreath == true)
-        //            {
-        //                //stun (?)
-        //            }
-        //            if (iceBreath == true)
-        //            {
-        //                //icethingy (?)
-        //            }
-        //            if (Flamebreath == true)
-        //            {
-        //                Enemyscript.helth_current = -10f;
-        //                Enemyscript.dammage_over_time = new(4, 2, 2);
-        //            }
-        //        }
-        //    }
-        //}
+        if (obj == null)
+        { return;}
+        
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (targets.Contains(other.gameObject))
+        if (other.CompareTag("enemy"))
         {
-            targets.Remove(other.gameObject);
+            obj = other.gameObject;
+            Debug.Log("Meow");
+            candamage = true;
+            obj.GetComponent<NewMonoBehaviourScript>().candamageE = candamage;
         }
     }
 }
