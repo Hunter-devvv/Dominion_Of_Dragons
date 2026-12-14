@@ -18,14 +18,7 @@ public class breathdamage : MonoBehaviour
 
     void Update()
     {
-        //if (Input.GetKeyDown(KeyCode.Alpha1))
-        //{
-        //    Flamebreath = true;
-        //    iceBreath = false;
-        //    lightnighbreath=false;
-        //}
-        //if (Input.GetKeyDown(KeyCode.Alpha2)) { lightnighbreath = true; Flamebreath = false; iceBreath = false; }
-        //if (Input.GetKeyDown(KeyCode.Alpha3)) { iceBreath = true; lightnighbreath = false; Flamebreath = false; }
+
     }
     private void Start()
     {

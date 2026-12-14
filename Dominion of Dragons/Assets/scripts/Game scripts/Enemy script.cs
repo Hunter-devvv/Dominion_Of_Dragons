@@ -474,13 +474,19 @@ arrow.SetActive(true);
           
         }
     }
-    [Header("damage stuff")]
+    [Header("dragonbreath damage stuff")]
     [Serialize] public bool candamageE = false;
-    private bool Flamebreath = true;
-    private bool iceBreath = false;
-    private bool lightnighbreath = false;
+    public bool Flamebreath = true;
+    public bool iceBreath = false;
+    public bool lightnighbreath = false;
     public float timer2 = 0f;
     public float damagetick = 0f; //when the damage tick happens/ the max timer
+    private float backuptick;
+    private bool setbackup = true;
+    public float lightnightcharge = 1f;
+    public float flamedamage = 10f;
+    public float lightningdamage = 70f;
+    public float icedamage = 20f;
     public BreathCode code2;
     public breathdamage breathD;
     public GameObject breath;
@@ -489,20 +495,35 @@ arrow.SetActive(true);
         timer2 += Time.deltaTime;
         if (candamageE == true)
         {
+            if (setbackup == true) { backuptick = damagetick; }
+            Flamebreath = code2.Flamebreath;
+            iceBreath = code2.iceBreath;
+            lightnighbreath = code2.lightnighbreath;
+            if (lightnighbreath == true)
+            { setbackup = false; damagetick = lightnightcharge; }
+            if (lightnighbreath == false)
+            {
+                if (damagetick == backuptick)
+                {
+                    return;
+                }
+                damagetick = backuptick;
+            }
             if (timer2 >= damagetick)
             {
                 timer2 = 0;
                 if (lightnighbreath == true)
                 {
-                    //stun (?)
+                    helth_current = helth_current - lightningdamage;
                 }
                 if (iceBreath == true)
                 {
-                    //icethingy (?)
+                    helth_current = helth_current - icedamage;
+                    Frozen = 0.5f;
                 }
                 if (Flamebreath == true)
                 {
-                    helth_current = helth_current - 10f;
+                    helth_current = helth_current - flamedamage;
                     dammage_over_time = new(4, 2, 2);
                 }
             }

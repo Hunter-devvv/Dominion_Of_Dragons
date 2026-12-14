@@ -17,6 +17,9 @@ public class BreathCode : MonoBehaviour
     public float timer = 0f;
     public float timerlimit = 0f; //the max timer, used for damage and effect timer
     public Vector3 hitpoint = new(1f, 1f, 1f);
+    public bool Flamebreath = true;
+    public bool iceBreath = false;
+    public bool lightnighbreath = false;
 
     void Start()
     {
@@ -28,10 +31,10 @@ public class BreathCode : MonoBehaviour
     public float speed = 10f;
     public void Update()
     {
-        
+
         if (Input.GetKey(KeyCode.Mouse0))
         {
-            if (Targeteffect == null)
+            if (Targeteffect2 == null)
             { Debug.Log("didn't get obj"); }
             damagecollider.SetActive(true);
             playerpos = player.transform.position;
@@ -53,6 +56,9 @@ public class BreathCode : MonoBehaviour
         {
             damagecollider.SetActive(false);
         }
+        if (Input.GetKeyDown(KeyCode.Alpha1)) { Flamebreath = true; iceBreath = false; lightnighbreath = false; Debug.Log("flamebreath"); }
+        if (Input.GetKeyDown(KeyCode.Alpha2)) { lightnighbreath = true; Flamebreath = false; iceBreath = false; Debug.Log("Lightbreath"); }
+        if (Input.GetKeyDown(KeyCode.Alpha3)) { iceBreath = true; lightnighbreath = false; Flamebreath = false; Debug.Log("icebreath"); }
     }
 
 
@@ -63,11 +69,11 @@ public class BreathCode : MonoBehaviour
         StartCoroutine(Buildtimmer());
     }
 
-    public GameObject Targeteffect;  //the breath effect obj, used to set the transform for that
-    void OnCollisionExit(Collision collision)
+    public GameObject Targeteffect2;  //the breath effect obj, used to set the transform for that
+    private void OnTriggerExit(Collider other)
     {
-        Targeteffect = collision.gameObject;
-        Targeteffect.GetComponent<breathvisualmovement>().raypos = hitpoint;
+        Debug.Log("Exitdebug");
+        Targeteffect2 = other.gameObject;
+        Targeteffect2.GetComponent<breathvisualmovement>().raypos = hitpoint;
     }
-
 }
