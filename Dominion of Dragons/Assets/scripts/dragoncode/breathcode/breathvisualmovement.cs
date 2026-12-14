@@ -31,6 +31,11 @@ public class breathvisualmovement : MonoBehaviour
         {
             return;
         }
-        Destroy(gameObject);
+
+
+        Destroy(gameObject,10);
+
+
+
     }
 }
