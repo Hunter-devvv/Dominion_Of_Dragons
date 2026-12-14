@@ -8,7 +8,6 @@ using UnityEngine;
 
 public class breathdamage : MonoBehaviour
 {
-    public NewMonoBehaviourScript Enemyscript;
     public bool Flamebreath = true;
     public bool iceBreath = false;
     public bool lightnighbreath = false;
