@@ -12,28 +12,27 @@ public class BreathCode : MonoBehaviour
     public GameObject breath; //breath effect
     public GameObject player; //player
     public GameObject damagecollider; //damage hitbox
-    public GameObject Targeteffect; //the breath effect obj, used to set the transform for that
     public float distancemax = 1000f; //the max distance for the ray
     public Vector3 playerpos;
     public float timer = 0f;
     public float timerlimit = 0f; //the max timer, used for damage and effect timer
     public Vector3 hitpoint = new(1f, 1f, 1f);
 
-
-
     void Start()
     {
         player = gameObject;
-        StartCoroutine(buildtimmer());
+        StartCoroutine(Buildtimmer());
         //damagecollider = GameObject.Find("hitbox"); would like to have something that does this, but when the model changes, will need to change it, so WIP
         damagecollider.SetActive(false);
     }
     public float speed = 10f;
     public void Update()
     {
+        
         if (Input.GetKey(KeyCode.Mouse0))
         {
-
+            if (Targeteffect == null)
+            { Debug.Log("didn't get obj"); }
             damagecollider.SetActive(true);
             playerpos = player.transform.position;
             Vector3 fwd = transform.TransformDirection(Vector3.forward);
@@ -57,16 +56,18 @@ public class BreathCode : MonoBehaviour
     }
 
 
-    IEnumerator buildtimmer()
+    IEnumerator Buildtimmer()
     {
         yield return new WaitForSeconds(timerlimit);
         timer = timerlimit;
-        StartCoroutine(buildtimmer());
+        StartCoroutine(Buildtimmer());
     }
 
+    public GameObject Targeteffect;  //the breath effect obj, used to set the transform for that
     void OnCollisionExit(Collision collision)
     {
-            Targeteffect = collision.gameObject;
-            Targeteffect.GetComponent<breathvisualmovement>().raypos = hitpoint;
+        Targeteffect = collision.gameObject;
+        Targeteffect.GetComponent<breathvisualmovement>().raypos = hitpoint;
     }
+
 }

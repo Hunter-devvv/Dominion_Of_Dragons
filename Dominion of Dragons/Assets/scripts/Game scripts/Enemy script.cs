@@ -1,3 +1,4 @@
+using Mono.Cecil.Cil;
 using System;
 using System.Collections;
 using Unity.VisualScripting;
@@ -39,7 +40,7 @@ public class NewMonoBehaviourScript : MonoBehaviour
 
     public bool see_player;
 
-    public float helth_current = 0;
+    public float helth_current = 100;
 
     public bool is_alive = true;
 
@@ -79,18 +80,16 @@ public class NewMonoBehaviourScript : MonoBehaviour
     [Header("a=archer k=knight m=mage")]
     public char type;
 
-
-
+    private GameObject plays;
     void Start()
     {
+        plays = GameObject.Find("playertemp");
+        code2 = plays.GetComponent<BreathCode>();
         cooldown = 0;
         attacking = false;
-        //NewMonoBehaviourScript = GetComponent<NewMonoBehaviourScript>();
         helth_current = helth_maximum;
         is_alive = true;
-
         enemy = gameObject.GetComponent<Rigidbody>();
-
         see_player = false;
         Line.gameObject.SetActive(false);
     }
@@ -443,13 +442,43 @@ public class NewMonoBehaviourScript : MonoBehaviour
             }
           
         }
-
-
-
-
-
-
-
-
+    }
+    [Header("damage stuff")]
+    [Serialize] public bool candamageE = false;
+    private bool Flamebreath = true;
+    private bool iceBreath = false;
+    private bool lightnighbreath = false;
+    public float timer2 = 0f;
+    public float damagetick = 0f; //when the damage tick happens/ the max timer
+    public BreathCode code2;
+    public breathdamage breathD;
+    public GameObject breath;
+    private void FixedUpdate()
+    {
+        timer2 += Time.deltaTime;
+        if (candamageE == true)
+        {
+            if (timer2 >= damagetick)
+            {
+                timer2 = 0;
+                if (lightnighbreath == true)
+                {
+                    //stun (?)
+                }
+                if (iceBreath == true)
+                {
+                    //icethingy (?)
+                }
+                if (Flamebreath == true)
+                {
+                    helth_current = helth_current - 10f;
+                    dammage_over_time = new(4, 2, 2);
+                }
+            }
+            if (!breath.activeInHierarchy)
+            {
+                candamageE = false;
+            }
+        }
     }
 }
