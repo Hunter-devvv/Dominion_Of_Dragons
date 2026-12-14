@@ -215663,6 +215663,7 @@ MonoBehaviour:
   momentumDown: 0
   momentumforward: 0
   TOTALMOMENTUM: 0
+  up_boost: 0
   tilt: 0
   fly_time: 0
   fast_fly: 0
@@ -404145,6 +404146,7 @@ MonoBehaviour:
   player: {fileID: 288496589}
   player_stats: {fileID: 288496595}
   player_movement: {fileID: 288496591}
+  enemy: {fileID: 0}
   projectile: {fileID: 1376365277}
   Map_objects:
     serializedVersion: 2
@@ -404178,6 +404180,12 @@ MonoBehaviour:
   sight_distance_close: 8
   speed: 5
   type: 109
+  candamageE: 0
+  timer2: 0
+  damagetick: 0
+  code2: {fileID: 1970598128}
+  breathD: {fileID: 857935156}
+  breath: {fileID: 1970598127}
 --- !u!65 &546769056
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -408040,8 +408048,8 @@ GameObject:
   - component: {fileID: 553310093}
   - component: {fileID: 553310092}
   - component: {fileID: 553310091}
-  - component: {fileID: 553310090}
   - component: {fileID: 553310089}
+  - component: {fileID: 553310094}
   m_Layer: 7
   m_Name: ENEMY (6)
   m_TagString: enemy
@@ -408093,54 +408101,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 10
   m_CollisionDetection: 0
---- !u!114 &553310090
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 553310087}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5bf69593cc28b1e45a9d9979dc1b994f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
-  player: {fileID: 288496589}
-  player_stats: {fileID: 288496595}
-  player_movement: {fileID: 288496591}
-  projectile: {fileID: 1376365277}
-  Map_objects:
-    serializedVersion: 2
-    m_Bits: 119
-  Line: {fileID: 1634560922}
-  attacking: 0
-  cooldown: 0
-  distanceXYZ: {x: 0, y: 0, z: 0}
-  distanceTOTAL: 0
-  see_player: 0
-  helth_current: 100
-  is_alive: 1
-  stunned: 0
-  Frozen: 0
-  dammage_over_time: {x: 0, y: 0, z: 0}
-  Condishions:
-  - none
-  - none
-  - none
-  - none
-  - none
-  Condishions_durations:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  helth_maximum: 100
-  standing_guard: 0
-  sight_distance_far: 16
-  sight_distance_close: 8
-  speed: 5
-  type: 97
 --- !u!65 &553310091
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -408219,6 +408179,61 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 553310087}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &553310094
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 553310087}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bf69593cc28b1e45a9d9979dc1b994f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
+  player: {fileID: 288496589}
+  player_stats: {fileID: 288496595}
+  player_movement: {fileID: 288496591}
+  enemy: {fileID: 0}
+  projectile: {fileID: 1376365277}
+  Map_objects:
+    serializedVersion: 2
+    m_Bits: 119
+  Line: {fileID: 1634560922}
+  attacking: 0
+  cooldown: 0
+  distanceXYZ: {x: 0, y: 0, z: 0}
+  distanceTOTAL: 0
+  see_player: 0
+  helth_current: 100
+  is_alive: 1
+  stunned: 0
+  Frozen: 0
+  dammage_over_time: {x: 0, y: 0, z: 0}
+  Condishions:
+  - none
+  - none
+  - none
+  - none
+  - none
+  Condishions_durations:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  helth_maximum: 100
+  standing_guard: 0
+  sight_distance_far: 16
+  sight_distance_close: 8
+  speed: 5
+  type: 97
+  candamageE: 0
+  timer2: 0
+  damagetick: 0
+  code2: {fileID: 1970598128}
+  breathD: {fileID: 857935156}
+  breath: {fileID: 1970598127}
 --- !u!1 &553526432
 GameObject:
   m_ObjectHideFlags: 0
@@ -624579,6 +624594,7 @@ GameObject:
   - component: {fileID: 857935154}
   - component: {fileID: 857935153}
   - component: {fileID: 857935152}
+  - component: {fileID: 857935156}
   m_Layer: 3
   m_Name: hitbox
   m_TagString: Player
@@ -624679,6 +624695,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1021829930}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &857935156
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 857935151}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ad2878a63206354f8f199c43666ed5e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::breathdamage
+  Flamebreath: 1
+  iceBreath: 0
+  lightnighbreath: 0
+  candamage: 0
+  player2: {fileID: 0}
 --- !u!1 &857947846
 GameObject:
   m_ObjectHideFlags: 0
@@ -808019,6 +808052,184 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1698671548}
   m_LocalEulerAnglesHint: {x: 0, y: 53.797, z: 0}
+--- !u!1 &1105585534
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1105585541}
+  - component: {fileID: 1105585540}
+  - component: {fileID: 1105585539}
+  - component: {fileID: 1105585538}
+  - component: {fileID: 1105585537}
+  - component: {fileID: 1105585536}
+  - component: {fileID: 1105585535}
+  m_Layer: 8
+  m_Name: arrow spawner (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!135 &1105585535
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1105585534}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 615
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 408
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.4
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1105585536
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1105585534}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 141870f9a199c664683a7c4e8ffec2f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::arrowscript
+  player_stats: {fileID: 288496595}
+  player_movement: {fileID: 288496591}
+  damage: 8
+--- !u!54 &1105585537
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1105585534}
+  serializedVersion: 5
+  m_Mass: 0.3
+  m_LinearDamping: 0
+  m_AngularDamping: 0.04
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 384
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 1
+  m_Constraints: 112
+  m_CollisionDetection: 1
+--- !u!65 &1105585538
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1105585534}
+  m_Material: {fileID: 13400000, guid: 665e1825915e4124d895cf7e9114e0a0, type: 2}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 8
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 1015
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.5, y: 1.5, z: 1.5}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!23 &1105585539
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1105585534}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &1105585540
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1105585534}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!4 &1105585541
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1105585534}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -144.29999, y: -2.075, z: 39.749996}
+  m_LocalScale: {x: 0.4, y: 0.4, z: 0.4}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1105888469
 GameObject:
   m_ObjectHideFlags: 0
@@ -1373787,6 +1373998,7 @@ MonoBehaviour:
   player: {fileID: 288496589}
   player_stats: {fileID: 288496595}
   player_movement: {fileID: 288496591}
+  enemy: {fileID: 0}
   projectile: {fileID: 1376365277}
   Map_objects:
     serializedVersion: 2
@@ -1373820,6 +1374032,12 @@ MonoBehaviour:
   sight_distance_close: 8
   speed: 5
   type: 107
+  candamageE: 0
+  timer2: 0
+  damagetick: 0
+  code2: {fileID: 1970598128}
+  breathD: {fileID: 857935156}
+  breath: {fileID: 1970598127}
 --- !u!65 &1876084910
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1439246,12 +1439464,12 @@ GameObject:
   - component: {fileID: 1970598129}
   - component: {fileID: 1970598128}
   m_Layer: 3
-  m_Name: GameObject
+  m_Name: Breathhhh
   m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1970598128
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1439267,13 +1439485,13 @@ MonoBehaviour:
   breath: {fileID: 956998892854926665, guid: 2ebfac9070406cd4484b0c37d6d48253, type: 3}
   player: {fileID: 288496583}
   damagecollider: {fileID: 857935151}
-  Targeteffect: {fileID: 1910729247}
   distancemax: 1000
   playerpos: {x: 0, y: 0, z: 0}
   timer: 0
-  timerlimit: 0
+  timerlimit: 0.4
   hitpoint: {x: 1, y: 1, z: 1}
   speed: 10
+  Targeteffect: {fileID: 1910729247}
 --- !u!4 &1970598129
 Transform:
   m_ObjectHideFlags: 0
@@ -1568988,3 +1569206,4 @@ SceneRoots:
   - {fileID: 1698671548}
   - {fileID: 1910729248}
   - {fileID: 1376365282}
+  - {fileID: 1105585541}

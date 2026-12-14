@@ -8,6 +8,9 @@ using UnityEngine;
 
 public class breathdamage : MonoBehaviour
 {
+    public bool Flamebreath = true;
+    public bool iceBreath = false;
+    public bool lightnighbreath = false;
     public bool candamage = false;
     BreathCode code2;
     public GameObject player2;

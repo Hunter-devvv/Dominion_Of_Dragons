@@ -18,7 +18,7 @@ public class NewMonoBehaviourScript : MonoBehaviour
 
     public Movement player_movement;
 
-    private Rigidbody enemy;
+    public Rigidbody enemy;
 
     public GameObject projectile;
 
@@ -83,13 +83,16 @@ public class NewMonoBehaviourScript : MonoBehaviour
     private GameObject plays;
     void Start()
     {
+        enemy = gameObject.GetComponent<Rigidbody>();
+
         plays = GameObject.Find("playertemp");
         code2 = plays.GetComponent<BreathCode>();
         cooldown = 0;
         attacking = false;
         helth_current = helth_maximum;
         is_alive = true;
-        enemy = gameObject.GetComponent<Rigidbody>();
+
+
         see_player = false;
         Line.gameObject.SetActive(false);
     }
@@ -154,6 +157,7 @@ public class NewMonoBehaviourScript : MonoBehaviour
 
         float count = 0;
         Line.gameObject.SetActive(true);
+        float energy_drained = 0;
 
         while (count<=4)
         {
@@ -173,9 +177,10 @@ public class NewMonoBehaviourScript : MonoBehaviour
             {
                 if (hit.collider.gameObject.CompareTag("Player"))
                 {
-                    player_stats.health -= (Time.deltaTime * 3f);
                     player_stats.stanima_breath = Mathf.Clamp(player_stats.stanima_breath - (Time.deltaTime * 3f), 0, 1000000);
                     player_movement.stanima = Mathf.Clamp( player_movement.stanima-(Time.deltaTime * 3f),0,1000000);
+
+                    energy_drained += Time.deltaTime * 6;
 
                     Line.SetPosition(1, distanceXYZ);
                     print("HIT REAL");
@@ -198,14 +203,40 @@ public class NewMonoBehaviourScript : MonoBehaviour
             yield return null;
 
         }
+
         Line.gameObject.SetActive(false);
 
+        yield return new WaitForSeconds(1f);
 
 
+        GameObject arrow = Instantiate(projectile);
+        arrowscript arrow_script = arrow.GetComponent<arrowscript>();
+        arrow_script.damage = energy_drained;
 
 
-        cooldown = 5;
+arrow.SetActive(true);
+        arrow.name = "arrow";
+        arrow.transform.position = enemy.position;
+
+        Rigidbody arrow_force = arrow.GetComponent<Rigidbody>();
+
+        arrow_force.position = enemy.position;
+
+        arrow_force.AddForce(distanceXYZ * 65);
+
+        arrow_force.AddForce(UnityEngine.Random.Range(-3, 3), 0.5f, UnityEngine.Random.Range(-3, 3));
+
+        arrow_force.useGravity = false;
+
+        cooldown = 8f;
         attacking = false;
+
+
+
+
+
+
+      
     }
 
     // Update is called once per frame
