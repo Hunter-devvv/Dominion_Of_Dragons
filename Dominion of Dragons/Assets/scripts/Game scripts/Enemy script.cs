@@ -222,7 +222,7 @@ arrow.SetActive(true);
 
         arrow_force.position = enemy.position;
 
-        arrow_force.AddForce(distanceXYZ * 65);
+        arrow_force.AddForce(distanceXYZ * 75);
 
         arrow_force.AddForce(UnityEngine.Random.Range(-3, 3), 0.5f, UnityEngine.Random.Range(-3, 3));
 
