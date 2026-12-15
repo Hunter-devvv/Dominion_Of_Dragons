@@ -24,7 +24,10 @@ public class CAMERA : MonoBehaviour
     public Transform r_cam;
 
     public Transform l_cam_f;
-    public Transform r_cam_F;
+    public Transform r_cam_f;
+
+    public Transform l_cam_b;
+    public Transform r_cam_b;
 
     [Header("DEBUGGING/VIEWING VAREABLES")]
     public bool cam_colllide = false;
@@ -130,28 +133,32 @@ public class CAMERA : MonoBehaviour
              if (camera_locked == true)
             {
 
+            if (player_movement.tilt != 0 || player_movement.camera_correct != 0)
+            {
+                if (player_movement.tilt > 1 && (player_movement.fast_fly == false || (player_movement.fast_fly == true && player_movement.forward == 0)))
+                {
+                    tilt_started = true;
+                    camrotation.rotation = Quaternion.Euler(camrotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f) - ((((player_movement.tilt - 1) / 2) * tilt_cam_rotate_speed) * tilt_turn_camera_ofset_multiplier), 0);
+                    fake_camRotation.rotation = Quaternion.Euler(fake_camRotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f) - (((player_movement.tilt - 1) / 2) * tilt_cam_rotate_speed), 0);
+
+                }
+                else if (player_movement.tilt < (-1) && (player_movement.fast_fly == false || (player_movement.fast_fly == true && player_movement.forward == 0)))
+                {
+                    tilt_started = true;
+                    camrotation.rotation = Quaternion.Euler(camrotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f) - ((((player_movement.tilt - 1) / 2) * tilt_cam_rotate_speed) * tilt_turn_camera_ofset_multiplier), 0);
+                    fake_camRotation.rotation = Quaternion.Euler(fake_camRotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f) - (((player_movement.tilt - 1) / 2) * tilt_cam_rotate_speed), 0);
+                }
+                else if (player_movement.camera_correct != 0)
+                {
+                    tilt_started = true;
+                    camrotation.rotation = Quaternion.Euler(camrotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f) - ((player_movement.camera_correct * tilt_cam_rotate_speed) * tilt_turn_camera_ofset_multiplier), 0);
+                    fake_camRotation.rotation = Quaternion.Euler(fake_camRotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f) - (player_movement.camera_correct * tilt_cam_rotate_speed), 0);
+                    player_movement.camera_correct = 0;
+                }
+            }
 
             //ether they are going slow and going forward and sideways, or they are going fast, and just going sideways.
-            if (player_movement.tilt > 1 && (player_movement.fast_fly == false || (player_movement.fast_fly == true && player_movement.forward == 0) )  )
-            {
-                tilt_started = true;
-                camrotation.rotation = Quaternion.Euler(camrotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f) - ((((player_movement.tilt - 1)/2) * tilt_cam_rotate_speed) * tilt_turn_camera_ofset_multiplier), 0);
-                fake_camRotation.rotation = Quaternion.Euler(fake_camRotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f) - (((player_movement.tilt - 1) / 2) * tilt_cam_rotate_speed), 0);
-
-            }
-            else if (player_movement.tilt < (-1) && (player_movement.fast_fly == false || (player_movement.fast_fly == true && player_movement.forward == 0)))
-            {
-                tilt_started = true;
-                camrotation.rotation = Quaternion.Euler(camrotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f) - ((((player_movement.tilt - 1) / 2) * tilt_cam_rotate_speed) * tilt_turn_camera_ofset_multiplier), 0);
-                fake_camRotation.rotation = Quaternion.Euler(fake_camRotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f) - (((player_movement.tilt - 1) / 2) * tilt_cam_rotate_speed), 0);
-            }
-            else if (player_movement.camera_correct != 0)
-            {
-                tilt_started = true;
-                camrotation.rotation = Quaternion.Euler(camrotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f) - ((player_movement.camera_correct  * tilt_cam_rotate_speed) * tilt_turn_camera_ofset_multiplier), 0);
-                fake_camRotation.rotation = Quaternion.Euler(fake_camRotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f) - (player_movement.camera_correct  * tilt_cam_rotate_speed), 0);
-                player_movement.camera_correct = 0;
-            }
+          
             else
             {
 
@@ -365,11 +372,13 @@ public class CAMERA : MonoBehaviour
 
         float present_left_right = (MathF.Abs(player_movement.fly_l_r_present) / 1.5f);
 
-        r_cam_F.localPosition = new Vector3(CP_d* present_left_right, 0, CP_d );
+        r_cam_f.localPosition = new Vector3(CP_d* present_left_right, 0, CP_d );
 
         l_cam_f.localPosition = new Vector3((CP_d * -1)*present_left_right, 0, CP_d);
 
+        r_cam_b.localPosition = new Vector3(CP_d * present_left_right, 0, CP_d*(-1));
 
+        l_cam_b.localPosition = new Vector3((CP_d * -1) * present_left_right, 0, CP_d*(-1));
     }
 
 

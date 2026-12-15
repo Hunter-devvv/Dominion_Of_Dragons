@@ -1,3 +1,4 @@
+using JetBrains.Annotations;
 using Mono.Cecil.Cil;
 using System;
 using System.Collections;
@@ -128,12 +129,12 @@ public class NewMonoBehaviourScript : MonoBehaviour
 
         arrow_force.position = enemy.position;
         
-        arrow_force.AddForce(distanceXYZ*65);
+        arrow_force.AddForce(distanceXYZ*(65+(UnityEngine.Random.Range(0,15)) ));
 
         arrow_force.AddForce(UnityEngine.Random.Range(-3, 3), 0.5f , UnityEngine.Random.Range(-3, 3));
 
         arrow_force.useGravity = false;
-        cooldown = 3f;
+        cooldown = 2.5f;
         attacking = false;
 
         yield return new WaitForSeconds(0.1f);
@@ -180,7 +181,7 @@ public class NewMonoBehaviourScript : MonoBehaviour
                     player_stats.stanima_breath = Mathf.Clamp(player_stats.stanima_breath - (Time.deltaTime * 3f), 0, 1000000);
                     player_movement.stanima = Mathf.Clamp( player_movement.stanima-(Time.deltaTime * 3f),0,1000000);
 
-                    energy_drained += Time.deltaTime * 6;
+                    energy_drained += Time.deltaTime * 4f;
 
                     Line.SetPosition(1, distanceXYZ);
                     print("HIT REAL");
@@ -222,7 +223,7 @@ arrow.SetActive(true);
 
         arrow_force.position = enemy.position;
 
-        arrow_force.AddForce(distanceXYZ * 75);
+        arrow_force.AddForce(distanceXYZ * (100+ (UnityEngine.Random.Range(0,30))  ));
 
         arrow_force.AddForce(UnityEngine.Random.Range(-3, 3), 0.5f, UnityEngine.Random.Range(-3, 3));
 
@@ -305,7 +306,8 @@ arrow.SetActive(true);
 
         if (cooldown > 0)
         {
-            cooldown = Mathf.Clamp(cooldown - Time.deltaTime, 0, 500);
+            
+            cooldown = Mathf.Clamp(cooldown - (Time.deltaTime*(1-Frozen)), 0, 500);
         }
 
         //distance check
@@ -342,7 +344,7 @@ arrow.SetActive(true);
 
 
 
-        if (see_player == true)
+        if (see_player == true && stunned==false)
         {
 
         //attacks start
@@ -407,16 +409,20 @@ arrow.SetActive(true);
 
 
             //movement start
-            if (player_movement.mode == 'w' && standing_guard==false)
+
+            float finalspeed = speed * (1 - Frozen);
+            if (player_movement.mode == 'w' && standing_guard == false && stunned == false)
             {
                 switch (type)
                 {
+
                     case 'k':
 
                         if (distanceTOTAL > 2.5f)
                         {
+                            print("move");
 
-                            enemy.linearVelocity = new Vector3(distanceXYZ.normalized.x * speed, enemy.linearVelocity.y, distanceXYZ.normalized.z * speed);
+                            enemy.linearVelocity = new Vector3(distanceXYZ.normalized.x * finalspeed, enemy.linearVelocity.y, distanceXYZ.normalized.z * finalspeed);
                         }
                         else
                         {
@@ -427,10 +433,11 @@ arrow.SetActive(true);
 
                     case 'a':
 
-                        if (distanceTOTAL < 10)
+                        if (distanceTOTAL < 15)
                         {
+                            print("move");
 
-                            enemy.linearVelocity = new Vector3(distanceXYZ.normalized.x *(speed*(-0.3f)), enemy.linearVelocity.y, distanceXYZ.normalized.z * (speed * (-0.3f)));
+                            enemy.linearVelocity = new Vector3(distanceXYZ.normalized.x *(finalspeed * (-0.3f)), enemy.linearVelocity.y, distanceXYZ.normalized.z * (finalspeed * (-0.3f)));
                         }
                         else
                         {
@@ -443,10 +450,11 @@ arrow.SetActive(true);
 
                     case 'm':
 
-                        if (distanceTOTAL < 15)
+                        if (distanceTOTAL < 20)
                         {
+                            print("move");
 
-                            enemy.linearVelocity = new Vector3(distanceXYZ.normalized.x * (speed * (-0.3f)), enemy.linearVelocity.y, distanceXYZ.normalized.z * (speed * (-0.3f)));
+                            enemy.linearVelocity = new Vector3(distanceXYZ.normalized.x * (finalspeed * (-0.3f)), enemy.linearVelocity.y, distanceXYZ.normalized.z * (finalspeed * (-0.3f)));
                         }
                         else
                         {
@@ -459,10 +467,10 @@ arrow.SetActive(true);
             }
             else
             {
-                if (distanceTOTAL < 8)
+                if (distanceTOTAL < 20)
                 {
 
-                    enemy.linearVelocity = new Vector3(distanceXYZ.normalized.x * (speed * (-0.3f)), enemy.linearVelocity.y, distanceXYZ.normalized.z * (speed * (-0.3f)));
+                    enemy.linearVelocity = new Vector3(distanceXYZ.normalized.x * (finalspeed * (-0.3f)), enemy.linearVelocity.y, distanceXYZ.normalized.z * (finalspeed * (-0.3f)));
                 }
                 else
                 {
