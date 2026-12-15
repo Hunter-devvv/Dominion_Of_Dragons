@@ -29,12 +29,6 @@ public class Movement : MonoBehaviour
     public GameObject Model;
 
     public Transform dragon;
-    public PlayerInput input2;
-
-    public InputActionReference up1;
-    public InputActionReference down1;
-    public InputActionReference left1;
-    public InputActionReference right1;
 
     public player_collide player_hitbox;
 
@@ -185,21 +179,21 @@ public class Movement : MonoBehaviour
         forward = 0;
         side = 0;
 
-        if (Input.GetKey(KeyCode.W) || up1.action.IsPressed() )   //gets keybinds
+        if (Input.GetKey(KeyCode.W))   //gets keybinds
         {
             forward++;
 
         }
-        if (Input.GetKey(KeyCode.A) || left1.action.IsPressed())
+        if (Input.GetKey(KeyCode.A) )
         {
 
             side--;
         }
-        if (Input.GetKey(KeyCode.S) || down1.action.IsPressed())
+        if (Input.GetKey(KeyCode.S))
         {
             forward--;
         }
-        if (Input.GetKey(KeyCode.D) || right1.action.IsPressed())
+        if (Input.GetKey(KeyCode.D) )
         {
             side++;
 
@@ -1204,5 +1198,22 @@ public class Movement : MonoBehaviour
     }
 
 
+    public void UP()
+    {
+        forward = 1;
+    }
+    public void DOWN()
+    {
+        forward = -1;
+
+    }
+    public void LEFT()
+    {
+        side = -1;
+    }
+    public void RIGHT()
+    {
+        side = 1;
+    }
 
 }
