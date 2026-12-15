@@ -140,7 +140,17 @@ public class NewMonoBehaviourScript : MonoBehaviour
         arrow_force.AddForce(UnityEngine.Random.Range((-1)*randomness, randomness), 0.5f , UnityEngine.Random.Range(-3, 3));
 
         arrow_force.useGravity = false;
-        cooldown = 2.5f;
+        
+        if (type == 'a')
+        {
+            cooldown = 2.5f;
+
+        }
+        else
+        {
+            cooldown = 3.5f;
+
+        }
         attacking = false;
 
         yield return new WaitForSeconds(0.1f);
