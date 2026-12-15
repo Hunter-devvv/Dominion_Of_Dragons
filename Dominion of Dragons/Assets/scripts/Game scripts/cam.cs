@@ -26,8 +26,6 @@ public class CAMERA : MonoBehaviour
     public Transform l_cam_f;
     public Transform r_cam_f;
 
-    public Transform l_cam_b;
-    public Transform r_cam_b;
 
     [Header("DEBUGGING/VIEWING VAREABLES")]
     public bool cam_colllide = false;
@@ -376,9 +374,7 @@ public class CAMERA : MonoBehaviour
 
         l_cam_f.localPosition = new Vector3((CP_d * -1)*present_left_right, 0, CP_d);
 
-        r_cam_b.localPosition = new Vector3(CP_d * present_left_right, 0, CP_d*(-1));
-
-        l_cam_b.localPosition = new Vector3((CP_d * -1) * present_left_right, 0, CP_d*(-1));
+       
     }
 
 
