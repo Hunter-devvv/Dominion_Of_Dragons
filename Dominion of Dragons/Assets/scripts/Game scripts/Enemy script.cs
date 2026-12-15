@@ -1,11 +1,12 @@
-using JetBrains.Annotations;
 using Mono.Cecil.Cil;
 using System;
 using System.Collections;
+using TMPro;
 using Unity.VisualScripting;
 using Unity.VisualScripting.Antlr3.Runtime.Misc;
 using UnityEngine;
 using UnityEngine.UIElements;
+using UnityEngine.UI;
 
 public class NewMonoBehaviourScript : MonoBehaviour
 {
@@ -25,6 +26,9 @@ public class NewMonoBehaviourScript : MonoBehaviour
 
     public LayerMask Map_objects;
 
+    public UnityEngine.UI.Slider hp_bar;
+
+    public Canvas enemy_canvas;
 
     public LineRenderer Line;
 
@@ -84,6 +88,8 @@ public class NewMonoBehaviourScript : MonoBehaviour
     private GameObject plays;
     void Start()
     {
+        hp_bar.maxValue = helth_maximum;
+        hp_bar.value = helth_maximum;
         enemy = gameObject.GetComponent<Rigidbody>();
 
         plays = GameObject.Find("playertemp");
@@ -277,6 +283,8 @@ arrow.SetActive(true);
             helth_current = 0;
             is_alive = false;
         }
+
+        enemy_canvas.transform.rotation = Camera.main.transform.rotation;
 
 
         //--------------------------
