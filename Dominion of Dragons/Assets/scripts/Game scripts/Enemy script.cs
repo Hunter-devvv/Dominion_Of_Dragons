@@ -285,7 +285,7 @@ arrow.SetActive(true);
         }
 
         enemy_canvas.transform.rotation = Camera.main.transform.rotation;
-
+        hp_bar.value = helth_current;
 
         //--------------------------
         //this code hanndles Dammge over time
