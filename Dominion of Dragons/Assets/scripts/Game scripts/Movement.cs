@@ -989,13 +989,13 @@ public class Movement : MonoBehaviour
                                     if (fly_l_r_present < -0.1f)
                                     {
                                         fly_l_r_present = Mathf.Clamp(fly_l_r_present + (Time.deltaTime * (8 * Left_right_fly_momentum_change_speed_multipler)), -1 , 0);
-                                        player.linearVelocity = new Vector3(velocetyLEFT.x * (fly_l_r_present * (-1)), velocetyLEFT.y * (fly_l_r_present * (-1)), velocetyLEFT.z * (fly_l_r_present * (-1)));
+                                        player.linearVelocity = new Vector3(velocetyLEFT.x * (fly_l_r_present * (-1.5f)), velocetyLEFT.y * (fly_l_r_present * (-1)), velocetyLEFT.z * (fly_l_r_present * (-1)));
 
                                     }
                                     else
                                     {
                                         fly_l_r_present = Mathf.Clamp(fly_l_r_present + (Time.deltaTime * (2 * Left_right_fly_momentum_change_speed_multipler)), 0, 1);
-                                        player.linearVelocity = new Vector3(velocetyRIGHT.x * (fly_l_r_present), velocetyRIGHT.y * (fly_l_r_present), velocetyRIGHT.z * (fly_l_r_present));
+                                        player.linearVelocity = new Vector3(velocetyRIGHT.x * (fly_l_r_present*1.5f), velocetyRIGHT.y * (fly_l_r_present), velocetyRIGHT.z * (fly_l_r_present));
 
                                     }
 
@@ -1025,13 +1025,13 @@ public class Movement : MonoBehaviour
                                     if (fly_l_r_present > 0.1f)
                                     {
                                         fly_l_r_present = Mathf.Clamp(fly_l_r_present - (Time.deltaTime * (8 * Left_right_fly_momentum_change_speed_multipler)), 0, 1  );
-                                        player.linearVelocity = new Vector3(velocetyRIGHT.x * (fly_l_r_present), velocetyRIGHT.y * (fly_l_r_present), velocetyRIGHT.z * (fly_l_r_present));
+                                        player.linearVelocity = new Vector3(velocetyRIGHT.x * (fly_l_r_present*1.5f), velocetyRIGHT.y * (fly_l_r_present), velocetyRIGHT.z * (fly_l_r_present));
 
                                     }
                                     else
                                     {
                                         fly_l_r_present = Mathf.Clamp(fly_l_r_present - (Time.deltaTime * (2 * Left_right_fly_momentum_change_speed_multipler)), -1 , 0);
-                                        player.linearVelocity = new Vector3(velocetyLEFT.x * (fly_l_r_present * (-1)), velocetyLEFT.y * (fly_l_r_present * (-1)), velocetyLEFT.z * (fly_l_r_present * (-1)));
+                                        player.linearVelocity = new Vector3(velocetyLEFT.x * (fly_l_r_present * (-1.5f)), velocetyLEFT.y * (fly_l_r_present * (-1)), velocetyLEFT.z * (fly_l_r_present * (-1)));
 
                                     }
 

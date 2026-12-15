@@ -215684,7 +215684,7 @@ MonoBehaviour:
   sprint_multiplier: 2
   fast_fly_forward_turn_speed_multiplier: 2
   fast_fly_forward_turn_forward_multiplier: 0.75
-  Left_right_fly_momentum_change_speed_multipler: 1
+  Left_right_fly_momentum_change_speed_multipler: 1.2
   fly_slow_down_multiplyer: 1
   tilt_speed_multiplyer: 1.6
   fly_speed_mutliplier: 1
