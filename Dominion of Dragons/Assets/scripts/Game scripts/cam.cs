@@ -131,8 +131,6 @@ public class CAMERA : MonoBehaviour
              if (camera_locked == true)
             {
 
-            if (player_movement.tilt != 0 || player_movement.camera_correct != 0)
-            {
                 if (player_movement.tilt > 1 && (player_movement.fast_fly == false || (player_movement.fast_fly == true && player_movement.forward == 0)))
                 {
                     tilt_started = true;
@@ -153,7 +151,7 @@ public class CAMERA : MonoBehaviour
                     fake_camRotation.rotation = Quaternion.Euler(fake_camRotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f) - (player_movement.camera_correct * tilt_cam_rotate_speed), 0);
                     player_movement.camera_correct = 0;
                 }
-            }
+            
 
             //ether they are going slow and going forward and sideways, or they are going fast, and just going sideways.
           

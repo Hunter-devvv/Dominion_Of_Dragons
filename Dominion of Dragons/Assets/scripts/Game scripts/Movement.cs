@@ -81,7 +81,8 @@ public class Movement : MonoBehaviour
 
     public bool fastbackwards = false;
 
-    
+    public bool energy_draining = false;
+
     [Header("editable vareables")]
 
     public float max_fast_fly = 7;
@@ -111,7 +112,7 @@ public class Movement : MonoBehaviour
     
     public float stanima = 100;
     public float MAX_stanima = 100;
-    public float slow_down_threashhold = 20f;
+    public float slow_down_threashhold = 0.25f;
 
     public float STANIMA_stand_multiplier = 1;
 
@@ -134,6 +135,7 @@ public class Movement : MonoBehaviour
 
     void Start()
     {
+        energy_draining = false;
         falling = 0;
         canfly = 0;
         camera_correct = 0;
@@ -168,7 +170,7 @@ public class Movement : MonoBehaviour
                 mode = 'w';
                 tired = 2;
             }
-            else if (stanima <= slow_down_threashhold)
+            else if (stanima <= (MAX_stanima* slow_down_threashhold))
             {
                 tired = 1;
             }
@@ -308,6 +310,7 @@ public class Movement : MonoBehaviour
                 {
                     if (falling > 3f)
                     {
+
                         player_stats.health -= (falling * 3);
                         falling = 0;
 
@@ -392,7 +395,7 @@ public class Movement : MonoBehaviour
                             player.linearVelocity = new Vector3(velocetyXZY.x * (((0.5f * forward) * walkspeed) * sprint_multiplier), player.linearVelocity.y, velocetyXZY.z * (((0.5f * forward) * walkspeed) * sprint_multiplier));
 
 
-                        if (player_hitbox.collideing > 0 && falling == 0)
+                        if (player_hitbox.collideing > 0 && falling == 0 )
                         {
                             stanima -= Time.deltaTime * STANIMA_sprint_multiplier;
 
@@ -408,7 +411,7 @@ public class Movement : MonoBehaviour
                         {
                             player.linearVelocity = new Vector3(velocetyXZY.x * ((0.5f * forward) * walkspeed), player.linearVelocity.y, velocetyXZY.z * ((0.5f * forward) * walkspeed));
 
-                        if (player_hitbox.collideing > 0 && falling == 0)
+                        if (player_hitbox.collideing > 0 && falling == 0 && energy_draining==false)
                         {
                             stanima -= Time.deltaTime * STANIMA_walk_multiplier;
 
@@ -486,7 +489,7 @@ public class Movement : MonoBehaviour
 
                             player.linearVelocity = new Vector3((velocetyRIGHT.x * 0.3f) * walkspeed, player.linearVelocity.y, (velocetyRIGHT.z * 0.3f) * walkspeed);
 
-                        if (player_hitbox.collideing > 0 && falling == 0)
+                        if (player_hitbox.collideing > 0 && falling == 0 && energy_draining == false)
                         {
                             stanima -= Time.deltaTime * STANIMA_walk_multiplier;
 
@@ -499,7 +502,7 @@ public class Movement : MonoBehaviour
                         {
                             player.linearVelocity = new Vector3((velocetyLEFT.x * 0.3f) * walkspeed, player.linearVelocity.y, (velocetyLEFT.z * 0.3f) * walkspeed);
 
-                        if (player_hitbox.collideing > 0 && falling == 0)
+                        if (player_hitbox.collideing > 0 && falling == 0 && energy_draining == false)
                         {
                             stanima -= Time.deltaTime * STANIMA_walk_multiplier;
 
@@ -589,7 +592,7 @@ public class Movement : MonoBehaviour
                         {
                             player.linearVelocity = new Vector3(velocetyXZY.x * ((0.5f * forward) * walkspeed), player.linearVelocity.y, velocetyXZY.z * ((0.5f * forward) * walkspeed));
 
-                        if (player_hitbox.collideing > 0 && falling == 0)
+                        if (player_hitbox.collideing > 0 && falling == 0 && energy_draining == false)
                         {
                             stanima -= Time.deltaTime * STANIMA_walk_multiplier;
 
@@ -603,7 +606,7 @@ public class Movement : MonoBehaviour
                     {
 
 
-                    if (player_hitbox.collideing > 0 && falling == 0 )
+                    if (player_hitbox.collideing > 0 && falling == 0 && energy_draining == false)
                     {
                         stanima -= (Time.deltaTime) * STANIMA_stand_multiplier;
                         print("grow");
@@ -1102,7 +1105,11 @@ public class Movement : MonoBehaviour
                 tilt = 0;
                 camera_correct = 0;
                 dragon.rotation = Quaternion.Euler((fakepoint.rotation.eulerAngles.x)-5, fakepoint.rotation.eulerAngles.y, tilt);
-                stanima -= Time.deltaTime * STANIMA_glide_multiplier;
+                if (energy_draining == false)
+                {
+
+                    stanima -= Time.deltaTime * STANIMA_glide_multiplier;
+                }
 
 
 

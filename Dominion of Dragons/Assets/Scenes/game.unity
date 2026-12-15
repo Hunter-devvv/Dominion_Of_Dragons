@@ -215690,7 +215690,7 @@ MonoBehaviour:
   fly_speed_mutliplier: 1
   stanima: 100
   MAX_stanima: 100
-  slow_down_threashhold: 20
+  slow_down_threashhold: 0.2
   STANIMA_stand_multiplier: -20
   STANIMA_walk_multiplier: -12
   STANIMA_sprint_multiplier: 0.5
@@ -404214,7 +404214,7 @@ Transform:
   m_GameObject: {fileID: 546769053}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.99, y: 0.6999999, z: 15.11}
+  m_LocalPosition: {x: -54.02, y: 0.6999999, z: -11.68}
   m_LocalScale: {x: 1.312, y: 1.4092, z: 1.3507}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -404267,7 +404267,7 @@ MonoBehaviour:
   - 0
   helth_maximum: 100
   standing_guard: 0
-  sight_distance_far: 16
+  sight_distance_far: 25
   sight_distance_close: 8
   speed: 7
   type: 109
@@ -408164,7 +408164,7 @@ Transform:
   m_GameObject: {fileID: 553310087}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -4.28, y: 0.6999999, z: 15.55}
+  m_LocalPosition: {x: -21.7, y: 0.6999999, z: 33.8}
   m_LocalScale: {x: 1.312, y: 1.4092, z: 1.3507}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -408322,7 +408322,7 @@ MonoBehaviour:
   - 0
   helth_maximum: 100
   standing_guard: 0
-  sight_distance_far: 16
+  sight_distance_far: 25
   sight_distance_close: 8
   speed: 7
   type: 97
@@ -1374466,7 +1374466,7 @@ Transform:
   m_GameObject: {fileID: 1876084906}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 2.22, y: 0.6999999, z: 14.33}
+  m_LocalPosition: {x: 28.24, y: 0.6999999, z: -9.63}
   m_LocalScale: {x: 1.312, y: 1.4092, z: 1.3507}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1374547,9 +1374547,9 @@ MonoBehaviour:
   - 0
   helth_maximum: 100
   standing_guard: 0
-  sight_distance_far: 16
-  sight_distance_close: 8
-  speed: 7
+  sight_distance_far: 20
+  sight_distance_close: 12
+  speed: 8
   type: 107
   candamageE: 0
   Flamebreath: 1

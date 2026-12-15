@@ -178,6 +178,7 @@ public class NewMonoBehaviourScript : MonoBehaviour
             {
                 if (hit.collider.gameObject.CompareTag("Player"))
                 {
+                    player_movement.energy_draining = true;
                     player_stats.stanima_breath = Mathf.Clamp(player_stats.stanima_breath - (Time.deltaTime * 3f), 0, 1000000);
                     player_movement.stanima = Mathf.Clamp( player_movement.stanima-(Time.deltaTime * 3f),0,1000000);
 
@@ -206,6 +207,7 @@ public class NewMonoBehaviourScript : MonoBehaviour
         }
 
         Line.gameObject.SetActive(false);
+        player_movement.energy_draining = false;
 
         yield return new WaitForSeconds(1f);
 
