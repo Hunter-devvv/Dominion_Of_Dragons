@@ -603,7 +603,6 @@ public class Movement : MonoBehaviour
                     if (player_hitbox.collideing > 0 && falling == 0 && energy_draining == false)
                     {
                         stanima -= (Time.deltaTime) * STANIMA_stand_multiplier;
-                        print("grow");
 
                     }
                  
@@ -1114,22 +1113,22 @@ public class Movement : MonoBehaviour
 
                     float presentageUP = ( Mathf.Clamp(  ((point.localRotation.eulerAngles.x)-10),0, 90 ) / 90);
 
-                    print("B");
+                  //  print("B");
 
-                    print(" step 1 " + (point.localRotation.eulerAngles.x));
-                    print(" step 2 " + ((point.localRotation.eulerAngles.x)-5));
+                  //  print(" step 1 " + (point.localRotation.eulerAngles.x));
+                  //  print(" step 2 " + ((point.localRotation.eulerAngles.x)-5));
 
-                    print(" step 3 " + Mathf.Clamp(((point.localRotation.eulerAngles.x) - 5), 0, 90));
+                  //  print(" step 3 " + Mathf.Clamp(((point.localRotation.eulerAngles.x) - 5), 0, 90));
 
                     TOTALMOMENTUM = Mathf.Clamp(TOTALMOMENTUM + ((Time.deltaTime*0.8f) * Mathf.Abs(presentageUP)), 0.3f, 13);
 
                     momentumDown = TOTALMOMENTUM * presentageUP;
                     momentumforward = TOTALMOMENTUM*(1 - presentageUP);
 
-                    print("step 4 " + presentageUP);
+                  //  print("step 4 " + presentageUP);
 
 
-                    print(" Momentum change " + (0.1f * presentageUP));
+                  //  print(" Momentum change " + (0.1f * presentageUP));
 
 
                 }
@@ -1149,7 +1148,7 @@ public class Movement : MonoBehaviour
 
 
 
-                    print("A");
+                   // print("A");
 
 
                     TOTALMOMENTUM = Mathf.Clamp(TOTALMOMENTUM - ((Time.deltaTime*1.8f) * Mathf.Abs(presentageUP)), 0.3f, 13);

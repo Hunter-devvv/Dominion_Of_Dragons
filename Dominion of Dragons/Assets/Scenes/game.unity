@@ -128079,7 +128079,7 @@ BoxCollider:
     m_Bits: 99
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 156
+    m_Bits: 412
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
@@ -215849,7 +215849,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
   m_Actions: {fileID: -944628639613478452, guid: 4ec72ae0f6cd62e4f961ad3271e04ba6, type: 3}
-  m_NotificationBehavior: 2
+  m_NotificationBehavior: 3
   m_UIInputModule: {fileID: 0}
   m_DeviceLostEvent:
     m_PersistentCalls:
@@ -408391,7 +408391,7 @@ MonoBehaviour:
   iceBreath: 0
   lightnighbreath: 0
   timer2: 0
-  damagetick: 0
+  damagetick: 0.4
   lightnightcharge: 1
   flamedamage: 10
   lightningdamage: 70
@@ -441739,13 +441739,13 @@ BoxCollider:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 243
+    m_Bits: 499
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 12
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
@@ -509629,7 +509629,7 @@ BoxCollider:
     m_Bits: 99
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 140
+    m_Bits: 396
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
@@ -594309,13 +594309,13 @@ BoxCollider:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 243
+    m_Bits: 499
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 12
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
@@ -793043,13 +793043,13 @@ BoxCollider:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 243
+    m_Bits: 499
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 12
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
@@ -808299,11 +808299,11 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 1015
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.5, y: 1.5, z: 1.5}
+  m_Size: {x: 2, y: 2, z: 2}
   m_Center: {x: 0, y: 0, z: -0.000002682209}
 --- !u!23 &1105585539
 MeshRenderer:
@@ -1004277,12 +1004277,12 @@ BoxCollider:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 1015
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_LayerOverridePriority: 10
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.5, y: 1.5, z: 1.5}
+  m_Size: {x: 2, y: 2, z: 2}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!23 &1376365280
 MeshRenderer:
@@ -1004381,7 +1004381,7 @@ SphereCollider:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 615
+    m_Bits: 611
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 412
@@ -1042190,13 +1042190,13 @@ BoxCollider:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 243
+    m_Bits: 499
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 12
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
@@ -1426543,13 +1426543,13 @@ BoxCollider:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 243
+    m_Bits: 499
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 12
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}

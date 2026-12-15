@@ -8,9 +8,9 @@
             "actions": [
                 {
                     "name": "UP",
-                    "type": "Button",
+                    "type": "Value",
                     "id": "8f872705-e1d9-44bc-aa64-255406bc5e32",
-                    "expectedControlType": "",
+                    "expectedControlType": "Dpad",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": true,
@@ -18,9 +18,9 @@
                 },
                 {
                     "name": "RIGHT",
-                    "type": "Button",
+                    "type": "Value",
                     "id": "47190352-53a2-4aec-88ce-549953f7279c",
-                    "expectedControlType": "",
+                    "expectedControlType": "Dpad",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": true,
@@ -28,9 +28,9 @@
                 },
                 {
                     "name": "LEFT",
-                    "type": "Button",
+                    "type": "Value",
                     "id": "5509edac-b358-44d5-b24b-b7373266ca2f",
-                    "expectedControlType": "",
+                    "expectedControlType": "Dpad",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": true,
@@ -38,9 +38,9 @@
                 },
                 {
                     "name": "DOWN",
-                    "type": "Button",
+                    "type": "Value",
                     "id": "39a10df2-f75e-4a58-8457-6cd086f7054a",
-                    "expectedControlType": "",
+                    "expectedControlType": "Dpad",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": true,
@@ -51,7 +51,7 @@
                 {
                     "name": "",
                     "id": "a457863d-bfde-45c3-a6b0-830098cd338e",
-                    "path": "<Joystick>/stick/up",
+                    "path": "<Gamepad>/dpad/up",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -73,7 +73,7 @@
                 {
                     "name": "",
                     "id": "58264d3c-0ba3-4608-9865-8484b9319eb5",
-                    "path": "<Joystick>/stick/left",
+                    "path": "<Gamepad>/dpad/left",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -84,7 +84,7 @@
                 {
                     "name": "",
                     "id": "f46b1277-0104-43ff-8c56-cb2526952dd5",
-                    "path": "<Joystick>/stick/down",
+                    "path": "<Gamepad>/dpad/down",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

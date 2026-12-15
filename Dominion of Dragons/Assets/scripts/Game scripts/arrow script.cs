@@ -27,7 +27,7 @@ public class arrowscript : MonoBehaviour
 
     private void OnTriggerEnter(Collider hit)
     {
-
+        print("YES");
         if (gameObject.name == "arrow")
         {
             if (hit.gameObject.CompareTag("Player"))

@@ -518,7 +518,16 @@ arrow.SetActive(true);
     public GameObject breath;
     private void FixedUpdate()
     {
-        timer2 += Time.deltaTime;
+        if (timer2 < damagetick)
+        {
+            timer2 += Time.deltaTime;
+
+        }
+        else
+        {
+            timer2 =0;
+
+        }
         if (candamageE == true)
         {
             if (setbackup == true) { backuptick = damagetick; }
@@ -534,8 +543,11 @@ arrow.SetActive(true);
                     return;
                 }
                 damagetick = backuptick;
+
+                
+
             }
-            if (timer2 >= damagetick)
+            if (timer2 <= damagetick)
             {
                 timer2 = 0;
                 if (lightnighbreath == true)
@@ -551,6 +563,7 @@ arrow.SetActive(true);
                 {
                     helth_current = helth_current - flamedamage;
                     dammage_over_time = new(4, 2, 2);
+
                 }
             }
             if (!breath.activeInHierarchy)
