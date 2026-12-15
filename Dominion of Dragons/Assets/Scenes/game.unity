@@ -215666,6 +215666,7 @@ MonoBehaviour:
   up_boost: 0
   tilt: 0
   fly_time: 0
+  fly_time_bace: 0
   fast_fly: 0
   fly_l_r_present: 0
   boost: 0
@@ -215685,13 +215686,13 @@ MonoBehaviour:
   fast_fly_forward_turn_forward_multiplier: 0.75
   Left_right_fly_momentum_change_speed_multipler: 1
   fly_slow_down_multiplyer: 1
-  glide_speed_mutiplyer: 0.8
   tilt_speed_multiplyer: 1.6
+  fly_speed_mutliplier: 1
   stanima: 100
   MAX_stanima: 100
   slow_down_threashhold: 20
-  STANIMA_stand_multiplier: -15
-  STANIMA_walk_multiplier: -10
+  STANIMA_stand_multiplier: -20
+  STANIMA_walk_multiplier: -12
   STANIMA_sprint_multiplier: 0.5
   STANIMA_fast_fly_multiplier: 1.5
   STANIMA_slow_fly_multiplier: 0.4

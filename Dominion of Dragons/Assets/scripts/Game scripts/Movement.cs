@@ -702,6 +702,7 @@ public class Movement : MonoBehaviour
                             if (fast_fly == false && fastbackwards == false)
                             {
                                 tilt = 0;
+
                                 if (side == (-1))
                                 {
                                     //fly backwards and left code
@@ -732,7 +733,14 @@ public class Movement : MonoBehaviour
 
                                 }
 
-                                fly_time_bace = Mathf.Clamp(fly_time_bace - (Time.deltaTime * (4 * fly_aceleration_modifier)), -2.1f, 2f  );
+                                if (fly_time_bace > 0)
+                                {
+                                    fly_time_bace = 0;
+                                }
+
+                                fly_time_bace = Mathf.Clamp(fly_time_bace - (Time.deltaTime * (5 * fly_aceleration_modifier)), -2.1f, 2f  );
+
+                               
                                 fly_time = fly_speed_mutliplier * (fly_time_bace / (tired + 1));
 
 
