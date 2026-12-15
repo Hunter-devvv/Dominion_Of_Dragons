@@ -1,11 +1,14 @@
 
 using Unity.Mathematics;
 using UnityEngine;
+using UnityEngine.InputSystem;
+
 using System.Reflection;
 using System.Collections;
-using UnityEngine.InputSystem;
 using System;
 using System.Diagnostics.CodeAnalysis;
+using UnityEngine.InputSystem.Controls;
+
 
 public class Movement : MonoBehaviour
 {
@@ -34,6 +37,8 @@ public class Movement : MonoBehaviour
 
     public stats player_stats;
 
+    public PlayerInput controler_input;
+    private CONTROLLER input2;
 
     [Header("debuging vareables")]
 
@@ -127,6 +132,11 @@ public class Movement : MonoBehaviour
 
     // Update is called once per frame
 
+    private void Awake()
+    {
+        input2 = new CONTROLLER();
+        input2.Player.Enable();
+    }
     void Start()
     {
         energy_draining = false;
@@ -146,12 +156,12 @@ public class Movement : MonoBehaviour
 
     void Update()
     {
-           
+
 
         if (tired == 2)
         {
             tired = 2;
-           
+
             if (stanima >= MAX_stanima)
             {
                 tired = 0;
@@ -164,7 +174,7 @@ public class Movement : MonoBehaviour
                 mode = 'w';
                 tired = 2;
             }
-            else if (stanima <= (MAX_stanima* slow_down_threashhold))
+            else if (stanima <= (MAX_stanima * slow_down_threashhold))
             {
                 tired = 1;
             }
@@ -173,27 +183,27 @@ public class Movement : MonoBehaviour
                 tired = 0;
             }
         }
-       
+
 
 
         forward = 0;
         side = 0;
 
-        if (Input.GetKey(KeyCode.W))   //gets keybinds
+        if (Input.GetKey(KeyCode.W) || input2.Player.Move.ReadValue<Vector2>().y>=0.3f )   //gets keybinds
         {
             forward++;
 
         }
-        if (Input.GetKey(KeyCode.A) )
+        if (Input.GetKey(KeyCode.A) || input2.Player.Move.ReadValue<Vector2>().x <= -0.3f )
         {
 
             side--;
         }
-        if (Input.GetKey(KeyCode.S))
+        if (Input.GetKey(KeyCode.S) || input2.Player.Move.ReadValue<Vector2>().y <= -0.3f)
         {
             forward--;
         }
-        if (Input.GetKey(KeyCode.D) )
+        if (Input.GetKey(KeyCode.D) || input2.Player.Move.ReadValue<Vector2>().x >= 0.3f)
         {
             side++;
 
@@ -216,7 +226,7 @@ public class Movement : MonoBehaviour
         stanima = Mathf.Clamp(stanima, 0, MAX_stanima);
 
         player.rotation = quaternion.Euler(0, 0, 0);
-        if (Input.GetKeyDown(KeyCode.F))
+        if (Input.GetKeyDown(KeyCode.F) || input2.Player.Flyunfly.triggered==true )
         {
 
             switch (mode)
@@ -246,7 +256,7 @@ public class Movement : MonoBehaviour
 
             }
         }
-        if (Input.GetKeyDown(KeyCode.G))
+        if (Input.GetKeyDown(KeyCode.G) || input2.Player.Glideunglide.triggered == true)
         {
 
             switch (mode)
@@ -382,9 +392,9 @@ public class Movement : MonoBehaviour
                         }
 
 
-                        //movement
+                    //movement
 
-                        if (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift) && tired == 0)
+                    if ((Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift) || input2.Player.sprint.IsInProgress() )&& tired == 0)
                         {
                             player.linearVelocity = new Vector3(velocetyXZY.x * (((0.5f * forward) * walkspeed) * sprint_multiplier), player.linearVelocity.y, velocetyXZY.z * (((0.5f * forward) * walkspeed) * sprint_multiplier));
 
@@ -566,13 +576,13 @@ public class Movement : MonoBehaviour
                         }
 
 
-                        //movement
+                    //movement
 
 
-                        if (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift) && tired == 0)
-                        {
+                    if ((Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift) || input2.Player.sprint.IsInProgress()) && tired == 0)
+                    {
 
-                            player.linearVelocity = new Vector3(velocetyXZY.x * (((0.5f * forward) * walkspeed) * sprint_multiplier), player.linearVelocity.y, velocetyXZY.z * (((0.5f * forward) * walkspeed) * sprint_multiplier));
+                        player.linearVelocity = new Vector3(velocetyXZY.x * (((0.5f * forward) * walkspeed) * sprint_multiplier), player.linearVelocity.y, velocetyXZY.z * (((0.5f * forward) * walkspeed) * sprint_multiplier));
 
                         if (player_hitbox.collideing > 0 && falling == 0)
                         {
@@ -827,7 +837,7 @@ public class Movement : MonoBehaviour
                                 //-------------------------------------------------------------
                                 //pressing e puts you in fast fly mode
                                 //---------------------------------------------------------------
-                                if (Input.GetKeyDown(KeyCode.E))
+                                if (Input.GetKeyDown(KeyCode.E) || input2.Player.fast_fly_mode.triggered==true)
                                 {
                                     fast_fly = true;
                                     boost = 6f;
@@ -1197,22 +1207,5 @@ public class Movement : MonoBehaviour
     }
 
 
-    public void UP()
-    {
-        forward = 1;
-    }
-    public void DOWN()
-    {
-        forward = -1;
-
-    }
-    public void LEFT()
-    {
-        side = -1;
-    }
-    public void RIGHT()
-    {
-        side = 1;
-    }
-
+   
 }

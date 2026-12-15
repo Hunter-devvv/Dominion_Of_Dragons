@@ -215589,6 +215589,7 @@ MonoBehaviour:
   r_cam: {fileID: 2138283940}
   l_cam_f: {fileID: 1525156539}
   r_cam_f: {fileID: 1969433857}
+  controler_input: {fileID: 288496596}
   cam_colllide: 0
   desiredCampos: 0
   Previus_cam_collide: 0
@@ -215654,6 +215655,7 @@ MonoBehaviour:
   dragon: {fileID: 1150773439}
   player_hitbox: {fileID: 887724457}
   player_stats: {fileID: 288496595}
+  controler_input: {fileID: 288496596}
   camera_correct: 0
   momentumDown: 0
   momentumforward: 0
@@ -215927,7 +215929,7 @@ MonoBehaviour:
     m_ActionName: 'basics/DOWN[/Keyboard/s]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
-  m_DefaultActionMap: basics
+  m_DefaultActionMap: 
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 330585545}
 --- !u!1 &288655651
@@ -404274,7 +404276,7 @@ Transform:
   m_GameObject: {fileID: 546769053}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -54.02, y: 0.6999999, z: -11.68}
+  m_LocalPosition: {x: -81.67, y: 0.6999999, z: -10.58}
   m_LocalScale: {x: 1.312, y: 1.4092, z: 1.3507}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -404327,8 +404329,8 @@ MonoBehaviour:
   - 0
   helth_maximum: 100
   standing_guard: 0
-  sight_distance_far: 25
-  sight_distance_close: 8
+  sight_distance_far: 18
+  sight_distance_close: 9
   speed: 7
   type: 109
   candamageE: 0
@@ -408224,7 +408226,7 @@ Transform:
   m_GameObject: {fileID: 553310087}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -21.7, y: 0.6999999, z: 33.8}
+  m_LocalPosition: {x: -38.65, y: 0.6999999, z: 61.55}
   m_LocalScale: {x: 1.312, y: 1.4092, z: 1.3507}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -408382,8 +408384,8 @@ MonoBehaviour:
   - 0
   helth_maximum: 100
   standing_guard: 0
-  sight_distance_far: 25
-  sight_distance_close: 8
+  sight_distance_far: 18
+  sight_distance_close: 9
   speed: 7
   type: 97
   candamageE: 0
@@ -808273,7 +808275,7 @@ Rigidbody:
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 8
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 896
@@ -808300,7 +808302,7 @@ BoxCollider:
     m_Bits: 1015
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 2, y: 2, z: 2}
@@ -1004252,7 +1004254,7 @@ Rigidbody:
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 8
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 384
@@ -1004279,7 +1004281,7 @@ BoxCollider:
     m_Bits: 1015
   m_LayerOverridePriority: 10
   m_IsTrigger: 1
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 2, y: 2, z: 2}
@@ -1374526,7 +1374528,7 @@ Transform:
   m_GameObject: {fileID: 1876084906}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 28.24, y: 0.6999999, z: -9.63}
+  m_LocalPosition: {x: 47.690002, y: 0.6999999, z: 1.8199997}
   m_LocalScale: {x: 1.312, y: 1.4092, z: 1.3507}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1374607,8 +1374609,8 @@ MonoBehaviour:
   - 0
   helth_maximum: 100
   standing_guard: 0
-  sight_distance_far: 20
-  sight_distance_close: 12
+  sight_distance_far: 18
+  sight_distance_close: 9
   speed: 8
   type: 107
   candamageE: 0

@@ -26,6 +26,9 @@ public class CAMERA : MonoBehaviour
     public Transform l_cam_f;
     public Transform r_cam_f;
 
+    public PlayerInput controler_input;
+    private CONTROLLER input2;
+
 
     [Header("DEBUGGING/VIEWING VAREABLES")]
     public bool cam_colllide = false;
@@ -58,6 +61,12 @@ public class CAMERA : MonoBehaviour
     public float tilt_cam_rotate_speed = 1;
 
     // Start is called before the first frame update
+
+    private void Awake()
+    {
+        input2 = new CONTROLLER();
+        input2.Player.Enable();
+    }
     void Start()
     {
         delta = new Vector2(0,0);
@@ -73,7 +82,7 @@ public class CAMERA : MonoBehaviour
     void Update()
     {
          delta = Mouse.current.delta.ReadValue();
-
+        delta += input2.Player.Look.ReadValue<Vector2>();
 
         if (camera_locked==true)
         {
@@ -104,6 +113,16 @@ public class CAMERA : MonoBehaviour
 
 
         mousescroll2 = Input.GetAxis("Mouse ScrollWheel");
+       if (input2.Player.zoom_in.IsInProgress())
+        {
+            mousescroll2 += 1.6f * Time.deltaTime;
+        }
+       else if (input2.Player.zoom_out.IsInProgress())
+        {
+            mousescroll2 -= 1.6f*Time.deltaTime;
+
+
+        }
         thingy = camrotation.rotation.eulerAngles.x;
 
         if (delta.x!=0 || delta.y!=0)

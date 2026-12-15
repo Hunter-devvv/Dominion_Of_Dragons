@@ -528,6 +528,7 @@ arrow.SetActive(true);
             timer2 =0;
 
         }
+
         if (candamageE == true)
         {
             if (setbackup == true) { backuptick = damagetick; }
