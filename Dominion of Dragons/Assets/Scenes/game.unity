@@ -215622,7 +215622,7 @@ Rigidbody:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 256
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 0
@@ -215677,6 +215677,7 @@ MonoBehaviour:
   side: 0
   falling: 0
   fastbackwards: 0
+  energy_draining: 0
   max_fast_fly: 7
   fly_aceleration_modifier: 1
   walkspeed: 1.8

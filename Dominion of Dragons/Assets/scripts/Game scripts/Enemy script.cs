@@ -131,7 +131,13 @@ public class NewMonoBehaviourScript : MonoBehaviour
         
         arrow_force.AddForce(distanceXYZ*(65+(UnityEngine.Random.Range(0,15)) ));
 
-        arrow_force.AddForce(UnityEngine.Random.Range(-3, 3), 0.5f , UnityEngine.Random.Range(-3, 3));
+        float randomness = 3;
+
+        if (type == 'a')
+        {
+            randomness = 1.5f;
+        }
+        arrow_force.AddForce(UnityEngine.Random.Range((-1)*randomness, randomness), 0.5f , UnityEngine.Random.Range(-3, 3));
 
         arrow_force.useGravity = false;
         cooldown = 2.5f;
@@ -227,7 +233,7 @@ arrow.SetActive(true);
 
         arrow_force.AddForce(distanceXYZ * (100+ (UnityEngine.Random.Range(0,30))  ));
 
-        arrow_force.AddForce(UnityEngine.Random.Range(-3, 3), 0.5f, UnityEngine.Random.Range(-3, 3));
+        arrow_force.AddForce(UnityEngine.Random.Range(-0.5f, 0.5f), 0, UnityEngine.Random.Range(-3, 3));
 
         arrow_force.useGravity = false;
 
