@@ -85,15 +85,13 @@ public class Enemy_script : MonoBehaviour
     [Header("a=archer k=knight m=mage")]
     public char type;
 
-    private GameObject plays;
-
+    
     void Start()
     {
         hp_bar.maxValue = helth_maximum;
         hp_bar.value = helth_maximum;
         enemy = gameObject.GetComponent<Rigidbody>();
 
-        plays = GameObject.Find("playertemp");
         code2 = plays.GetComponent<BreathCode>();
         cooldown = 0;
         attacking = false;
@@ -208,12 +206,12 @@ public class Enemy_script : MonoBehaviour
                     energy_drained += Time.deltaTime * 4f;
 
                     Line.SetPosition(1, distanceXYZ);
-                    print("HIT REAL");
+                    //print("HIT REAL");
                 }
                 else
                 {
                     Line.SetPosition(1, hit.collider.gameObject.transform.position - enemy.position);
-                    print("HIT");
+                   // print("HIT");
 
                 }
 
@@ -524,22 +522,14 @@ arrow.SetActive(true);
     public float icedamage = 20f;
     public BreathCode code2;
     public breathdamage breathD;
-    public GameObject breath;
+    public GameObject breathhitbox;
+    public GameObject plays;
     private void FixedUpdate()
     {
-        if (timer2 < damagetick)
-        {
-            timer2 += Time.deltaTime;
-
-        }
-        else
-        {
-            timer2 =0;
-
-        }
 
         if (candamageE == true)
         {
+            timer2 += Time.deltaTime;
             if (setbackup == true) { backuptick = damagetick; }
             Flamebreath = code2.Flamebreath;
             iceBreath = code2.iceBreath;
@@ -548,16 +538,9 @@ arrow.SetActive(true);
             { setbackup = false; damagetick = lightnightcharge; }
             if (lightnighbreath == false)
             {
-                if (damagetick == backuptick)
-                {
-                    return;
-                }
                 damagetick = backuptick;
-
-                
-
             }
-            if (timer2 <= damagetick)
+            if (timer2 >= damagetick)
             {
                 timer2 = 0;
                 if (lightnighbreath == true)
@@ -576,7 +559,7 @@ arrow.SetActive(true);
 
                 }
             }
-            if (!breath.activeInHierarchy)
+            if (!breathhitbox.activeInHierarchy)
             {
                 candamageE = false;
             }
