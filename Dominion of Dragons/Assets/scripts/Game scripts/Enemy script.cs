@@ -8,7 +8,7 @@ using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEngine.UI;
 
-public class NewMonoBehaviourScript : MonoBehaviour
+public class Enemy_script : MonoBehaviour
 {
 
 
@@ -370,7 +370,7 @@ arrow.SetActive(true);
 
 
 
-        if (see_player == true && stunned==false)
+        if (see_player == true && stunned == false && is_alive == true)
         {
 
         //attacks start
@@ -437,7 +437,7 @@ arrow.SetActive(true);
             //movement start
 
             float finalspeed = speed * (1 - Frozen);
-            if (player_movement.mode == 'w' && standing_guard == false && stunned == false)
+            if (player_movement.mode == 'w' && standing_guard == false && stunned == false && is_alive==true)
             {
                 switch (type)
                 {
@@ -446,7 +446,7 @@ arrow.SetActive(true);
 
                         if (distanceTOTAL > 2.5f)
                         {
-                            print("move");
+                          //  print("move");
 
                             enemy.linearVelocity = new Vector3(distanceXYZ.normalized.x * finalspeed, enemy.linearVelocity.y, distanceXYZ.normalized.z * finalspeed);
                         }
@@ -461,7 +461,7 @@ arrow.SetActive(true);
 
                         if (distanceTOTAL < 15)
                         {
-                            print("move");
+                          //  print("move");
 
                             enemy.linearVelocity = new Vector3(distanceXYZ.normalized.x *(finalspeed * (-0.3f)), enemy.linearVelocity.y, distanceXYZ.normalized.z * (finalspeed * (-0.3f)));
                         }
@@ -478,7 +478,7 @@ arrow.SetActive(true);
 
                         if (distanceTOTAL < 20)
                         {
-                            print("move");
+                         //  print("move");
 
                             enemy.linearVelocity = new Vector3(distanceXYZ.normalized.x * (finalspeed * (-0.3f)), enemy.linearVelocity.y, distanceXYZ.normalized.z * (finalspeed * (-0.3f)));
                         }

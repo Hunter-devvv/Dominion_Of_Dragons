@@ -215701,6 +215701,7 @@ GameObject:
   - component: {fileID: 288496594}
   - component: {fileID: 288496595}
   - component: {fileID: 288496596}
+  - component: {fileID: 288496597}
   m_Layer: 3
   m_Name: player
   m_TagString: Player
@@ -216172,6 +216173,30 @@ MonoBehaviour:
   m_DefaultActionMap: 
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 330585545}
+--- !u!114 &288496597
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 288496583}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 511bff99ee2671149b640528c0be3667, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Playerattacks
+  player_movement: {fileID: 288496591}
+  player_stats: {fileID: 288496595}
+  enemys:
+    serializedVersion: 2
+    m_Bits: 128
+  player: {fileID: 694033033}
+  controler_input: {fileID: 288496596}
+  local_move: {fileID: 747829298}
+  cooldown: 0
+  attacking: 0
+  dmg: 15
+  knockback_multiplier: 1.5
 --- !u!1 &288655651
 GameObject:
   m_ObjectHideFlags: 0
@@ -718842,7 +718867,6 @@ GameObject:
   - component: {fileID: 982333961}
   - component: {fileID: 982333964}
   - component: {fileID: 982333963}
-  - component: {fileID: 982333962}
   m_Layer: 7
   m_Name: Capsule (2)
   m_TagString: Untagged
@@ -718865,29 +718889,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1484659559}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 125.224}
---- !u!136 &982333962
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 982333960}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.5
-  m_Height: 2
-  m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!23 &982333963
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -929288,7 +929289,6 @@ GameObject:
   - component: {fileID: 1271605768}
   - component: {fileID: 1271605771}
   - component: {fileID: 1271605770}
-  - component: {fileID: 1271605769}
   m_Layer: 7
   m_Name: Capsule
   m_TagString: Untagged
@@ -929311,29 +929311,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1484659559}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -8.566}
---- !u!136 &1271605769
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1271605767}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.5
-  m_Height: 2
-  m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!23 &1271605770
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1270541,7 +1270518,6 @@ GameObject:
   - component: {fileID: 1729923972}
   - component: {fileID: 1729923975}
   - component: {fileID: 1729923974}
-  - component: {fileID: 1729923973}
   m_Layer: 7
   m_Name: Capsule (1)
   m_TagString: Untagged
@@ -1270564,29 +1270540,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1484659559}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 30.78}
---- !u!136 &1729923973
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1729923971}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.5
-  m_Height: 2
-  m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!23 &1729923974
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1514888,7 +1514841,6 @@ GameObject:
   - component: {fileID: 2068976648}
   - component: {fileID: 2068976651}
   - component: {fileID: 2068976650}
-  - component: {fileID: 2068976649}
   m_Layer: 7
   m_Name: Cylinder
   m_TagString: Untagged
@@ -1514911,29 +1514863,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1484659559}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -13.587}
---- !u!136 &2068976649
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2068976647}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.5000001
-  m_Height: 2
-  m_Direction: 1
-  m_Center: {x: 0.000000059604645, y: 0, z: -0.00000008940697}
 --- !u!23 &2068976650
 MeshRenderer:
   m_ObjectHideFlags: 0

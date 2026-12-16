@@ -34,7 +34,7 @@ public class breathdamage : MonoBehaviour
             obj = other.gameObject;
             Debug.Log("Meow");
             candamage = true;
-            obj.GetComponent<NewMonoBehaviourScript>().candamageE = candamage;
+            obj.GetComponent<Enemy_script>().candamageE = candamage;
         }
         if (obj == null)
         { return;}
@@ -48,7 +48,8 @@ public class breathdamage : MonoBehaviour
             obj = other.gameObject;
             Debug.Log("Meow");
             candamage = true;
-            obj.GetComponent<NewMonoBehaviourScript>().candamageE = candamage;
+            obj.GetComponent<Enemy_script>().candamageE = candamage;
+           
         }
     }
 }
