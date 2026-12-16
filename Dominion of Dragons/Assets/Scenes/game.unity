@@ -128413,6 +128413,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::camcolider
   colishions: 0
   cam: {fileID: 288496588}
+  mask:
+    serializedVersion: 2
+    m_Bits: 513
 --- !u!54 &171343197
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -510066,6 +510069,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::camcolider2
   colishions: 0
   cammmmm: {fileID: 288496588}
+  mask:
+    serializedVersion: 2
+    m_Bits: 513
 --- !u!1 &694059257
 GameObject:
   m_ObjectHideFlags: 0

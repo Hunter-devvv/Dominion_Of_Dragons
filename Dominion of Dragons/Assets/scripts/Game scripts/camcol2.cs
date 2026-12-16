@@ -9,10 +9,28 @@ public class camcolider2 : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     public CAMERA cammmmm;
+    public LayerMask mask;
+
     void Start()
     {
 
         colishions = 0;
+    }
+
+    void Update()
+    {
+        if (colishions > 0)
+        {
+           
+            if ( Physics.OverlapBox(gameObject.transform.position, new Vector3(gameObject.transform.lossyScale.x / 2, gameObject.transform.lossyScale.y / 2, gameObject.transform.lossyScale.z / 2), gameObject.transform.rotation,mask).Length==0 )
+            {
+                colishions = 0;
+            }
+        }
+        if (colishions < 0)
+        {
+            colishions = 0;
+        }
     }
     public void OnTriggerEnter(Collider other)
     {
@@ -41,6 +59,10 @@ public class camcolider2 : MonoBehaviour
             cammmmm.Previus_cam_collide = false;
 
         }
+        if (colishions < 0)
+        {
+            colishions = 0;
+        }
     }
 
     public void OnTriggerExit(Collider other)
@@ -51,6 +73,9 @@ public class camcolider2 : MonoBehaviour
             cammmmm.Previus_cam_collide = false;
 
         }
-
+        if (colishions < 0)
+        {
+            colishions = 0;
+        }
     }
 }
