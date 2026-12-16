@@ -29,7 +29,7 @@ public class Playerattacks : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Awake()
     {
-        input2 = new CONTROLLER;
+        input2 = new CONTROLLER();
     }
     void Start()
     {
