@@ -37,6 +37,7 @@ public class Playerattacks : MonoBehaviour
     private void Awake()
     {
         input2 = new CONTROLLER();
+        input2.Player.Enable();
     }
     void Start()
     {
@@ -81,6 +82,7 @@ public class Playerattacks : MonoBehaviour
                 Vector2 dis_xyz = new Vector2(enemy_rb.position.x - player.position.x, enemy_rb.position.z - player.position.z);
 
                 dis_xyz = (dis_xyz.normalized) * knockback_multiplier;
+                print(dis_xyz);
 
                 enemy_rb.AddForce(dis_xyz.x, 0, dis_xyz.y);
 

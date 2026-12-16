@@ -23,6 +23,7 @@ public class Movement : MonoBehaviour
 
     public Transform move_r;
 
+
     public Transform move_l_f;
 
     public Transform move_r_f;
@@ -41,6 +42,10 @@ public class Movement : MonoBehaviour
     private CONTROLLER input2;
 
     [Header("debuging vareables")]
+
+
+    //this is so when a player switches to glide mode, they dont start regaining stainma for the 1.5 seconds;
+    public float just_switched = 0;
 
     public float camera_correct = 0;
     public float momentumDown;
@@ -273,6 +278,7 @@ public class Movement : MonoBehaviour
                     {
 
                         mode = 'g';
+                        just_switched = 0.8f;
                         if (TOTALMOMENTUM < 3.5f)
                         {
                             TOTALMOMENTUM = 3.5f;
@@ -694,7 +700,7 @@ public class Movement : MonoBehaviour
                     }
                     else
                     {
-                        up_boost *= (1 - (Mathf.Clamp( (Time.deltaTime*0.8f),0.01f, 0.99f)) );
+                        up_boost = Mathf.Clamp(up_boost - (Time.deltaTime * 30), 0, 999);
                     }
                 }
                 else
@@ -1108,10 +1114,20 @@ public class Movement : MonoBehaviour
                 tilt = 0;
                 camera_correct = 0;
                 dragon.rotation = Quaternion.Euler((fakepoint.rotation.eulerAngles.x)-5, fakepoint.rotation.eulerAngles.y, tilt);
-                if (energy_draining == false)
+             
+                if (energy_draining == false )
                 {
+                    if (just_switched <= 0)
+                    {
+                        stanima -= Time.deltaTime * STANIMA_glide_multiplier;
 
-                    stanima -= Time.deltaTime * STANIMA_glide_multiplier;
+                    }
+                    else
+                    {
+                        stanima += Time.deltaTime * (STANIMA_glide_multiplier);
+                        just_switched -= Time.deltaTime;
+
+                    }
                 }
 
 

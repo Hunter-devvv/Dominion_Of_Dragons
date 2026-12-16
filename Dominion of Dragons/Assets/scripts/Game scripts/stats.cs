@@ -16,17 +16,22 @@ public class stats : MonoBehaviour
 
     public int lightning_breath_level = 0;
 
+    public GameObject data_object;
+    public Data_save data_script;
     
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        data_object = GameObject.Find("Data save");
+        data_script = data_object.GetComponent<Data_save>();
         stanima_breath = stanima_breath_max;
         health = health_max;
         skill_points = 0;
         fire_breath_level = 1;
         ice_breath_level = 0;
         lightning_breath_level = 0;
+
     }
 
     // Update is called once per frame

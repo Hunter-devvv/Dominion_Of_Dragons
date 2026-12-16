@@ -86,6 +86,7 @@ public class Enemy_script : MonoBehaviour
     public char type;
 
     private GameObject plays;
+
     void Start()
     {
         hp_bar.maxValue = helth_maximum;
