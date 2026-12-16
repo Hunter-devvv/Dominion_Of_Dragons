@@ -20,6 +20,9 @@ public class BreathCode : MonoBehaviour
     public bool Flamebreath = true;
     public bool iceBreath = false;
     public bool lightnighbreath = false;
+    public Color lightnighingcolor = Color.white;
+    public Color flamecolor = Color.white;
+    public Color snowcolor = Color.white;
 
     void Start()
     {
@@ -31,15 +34,15 @@ public class BreathCode : MonoBehaviour
     public float speed = 10f;
     public void Update()
     {
-
+        Renderer rend = damagecollider.GetComponent<Renderer>();
         
         if (Input.GetKeyUp(KeyCode.Mouse0))
         {
             damagecollider.SetActive(false);
         }
-        if (Input.GetKeyDown(KeyCode.Alpha1)) { Flamebreath = true; iceBreath = false; lightnighbreath = false; Debug.Log("flamebreath"); }
-        if (Input.GetKeyDown(KeyCode.Alpha2)) { lightnighbreath = true; Flamebreath = false; iceBreath = false; Debug.Log("Lightbreath"); }
-        if (Input.GetKeyDown(KeyCode.Alpha3)) { iceBreath = true; lightnighbreath = false; Flamebreath = false; Debug.Log("icebreath"); }
+        if (Input.GetKeyDown(KeyCode.Alpha1)) { Flamebreath = true; iceBreath = false; lightnighbreath = false; Debug.Log("flamebreath");  rend.material.color = flamecolor; }
+        if (Input.GetKeyDown(KeyCode.Alpha2)) { lightnighbreath = true; Flamebreath = false; iceBreath = false; Debug.Log("Lightbreath"); rend.material.color = lightnighingcolor; }
+        if (Input.GetKeyDown(KeyCode.Alpha3)) { iceBreath = true; lightnighbreath = false; Flamebreath = false; Debug.Log("icebreath"); rend.material.color = snowcolor; }
         if (Input.GetKey(KeyCode.Mouse0))
         {
             //if (Targeteffect2 == null)
