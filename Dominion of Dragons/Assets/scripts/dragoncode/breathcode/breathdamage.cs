@@ -22,8 +22,7 @@ public class breathdamage : MonoBehaviour
     }
     private void Start()
     {
-        player2 = GameObject.Find("playertemp");
-        code2 = player2.GetComponent<BreathCode>();
+        code2 = player2.GetComponent<BreathCode>(); 
     }
     GameObject obj;
     void OnTriggerEnter(Collider other)

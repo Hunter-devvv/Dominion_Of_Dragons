@@ -404751,14 +404751,15 @@ MonoBehaviour:
   iceBreath: 0
   lightnighbreath: 0
   timer2: 0
-  damagetick: 0
+  damagetick: 0.4
   lightnightcharge: 1
   flamedamage: 10
   lightningdamage: 70
   icedamage: 20
   code2: {fileID: 1970598128}
   breathD: {fileID: 857935156}
-  breath: {fileID: 1970598127}
+  breathhitbox: {fileID: 857935151}
+  plays: {fileID: 1970598127}
 --- !u!65 &546769056
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -408816,7 +408817,8 @@ MonoBehaviour:
   icedamage: 20
   code2: {fileID: 1970598128}
   breathD: {fileID: 857935156}
-  breath: {fileID: 1970598127}
+  breathhitbox: {fileID: 857935151}
+  plays: {fileID: 1970598127}
 --- !u!1 &553526432
 GameObject:
   m_ObjectHideFlags: 0
@@ -625541,7 +625543,7 @@ MonoBehaviour:
   iceBreath: 0
   lightnighbreath: 0
   candamage: 0
-  player2: {fileID: 0}
+  player2: {fileID: 1970598127}
 --- !u!1 &857947846
 GameObject:
   m_ObjectHideFlags: 0
@@ -1375754,14 +1375756,15 @@ MonoBehaviour:
   iceBreath: 0
   lightnighbreath: 0
   timer2: 0
-  damagetick: 0
+  damagetick: 0.4
   lightnightcharge: 1
   flamedamage: 10
   lightningdamage: 70
   icedamage: 20
   code2: {fileID: 1970598128}
   breathD: {fileID: 857935156}
-  breath: {fileID: 1970598127}
+  breathhitbox: {fileID: 857935151}
+  plays: {fileID: 1970598127}
 --- !u!65 &1876084910
 BoxCollider:
   m_ObjectHideFlags: 0

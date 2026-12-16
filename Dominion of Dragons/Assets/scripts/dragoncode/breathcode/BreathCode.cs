@@ -32,26 +32,7 @@ public class BreathCode : MonoBehaviour
     public void Update()
     {
 
-        if (Input.GetKey(KeyCode.Mouse0))
-        {
-            if (Targeteffect2 == null)
-            { Debug.Log("didn't get obj"); }
-            damagecollider.SetActive(true);
-            playerpos = player.transform.position;
-            Vector3 fwd = transform.TransformDirection(Vector3.forward);
-            if (Physics.Raycast(transform.position, fwd, out RaycastHit hit, distancemax))
-            {
-                Debug.DrawRay(transform.position, fwd * distancemax, Color.yellow);
-                hitpoint = hit.point;
-                Debug.Log("hit point = " + hitpoint);
-            }
-            if (timer == timerlimit)
-            {
-                timer = 0;
-                Instantiate(breath, playerpos, transform.rotation);
-            }
-
-        }
+        
         if (Input.GetKeyUp(KeyCode.Mouse0))
         {
             damagecollider.SetActive(false);
@@ -59,6 +40,25 @@ public class BreathCode : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Alpha1)) { Flamebreath = true; iceBreath = false; lightnighbreath = false; Debug.Log("flamebreath"); }
         if (Input.GetKeyDown(KeyCode.Alpha2)) { lightnighbreath = true; Flamebreath = false; iceBreath = false; Debug.Log("Lightbreath"); }
         if (Input.GetKeyDown(KeyCode.Alpha3)) { iceBreath = true; lightnighbreath = false; Flamebreath = false; Debug.Log("icebreath"); }
+        if (Input.GetKey(KeyCode.Mouse0))
+        {
+            //if (Targeteffect2 == null)
+            //{ Debug.Log("didn't get obj"); }
+            damagecollider.SetActive(true);
+            //playerpos = player.transform.position;
+            //Vector3 fwd = transform.TransformDirection(Vector3.forward);
+            //if (Physics.Raycast(transform.position, fwd, out RaycastHit hit, distancemax))
+            //{
+            //    Debug.DrawRay(transform.position, fwd * distancemax, Color.yellow);
+            //    hitpoint = hit.point;
+            //    Debug.Log("hit point = " + hitpoint);
+            //}
+            //if (timer == timerlimit)
+            //{
+            //    timer = 0;
+            //    Instantiate(breath, playerpos, transform.rotation);
+            //}
+        }
     }
 
 
