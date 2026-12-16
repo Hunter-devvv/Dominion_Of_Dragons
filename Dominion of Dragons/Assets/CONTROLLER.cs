@@ -201,6 +201,26 @@ public partial class @CONTROLLER: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""basic_attack"",
+                    ""type"": ""Button"",
+                    ""id"": ""57734dcc-c818-42a8-934d-990a25614204"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""ROAR"",
+                    ""type"": ""Button"",
+                    ""id"": ""c6bac226-4e99-43af-b500-5f4c37525974"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -412,6 +432,28 @@ public partial class @CONTROLLER: IInputActionCollection2, IDisposable
                     ""action"": ""breath_weapon"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""cbabbef0-d67b-4ab8-8f08-64867567b34c"",
+                    ""path"": ""<Gamepad>/buttonEast"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""basic_attack"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""47d53ffe-6373-4638-9f6f-e12376fbcb1b"",
+                    ""path"": ""<Gamepad>/dpad/right"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ROAR"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -443,6 +485,8 @@ public partial class @CONTROLLER: IInputActionCollection2, IDisposable
         m_Player_zoom_in = m_Player.FindAction("zoom_in", throwIfNotFound: true);
         m_Player_zoom_out = m_Player.FindAction("zoom_out", throwIfNotFound: true);
         m_Player_breath_weapon = m_Player.FindAction("breath_weapon", throwIfNotFound: true);
+        m_Player_basic_attack = m_Player.FindAction("basic_attack", throwIfNotFound: true);
+        m_Player_ROAR = m_Player.FindAction("ROAR", throwIfNotFound: true);
     }
 
     ~@CONTROLLER()
@@ -534,6 +578,8 @@ public partial class @CONTROLLER: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_zoom_in;
     private readonly InputAction m_Player_zoom_out;
     private readonly InputAction m_Player_breath_weapon;
+    private readonly InputAction m_Player_basic_attack;
+    private readonly InputAction m_Player_ROAR;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -589,6 +635,14 @@ public partial class @CONTROLLER: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/breath_weapon".
         /// </summary>
         public InputAction @breath_weapon => m_Wrapper.m_Player_breath_weapon;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/basic_attack".
+        /// </summary>
+        public InputAction @basic_attack => m_Wrapper.m_Player_basic_attack;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/ROAR".
+        /// </summary>
+        public InputAction @ROAR => m_Wrapper.m_Player_ROAR;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -648,6 +702,12 @@ public partial class @CONTROLLER: IInputActionCollection2, IDisposable
             @breath_weapon.started += instance.OnBreath_weapon;
             @breath_weapon.performed += instance.OnBreath_weapon;
             @breath_weapon.canceled += instance.OnBreath_weapon;
+            @basic_attack.started += instance.OnBasic_attack;
+            @basic_attack.performed += instance.OnBasic_attack;
+            @basic_attack.canceled += instance.OnBasic_attack;
+            @ROAR.started += instance.OnROAR;
+            @ROAR.performed += instance.OnROAR;
+            @ROAR.canceled += instance.OnROAR;
         }
 
         /// <summary>
@@ -692,6 +752,12 @@ public partial class @CONTROLLER: IInputActionCollection2, IDisposable
             @breath_weapon.started -= instance.OnBreath_weapon;
             @breath_weapon.performed -= instance.OnBreath_weapon;
             @breath_weapon.canceled -= instance.OnBreath_weapon;
+            @basic_attack.started -= instance.OnBasic_attack;
+            @basic_attack.performed -= instance.OnBasic_attack;
+            @basic_attack.canceled -= instance.OnBasic_attack;
+            @ROAR.started -= instance.OnROAR;
+            @ROAR.performed -= instance.OnROAR;
+            @ROAR.canceled -= instance.OnROAR;
         }
 
         /// <summary>
@@ -822,5 +888,19 @@ public partial class @CONTROLLER: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnBreath_weapon(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "basic_attack" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnBasic_attack(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "ROAR" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnROAR(InputAction.CallbackContext context);
     }
 }

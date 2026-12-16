@@ -115,6 +115,26 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
+                },
+                {
+                    "name": "basic_attack",
+                    "type": "Button",
+                    "id": "57734dcc-c818-42a8-934d-990a25614204",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "ROAR",
+                    "type": "Button",
+                    "id": "c6bac226-4e99-43af-b500-5f4c37525974",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -324,6 +344,28 @@
                     "processors": "",
                     "groups": "",
                     "action": "breath_weapon",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "cbabbef0-d67b-4ab8-8f08-64867567b34c",
+                    "path": "<Gamepad>/buttonEast",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "basic_attack",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "47d53ffe-6373-4638-9f6f-e12376fbcb1b",
+                    "path": "<Gamepad>/dpad/right",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "ROAR",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
