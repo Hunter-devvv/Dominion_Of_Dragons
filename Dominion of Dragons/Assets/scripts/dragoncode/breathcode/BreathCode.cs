@@ -12,6 +12,11 @@ public class BreathCode : MonoBehaviour
     public GameObject breath; //breath effect
     public GameObject player; //player
     public GameObject damagecollider; //damage hitbox
+
+    public GameObject ice_vfx;
+
+    public GameObject fire_vfx;
+
     public float distancemax = 1000f; //the max distance for the ray
     public Vector3 playerpos;
     public float timer = 0f;
@@ -48,6 +53,17 @@ public class BreathCode : MonoBehaviour
             //if (Targeteffect2 == null)
             //{ Debug.Log("didn't get obj"); }
             damagecollider.SetActive(true);
+            if (iceBreath == true)
+            {
+                ice_vfx.SetActive(true);
+                fire_vfx.SetActive(false);
+
+            }
+            else if (Flamebreath == true)
+            {
+                ice_vfx.SetActive(false);
+                fire_vfx.SetActive(true);
+            }
             //playerpos = player.transform.position;
             //Vector3 fwd = transform.TransformDirection(Vector3.forward);
             //if (Physics.Raycast(transform.position, fwd, out RaycastHit hit, distancemax))
