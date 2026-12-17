@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.InteropServices.ComTypes;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -29,6 +30,8 @@ public class CAMERA : MonoBehaviour
     public PlayerInput controler_input;
     private CONTROLLER input2;
 
+    public GameObject data_object;
+    public Data_save data_script;
 
     [Header("DEBUGGING/VIEWING VAREABLES")]
     public bool cam_colllide = false;
@@ -69,6 +72,9 @@ public class CAMERA : MonoBehaviour
     }
     void Start()
     {
+        StartCoroutine(LOOK());
+
+
         delta = new Vector2(0,0);
         camera_locked = true;
         tilt_started = false;
@@ -77,12 +83,43 @@ public class CAMERA : MonoBehaviour
         desiredCampos = cam.transform.localPosition.z;
         cam_colllide = false;
     }
+    
+    IEnumerator LOOK()
+    {
+        for (int i = 0; i < 10; i++)
+        {
+            yield return null;
+            data_object = GameObject.Find("Data Save");
+
+            if (data_object)
+            {
+                data_script = data_object.GetComponent<Data_save>();
+                if (data_script)
+                {
+                    i = 20;
+                }
+            }
+
+
+        }
+      
+
+    }
 
     // Update is called once per frame
     void Update()
     {
          delta = Mouse.current.delta.ReadValue();
         delta += input2.Player.Look.ReadValue<Vector2>();
+
+        if (data_script)
+        {
+            if (data_script.camera_y_axis_invert == true)
+            {
+                delta.y *= (-1);
+            }
+        }
+     
 
         if (camera_locked==true)
         {

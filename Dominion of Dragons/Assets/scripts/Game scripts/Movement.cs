@@ -87,6 +87,10 @@ public class Movement : MonoBehaviour
 
     public bool energy_draining = false;
 
+    public GameObject data_object;
+    public Data_save data_script;
+
+
     [Header("editable vareables")]
 
     public float max_fast_fly = 7;
@@ -144,6 +148,8 @@ public class Movement : MonoBehaviour
     }
     void Start()
     {
+        StartCoroutine(LOOK());
+
         energy_draining = false;
         falling = 0;
         canfly = 0;
@@ -157,11 +163,41 @@ public class Movement : MonoBehaviour
         boost = 0;
         dragon_rotation = 0;
         tired = 0;
+        data_object = GameObject.Find("Data Save");
+        data_script = data_object.GetComponent<Data_save>();
+    }
+    IEnumerator LOOK()
+    {
+        for (int i = 0; i < 10; i++)
+        {
+            yield return null;
+            data_object = GameObject.Find("Data Save");
+
+            if (data_object)
+            {
+                data_script = data_object.GetComponent<Data_save>();
+                if (data_script)
+                {
+                    i = 20;
+                }
+            }
+
+
+        }
+
+
     }
 
     void Update()
     {
-
+        if (data_script)
+        {
+            if (data_script.dificulty == 2 && tired > 0 && mode == 'f')
+            {
+                player_stats.health -= (Time.deltaTime * 1.5f);
+            }
+        }
+       
 
         if (tired == 2)
         {
@@ -320,8 +356,11 @@ public class Movement : MonoBehaviour
                 {
                     if (falling > 3f)
                     {
+                        if (data_script.dificulty != 0)
+                        {
+                            player_stats.health -= (falling * 3);
 
-                        player_stats.health -= (falling * 3);
+                        }
                         falling = 0;
 
                     }
