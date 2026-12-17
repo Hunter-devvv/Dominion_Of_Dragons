@@ -243078,7 +243078,6 @@ MonoBehaviour:
   data_script: {fileID: 0}
   max_fast_fly: 7
   fly_aceleration_modifier: 1
-  fly_decleration_modifier: 0
   walkspeed: 1.8
   dragon_walk_rotate_multiplier: 1
   sprint_multiplier: 2
@@ -1335402,15 +1335401,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1cb70fbd4106a644989127186b833587, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 0.046926916
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1cb70fbd4106a644989127186b833587, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 19.83
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1cb70fbd4106a644989127186b833587, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: -12.65
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1cb70fbd4106a644989127186b833587, type: 3}
       propertyPath: m_LocalRotation.w
