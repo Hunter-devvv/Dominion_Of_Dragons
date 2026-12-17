@@ -87,6 +87,10 @@ public class stats : MonoBehaviour
             dead = true;
             Time.timeScale = 0.25f;
         }
+        if (health < health_max)
+        {
+            health = Mathf.Clamp(health + ((Time.deltaTime * 1.2f) * (health_max / 100)), 0, health_max);
+        }
         if (stanima_breath < stanima_breath_max)
         {
             if (stanima_rechargeing > 0)
