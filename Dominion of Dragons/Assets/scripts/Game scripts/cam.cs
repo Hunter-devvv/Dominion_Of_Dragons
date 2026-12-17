@@ -45,6 +45,8 @@ public class CAMERA : MonoBehaviour
     public Vector2 scrollweel;
     public float thingy;
 
+    public float minimum_zoom= 1.8f;
+
     public bool tilt_started = false;
 
 
@@ -114,7 +116,7 @@ public class CAMERA : MonoBehaviour
 
         if (data_script)
         {
-            if (data_script.camera_y_axis_invert == true)
+            if (data_script.camera_y_axis_invert == true && player_movement.mode!='w')
             {
                 delta.y *= (-1);
             }
@@ -200,7 +202,7 @@ public class CAMERA : MonoBehaviour
                     camrotation.rotation = Quaternion.Euler(camrotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f) - ((((player_movement.tilt - 1) / 2) * tilt_cam_rotate_speed) * tilt_turn_camera_ofset_multiplier), 0);
                     fake_camRotation.rotation = Quaternion.Euler(fake_camRotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f) - (((player_movement.tilt - 1) / 2) * tilt_cam_rotate_speed), 0);
                 }
-                else if (player_movement.camera_correct != 0)
+                else if (player_movement.camera_correct != 0 && player_movement.mode=='w')
                 {
                     tilt_started = true;
                     camrotation.rotation = Quaternion.Euler(camrotation.rotation.eulerAngles.x + (mousescroll.y * -0.3f), camrotation.rotation.eulerAngles.y + (mousescroll.x * 0.3f) - ((player_movement.camera_correct * tilt_cam_rotate_speed) * tilt_turn_camera_ofset_multiplier), 0);
@@ -247,7 +249,7 @@ public class CAMERA : MonoBehaviour
             }
 
             
-            
+            //zoom code
         
         if (mousescroll2 < 0)
         {
@@ -262,20 +264,20 @@ public class CAMERA : MonoBehaviour
                     {
                         if (desiredCampos == (cam.transform.localPosition.z + (mousescroll2 * 3)))
                         {
-                            cam.transform.localPosition = new Vector3(0, 0, desiredCampos);
+                            cam.transform.localPosition = new Vector3(0, 0, Mathf.Clamp(desiredCampos, -999,minimum_zoom));
 
                         }
                         else
                         {
                             if ((mousescroll2 * 3) > cam.transform.localPosition.z)
                             {
-                                cam.transform.localPosition = new Vector3(0, 0, (cam.transform.localPosition.z + cam.transform.localPosition.z+ cam.transform.localPosition.z+ desiredCampos) / 4);
+                                cam.transform.localPosition = new Vector3(0, 0, Mathf.Clamp((cam.transform.localPosition.z + cam.transform.localPosition.z+ cam.transform.localPosition.z+ desiredCampos) / 4,-999,minimum_zoom));
 
                             }
                             else
                             {
                                 desiredCampos = cam.transform.localPosition.z + (mousescroll2 * 3);
-                                cam.transform.localPosition = new Vector3(0, 0, desiredCampos);
+                                cam.transform.localPosition = new Vector3(0, 0, Mathf.Clamp(desiredCampos,-999,minimum_zoom));
 
                             }
 
@@ -286,6 +288,7 @@ public class CAMERA : MonoBehaviour
                     {
 
                     }
+
 
                 }
                 else
@@ -294,17 +297,17 @@ public class CAMERA : MonoBehaviour
 
                     if (distancethinguy > 8)
                     {
-                        cam.transform.localPosition = new Vector3(0, 0, cam.transform.localPosition.z + (0.3f));
+                        cam.transform.localPosition = new Vector3(0, 0, Mathf.Clamp( cam.transform.localPosition.z + (0.3f),-999,minimum_zoom));
 
                     }
                     else if (distancethinguy > 2)
                     {
 
-                        cam.transform.localPosition = new Vector3(0, 0, cam.transform.localPosition.z + (0.1f));
+                        cam.transform.localPosition = new Vector3(0, 0, Mathf.Clamp(cam.transform.localPosition.z + (0.1f),-999,minimum_zoom) );
                     }
                     else
                     {
-                        cam.transform.localPosition = new Vector3(0, 0, cam.transform.localPosition.z + (0.05f));
+                        cam.transform.localPosition = new Vector3(0, 0, Mathf.Clamp(cam.transform.localPosition.z + (0.05f),-999,minimum_zoom));
 
                     }
 
@@ -338,13 +341,13 @@ public class CAMERA : MonoBehaviour
                         {
                             if ((mousescroll2 * 3) > cam.transform.localPosition.z)
                             {
-                                cam.transform.localPosition = new Vector3(0, 0, (cam.transform.localPosition.z+ cam.transform.localPosition.z+ cam.transform.localPosition.z + desiredCampos) / 4);
+                                cam.transform.localPosition = new Vector3(0, 0, Mathf.Clamp((cam.transform.localPosition.z+ cam.transform.localPosition.z+ cam.transform.localPosition.z + desiredCampos) / 4,-999,minimum_zoom));
 
                             }
                             else
                             {
                                 desiredCampos = cam.transform.localPosition.z + (mousescroll2 * 3);
-                                cam.transform.localPosition = new Vector3(0, 0, desiredCampos);
+                                cam.transform.localPosition = new Vector3(0, 0, Mathf.Clamp(desiredCampos, -999, minimum_zoom));
 
                             }
 
@@ -361,17 +364,17 @@ public class CAMERA : MonoBehaviour
 
                     if (distancethinguy > 8)
                     {
-                        cam.transform.localPosition = new Vector3(0, 0, cam.transform.localPosition.z + (0.3f));
+                        cam.transform.localPosition = new Vector3(0, 0, Mathf.Clamp(cam.transform.localPosition.z + (0.3f),-999,minimum_zoom));
 
                     }
                     else if (distancethinguy > 2)
                     {
 
-                        cam.transform.localPosition = new Vector3(0, 0, cam.transform.localPosition.z + (0.1f));
+                        cam.transform.localPosition = new Vector3(0, 0, Mathf.Clamp(cam.transform.localPosition.z + (0.1f),-999,minimum_zoom));
                     }
                     else
                     {
-                        cam.transform.localPosition = new Vector3(0, 0, cam.transform.localPosition.z + (0.05f));
+                        cam.transform.localPosition = new Vector3(0, 0, Mathf.Clamp(cam.transform.localPosition.z + (0.05f),-999,minimum_zoom));
 
                     }
 
