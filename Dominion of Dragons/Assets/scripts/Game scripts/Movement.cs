@@ -321,11 +321,13 @@ public class Movement : MonoBehaviour
 
                         mode = 'g';
                         just_switched = 0.8f;
-                        if (TOTALMOMENTUM < 3.5f)
-                        {
-                            TOTALMOMENTUM = 3.5f;
 
+                        if (TOTALMOMENTUM < player.linearVelocity.magnitude)
+                        {
+                            TOTALMOMENTUM = player.linearVelocity.magnitude;
                         }
+
+                    
                     }
 
                     break;
@@ -343,6 +345,22 @@ public class Movement : MonoBehaviour
 
             }
         }
+
+
+        if ((Input.GetKeyDown(KeyCode.E) || input2.Player.fast_fly_mode.triggered == true) && mode=='w' && falling>0.5f)
+        {
+
+        
+
+                        mode = 'g';
+                        just_switched = 0.8f;
+            if (TOTALMOMENTUM < player.linearVelocity.magnitude)
+            {
+                TOTALMOMENTUM = player.linearVelocity.magnitude;
+            }
+
+        }
+
         if (player_stats.dead == false)
         {
             switch (mode)
