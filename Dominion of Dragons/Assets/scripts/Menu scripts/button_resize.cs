@@ -46,7 +46,11 @@ public class button_resize : MonoBehaviour
                 play_button_transform.localScale = new Vector3(1.1f, 1.1f, 1.1f);
                 if (washovering == 0)
                 {
-                    click.Play();
+                    if (click)
+                    {
+                        click.Play();
+
+                    }
                     washovering = 1;
                   
                 }

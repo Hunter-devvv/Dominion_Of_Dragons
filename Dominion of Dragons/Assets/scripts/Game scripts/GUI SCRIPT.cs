@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class GUISCRIPT : MonoBehaviour
@@ -31,6 +32,7 @@ public class GUISCRIPT : MonoBehaviour
 
     public TextMeshProUGUI controls_shown_text;
 
+    public GameObject you_died;
     [Header("viewing/debugging vareables")]
 
     public Image stanima_fill;
@@ -47,7 +49,11 @@ public class GUISCRIPT : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (player_stats.dead == true && you_died.activeInHierarchy==false)
+        {
+            you_died.SetActive(true);
 
+        }
         
         if (movement_stats.tired == 1)
         {
@@ -92,5 +98,15 @@ public class GUISCRIPT : MonoBehaviour
     public void show_hide_controls()
     {
         controls_shown = !controls_shown;
+    }
+
+    public void give_up()
+    {
+        Application.Quit();
+    }
+
+    public void try_again()
+    {
+        SceneManager.LoadScene("game");
     }
 }

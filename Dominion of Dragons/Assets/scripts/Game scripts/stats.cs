@@ -23,11 +23,15 @@ public class stats : MonoBehaviour
 
     public GameObject data_object;
     public Data_save data_script;
-    
+
+    public bool dead = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        Time.timeScale = 1f;
+
+        dead = false;
         StartCoroutine(LOOK());
         skill_points = 0;
         fire_breath_level = 1;
@@ -78,7 +82,8 @@ public class stats : MonoBehaviour
     {
         if (health <= 0)
         {
-            SceneManager.LoadScene("game");
+            dead = true;
+            Time.timeScale = 0.25f;
         }
     }
 }
