@@ -363,11 +363,20 @@ public class Movement : MonoBehaviour
                     {
                         if (falling > 3f)
                         {
-                            if (data_script.dificulty != 0)
+                            if (data_script)
+                            {
+                                if (data_script.dificulty != 0)
+                                {
+                                    player_stats.health -= (falling * 3);
+
+                                }
+                            }
+                            else
                             {
                                 player_stats.health -= (falling * 3);
 
                             }
+
                             falling = 0;
 
                         }
