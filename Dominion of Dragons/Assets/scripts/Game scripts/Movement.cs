@@ -95,6 +95,7 @@ public class Movement : MonoBehaviour
 
     public float max_fast_fly = 7;
     public float fly_aceleration_modifier;
+    public float fly_decleration_modifier;
 
     public float walkspeed;
 
@@ -823,7 +824,7 @@ public class Movement : MonoBehaviour
                                         fly_time_bace = 0;
                                     }
 
-                                    fly_time_bace = Mathf.Clamp(fly_time_bace - (Time.deltaTime * (5 * fly_aceleration_modifier)), -2.1f, 2f);
+                                    fly_time_bace = Mathf.Clamp(fly_time_bace - (Time.deltaTime * (5 * fly_decleration_modifier)), -2.1f, 2f);
 
 
                                     fly_time = fly_speed_mutliplier * (fly_time_bace / (tired + 1));
@@ -859,7 +860,7 @@ public class Movement : MonoBehaviour
 
                                     if (fly_time > 3)
                                     {
-                                        fly_time_bace = Mathf.Clamp(fly_time_bace - (Time.deltaTime * math.clamp(fly_time_bace * (1.2f * fly_aceleration_modifier), 1, 1000)), 0, fly_time);
+                                        fly_time_bace = Mathf.Clamp(fly_time_bace - (Time.deltaTime * math.clamp(fly_time_bace * (1.2f * fly_decleration_modifier), 1, 1000)), 0, fly_time);
                                         fly_time = fly_speed_mutliplier * (fly_time_bace / (tired + 1));
 
                                         player.linearVelocity /= (1 + (Time.deltaTime * 1.2f));
@@ -868,7 +869,7 @@ public class Movement : MonoBehaviour
                                     }
                                     else
                                     {
-                                        fly_time_bace = Mathf.Clamp(fly_time_bace - (Time.deltaTime * math.clamp(fly_time_bace * (3 * fly_aceleration_modifier), 1, 1000)), 0, fly_time);
+                                        fly_time_bace = Mathf.Clamp(fly_time_bace - (Time.deltaTime * math.clamp(fly_time_bace * (3 * fly_decleration_modifier), 1, 1000)), 0, fly_time);
                                         fly_time = fly_speed_mutliplier * (fly_time_bace / (tired + 1));
 
                                         player.linearVelocity /= (1 + (Time.deltaTime * 3));
@@ -1158,7 +1159,7 @@ public class Movement : MonoBehaviour
                                 }
 
                                 //slows fly_time 
-                                fly_time_bace = Mathf.Clamp(fly_time_bace - (Time.deltaTime * Mathf.Clamp((fly_time_bace / (4 * fly_slow_down_multiplyer)), 1f, 1000)), 0, MAX_stanima);
+                                fly_time_bace = Mathf.Clamp(fly_time_bace - (Time.deltaTime * Mathf.Clamp((fly_time_bace / (4 * fly_decleration_modifier)), 1f, 1000)), 0, MAX_stanima);
                                 fly_time = fly_speed_mutliplier * (fly_time_bace / (tired + 1));
 
                                 player.linearVelocity /= (1 + (Time.deltaTime));
@@ -1212,14 +1213,32 @@ public class Movement : MonoBehaviour
 
                         float presentageUP = (Mathf.Clamp(((point.localRotation.eulerAngles.x) - 10), 0, 90) / 90);
 
-                        //  print("B");
+                         print(presentageUP);
 
                         //  print(" step 1 " + (point.localRotation.eulerAngles.x));
                         //  print(" step 2 " + ((point.localRotation.eulerAngles.x)-5));
 
                         //  print(" step 3 " + Mathf.Clamp(((point.localRotation.eulerAngles.x) - 5), 0, 90));
 
-                        TOTALMOMENTUM = Mathf.Clamp(TOTALMOMENTUM + ((Time.deltaTime * 0.8f) * Mathf.Abs(presentageUP)), 0.3f, 13);
+                        if (TOTALMOMENTUM < 8)
+                        {
+                            TOTALMOMENTUM = Mathf.Clamp(TOTALMOMENTUM + ((Time.deltaTime * 0.8f) * Mathf.Abs(presentageUP)), 0.3f, 13);
+
+                        }
+                        else
+                        {
+                            if (presentageUP < 0.35)
+                            {
+                                TOTALMOMENTUM = Mathf.Clamp(TOTALMOMENTUM - (Time.deltaTime * 0.8f), 0.3f, 13);
+
+                            }
+                            else
+                            {
+                                TOTALMOMENTUM = Mathf.Clamp(TOTALMOMENTUM + ((Time.deltaTime * 0.8f) * Mathf.Abs(presentageUP)), 0.3f, 13);
+
+                            }
+
+                        }
 
                         momentumDown = TOTALMOMENTUM * presentageUP;
                         momentumforward = TOTALMOMENTUM * (1 - presentageUP);
