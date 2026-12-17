@@ -141154,6 +141154,15 @@ MonoBehaviour:
 
     Sprint (while walking): hold shift
 
+
+    Breath Weapon: Left click
+
+
+    Claw attack: Right click
+
+
+    Switch Breath weapon type: 1,2,3
+
 '
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -141181,7 +141190,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 16.1
+  m_fontSize: 12.65
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -141220,7 +141229,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: -102.96615, y: 4.803156, z: -113.24077, w: -160.77481}
+  m_margin: {x: -102.96615, y: -13.247911, z: -113.24077, w: -184.10706}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -1490973,8 +1490982,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 130.46991, y: -141.94803}
-  m_SizeDelta: {x: 232.8243, y: 214.07819}
+  m_AnchoredPosition: {x: 130.46991, y: -165.6529}
+  m_SizeDelta: {x: 232.8243, y: 261.4879}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1817153292
 MonoBehaviour:
