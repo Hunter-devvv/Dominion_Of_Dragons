@@ -15,6 +15,8 @@ public class camcolider2 : MonoBehaviour
     {
 
         colishions = 0;
+
+        
     }
 
     void Update()
