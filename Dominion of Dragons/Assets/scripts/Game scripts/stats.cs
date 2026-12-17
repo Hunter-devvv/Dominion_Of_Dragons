@@ -26,11 +26,13 @@ public class stats : MonoBehaviour
 
     public bool dead = false;
 
+    public float stanima_rechargeing=0;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         Time.timeScale = 1f;
-
+        stanima_rechargeing = 0;
         dead = false;
         StartCoroutine(LOOK());
         skill_points = 0;
@@ -84,6 +86,19 @@ public class stats : MonoBehaviour
         {
             dead = true;
             Time.timeScale = 0.25f;
+        }
+        if (stanima_breath < stanima_breath_max)
+        {
+            if (stanima_rechargeing > 0)
+            {
+                stanima_rechargeing = Mathf.Clamp(stanima_rechargeing - Time.deltaTime , 0,9999);
+
+            }
+            else
+            {
+                stanima_breath = Mathf.Clamp(stanima_breath + (Time.deltaTime * 15), 0, stanima_breath_max);
+
+            }
         }
     }
 }

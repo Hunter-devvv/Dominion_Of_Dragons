@@ -17,6 +17,8 @@ public class BreathCode : MonoBehaviour
 
     public GameObject fire_vfx;
 
+    public stats player_stats;
+
     public float distancemax = 1000f; //the max distance for the ray
     public Vector3 playerpos;
     public float timer = 0f;
@@ -28,7 +30,13 @@ public class BreathCode : MonoBehaviour
     public Color lightnighingcolor = Color.white;
     public Color flamecolor = Color.white;
     public Color snowcolor = Color.white;
-
+    public PlayerInput controler_input;
+    private CONTROLLER input2;
+    private void Awake()
+    {
+        input2 = new CONTROLLER();
+        input2.Player.Enable();
+    }
     void Start()
     {
         player = gameObject;
@@ -41,18 +49,20 @@ public class BreathCode : MonoBehaviour
     {
         Renderer rend = damagecollider.GetComponent<Renderer>();
         
-        if (Input.GetKeyUp(KeyCode.Mouse0))
+        if (Input.GetKeyUp(KeyCode.Mouse0) || input2.Player.breath_weapon.WasReleasedThisFrame())
         {
             damagecollider.SetActive(false);
         }
-        if (Input.GetKeyDown(KeyCode.Alpha1)) { Flamebreath = true; iceBreath = false; lightnighbreath = false; Debug.Log("flamebreath");  rend.material.color = flamecolor; }
+        if (Input.GetKeyDown(KeyCode.Alpha1) || input2.Player.next_breath.triggered==true) { Flamebreath = true; iceBreath = false; lightnighbreath = false; Debug.Log("flamebreath");  rend.material.color = flamecolor; }
         if (Input.GetKeyDown(KeyCode.Alpha2)) { lightnighbreath = true; Flamebreath = false; iceBreath = false; Debug.Log("Lightbreath"); rend.material.color = lightnighingcolor; }
-        if (Input.GetKeyDown(KeyCode.Alpha3)) { iceBreath = true; lightnighbreath = false; Flamebreath = false; Debug.Log("icebreath"); rend.material.color = snowcolor; }
-        if (Input.GetKey(KeyCode.Mouse0))
+        if (Input.GetKeyDown(KeyCode.Alpha3) || input2.Player.previus_breath.triggered == true) { iceBreath = true; lightnighbreath = false; Flamebreath = false; Debug.Log("icebreath"); rend.material.color = snowcolor; }
+        if ((Input.GetKey(KeyCode.Mouse0)||input2.Player.breath_weapon.inProgress) && player_stats.stanima_breath>0)
         {
             //if (Targeteffect2 == null)
             //{ Debug.Log("didn't get obj"); }
             damagecollider.SetActive(true);
+            player_stats.stanima_breath = Mathf.Clamp(player_stats.stanima_breath- (Time.deltaTime * 12),0,player_stats.stanima_breath_max);
+            player_stats.stanima_rechargeing = 2;
             if (iceBreath == true)
             {
                 ice_vfx.SetActive(true);

@@ -216238,6 +216238,7 @@ MonoBehaviour:
   data_object: {fileID: 0}
   data_script: {fileID: 0}
   dead: 0
+  stanima_rechargeing: 0
 --- !u!114 &288496596
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1446739,6 +1446740,7 @@ MonoBehaviour:
   damagecollider: {fileID: 857935151}
   ice_vfx: {fileID: 1560522943}
   fire_vfx: {fileID: 1717113596}
+  player_stats: {fileID: 288496595}
   distancemax: 1000
   playerpos: {x: 0, y: 0, z: 0}
   timer: 0
@@ -1446750,6 +1446752,7 @@ MonoBehaviour:
   lightnighingcolor: {r: 0.9528302, g: 0.6968397, b: 0.04045032, a: 0.4509804}
   flamecolor: {r: 1, g: 0, b: 0, a: 0.3764706}
   snowcolor: {r: 1, g: 1, b: 1, a: 0.36862746}
+  controler_input: {fileID: 288496596}
   speed: 10
   Targeteffect2: {fileID: 0}
 --- !u!4 &1970598129
