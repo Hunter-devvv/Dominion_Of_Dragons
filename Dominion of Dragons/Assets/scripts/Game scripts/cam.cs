@@ -45,7 +45,6 @@ public class CAMERA : MonoBehaviour
     public Vector2 scrollweel;
     public float thingy;
 
-    public float minimum_zoom= 1.8f;
 
     public bool tilt_started = false;
 
@@ -54,6 +53,8 @@ public class CAMERA : MonoBehaviour
 
     public Vector2 delta=new Vector2(0,0);
     [Header("EDITABLE VAREABLES")]
+
+    public float minimum_zoom = 1.8f;
 
     public float mousesensitivity = 1;
 

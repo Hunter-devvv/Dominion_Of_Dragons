@@ -242998,6 +242998,7 @@ MonoBehaviour:
   tilt_started: 0
   camera_locked: 1
   delta: {x: 0, y: 0}
+  minimum_zoom: -4
   mousesensitivity: 1
   tilt_turn_camera_ofset_multiplier: 0.1
   tilt_cam_rotate_speed: 0.25
@@ -243077,6 +243078,7 @@ MonoBehaviour:
   data_script: {fileID: 0}
   max_fast_fly: 7
   fly_aceleration_modifier: 1
+  fly_decleration_modifier: 0
   walkspeed: 1.8
   dragon_walk_rotate_multiplier: 1
   sprint_multiplier: 2
