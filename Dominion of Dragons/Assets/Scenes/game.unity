@@ -242399,7 +242399,7 @@ MonoBehaviour:
   cooldown: 0
   attacking: 0
   dmg: 15
-  knockback_multiplier: 100
+  knockback_multiplier: 500
 --- !u!1 &288655651
 GameObject:
   m_ObjectHideFlags: 0
