@@ -242088,6 +242088,9 @@ MonoBehaviour:
   player_hitbox: {fileID: 887724457}
   player_stats: {fileID: 288496595}
   controler_input: {fileID: 288496596}
+  floor:
+    serializedVersion: 2
+    m_Bits: 513
   just_switched: 0
   camera_correct: 0
   momentumDown: 0

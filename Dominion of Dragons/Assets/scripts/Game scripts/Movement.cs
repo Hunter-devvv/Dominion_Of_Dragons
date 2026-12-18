@@ -41,6 +41,8 @@ public class Movement : MonoBehaviour
     public PlayerInput controler_input;
     private CONTROLLER input2;
 
+    public LayerMask floor;
+
     [Header("debuging vareables")]
 
 
@@ -114,7 +116,8 @@ public class Movement : MonoBehaviour
     public float tilt_speed_multiplyer;
 
     public float fly_speed_mutliplier;
-    
+
+    private float jump_cooldown=0;
     
     [Header("stanima vareables")]
 
@@ -149,6 +152,7 @@ public class Movement : MonoBehaviour
     }
     void Start()
     {
+        jump_cooldown = 0;
         StartCoroutine(LOOK());
 
         energy_draining = false;
@@ -372,6 +376,8 @@ public class Movement : MonoBehaviour
                     fly_time_bace = 0;
                     fly_time = fly_speed_mutliplier * (fly_time_bace / (tired + 1));
                     fast_fly = false;
+
+
 
                     if ((player_hitbox.collideing == 0 && player.linearVelocity.y < -1f) || (player.linearVelocity.y < -10 && player_hitbox.collideing_old == player_hitbox.collideing))
                     {
@@ -701,13 +707,33 @@ public class Movement : MonoBehaviour
 
                     }
 
+                    if (jump_cooldown > 0)
+                    {
+
+                        jump_cooldown -= Time.deltaTime;
+                    }
+                    
+                    if (input2.Player.jump.triggered == true && jump_cooldown<=0)
+                    {
+                        print(1);
+                        Ray down_ray = new Ray(player.position, Vector3.down);
+
+                        if (Physics.Raycast(down_ray, out RaycastHit hit, (player.gameObject.transform.lossyScale.y/2)+0.2f , floor))
+                        {
+                            jump_cooldown = 0.5f;
+                            print(2);
+
+                            player.AddForce(0, 800, 0);
+
+                        }
+                    }
 
 
 
 
 
-
-                    break;
+                        break;
+                    
                 case 'f': //what to do on each frame while flying
                     falling = 0;
 
@@ -1213,7 +1239,7 @@ public class Movement : MonoBehaviour
 
                         float presentageUP = (Mathf.Clamp(((point.localRotation.eulerAngles.x) - 10), 0, 90) / 90);
 
-                         print(presentageUP);
+                         //print(presentageUP);
 
                         //  print(" step 1 " + (point.localRotation.eulerAngles.x));
                         //  print(" step 2 " + ((point.localRotation.eulerAngles.x)-5));
