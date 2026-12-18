@@ -97,13 +97,13 @@ public partial class @CONTROLLER: IInputActionCollection2, IDisposable
                     ""type"": ""Value"",
                     ""id"": ""8f872705-e1d9-44bc-aa64-255406bc5e32"",
                     ""expectedControlType"": ""Vector2"",
-                    ""processors"": ""StickDeadzone"",
+                    ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": true,
                     ""priority"": 0
                 },
                 {
-                    ""name"": ""Fly/unfly"",
+                    ""name"": ""fly/unfly"",
                     ""type"": ""Button"",
                     ""id"": ""d0944979-95b7-477a-81eb-00b62d3142d0"",
                     ""expectedControlType"": """",
@@ -113,7 +113,7 @@ public partial class @CONTROLLER: IInputActionCollection2, IDisposable
                     ""priority"": 0
                 },
                 {
-                    ""name"": ""Glide/unglide"",
+                    ""name"": ""glide/unglide"",
                     ""type"": ""Button"",
                     ""id"": ""d5883810-d7e0-4a30-8588-2f4700327113"",
                     ""expectedControlType"": """",
@@ -123,7 +123,7 @@ public partial class @CONTROLLER: IInputActionCollection2, IDisposable
                     ""priority"": 0
                 },
                 {
-                    ""name"": ""fast_fly_mode"",
+                    ""name"": ""speed_up"",
                     ""type"": ""Button"",
                     ""id"": ""65faf84d-8861-4a08-b691-5582ca250fc6"",
                     ""expectedControlType"": """",
@@ -153,7 +153,7 @@ public partial class @CONTROLLER: IInputActionCollection2, IDisposable
                     ""priority"": 0
                 },
                 {
-                    ""name"": ""Look"",
+                    ""name"": ""look"",
                     ""type"": ""Value"",
                     ""id"": ""39d29de4-2a66-4926-bdc9-6d8011f8e325"",
                     ""expectedControlType"": ""Vector2"",
@@ -163,7 +163,7 @@ public partial class @CONTROLLER: IInputActionCollection2, IDisposable
                     ""priority"": 0
                 },
                 {
-                    ""name"": ""sprint"",
+                    ""name"": ""dash"",
                     ""type"": ""Button"",
                     ""id"": ""4d8916d4-b6a3-4894-9e83-4aba268148a3"",
                     ""expectedControlType"": """",
@@ -213,9 +213,59 @@ public partial class @CONTROLLER: IInputActionCollection2, IDisposable
                     ""priority"": 0
                 },
                 {
-                    ""name"": ""ROAR"",
+                    ""name"": ""roar"",
                     ""type"": ""Button"",
                     ""id"": ""c6bac226-4e99-43af-b500-5f4c37525974"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""jump"",
+                    ""type"": ""Button"",
+                    ""id"": ""5f04eb3a-ccd1-4761-95c1-23efa17e39f8"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""lock/unlock_cursor"",
+                    ""type"": ""Button"",
+                    ""id"": ""d965e4e3-4897-48fa-ac9f-247adcbb0294"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""sprint"",
+                    ""type"": ""Button"",
+                    ""id"": ""c0de7b3b-42cf-4549-b5b9-05b93564e9a9"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""respawn"",
+                    ""type"": ""Button"",
+                    ""id"": ""e9714997-8bc3-4f29-8996-35ba54fc060c"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""exit_game"",
+                    ""type"": ""Button"",
+                    ""id"": ""c43f6ef3-a321-47c4-9113-a2fe353c0ddc"",
                     ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
@@ -240,7 +290,7 @@ public partial class @CONTROLLER: IInputActionCollection2, IDisposable
                     ""id"": ""2279c575-9b49-4f92-a009-20758a77b9c3"",
                     ""path"": ""<Gamepad>/leftStick/up"",
                     ""interactions"": """",
-                    ""processors"": """",
+                    ""processors"": ""StickDeadzone"",
                     ""groups"": """",
                     ""action"": ""Move"",
                     ""isComposite"": false,
@@ -251,7 +301,7 @@ public partial class @CONTROLLER: IInputActionCollection2, IDisposable
                     ""id"": ""772e505e-6a2f-4e36-b3cb-52db5fbf4aeb"",
                     ""path"": ""<Gamepad>/leftStick/down"",
                     ""interactions"": """",
-                    ""processors"": """",
+                    ""processors"": ""StickDeadzone"",
                     ""groups"": """",
                     ""action"": ""Move"",
                     ""isComposite"": false,
@@ -262,7 +312,7 @@ public partial class @CONTROLLER: IInputActionCollection2, IDisposable
                     ""id"": ""6598a1df-0093-4e7f-8c58-c7166f62f038"",
                     ""path"": ""<Gamepad>/leftStick/left"",
                     ""interactions"": """",
-                    ""processors"": """",
+                    ""processors"": ""StickDeadzone"",
                     ""groups"": """",
                     ""action"": ""Move"",
                     ""isComposite"": false,
@@ -273,7 +323,7 @@ public partial class @CONTROLLER: IInputActionCollection2, IDisposable
                     ""id"": ""a1b0f3ce-b9d6-4231-963f-90d56169cac0"",
                     ""path"": ""<Gamepad>/leftStick/right"",
                     ""interactions"": """",
-                    ""processors"": """",
+                    ""processors"": ""StickDeadzone"",
                     ""groups"": """",
                     ""action"": ""Move"",
                     ""isComposite"": false,
@@ -286,7 +336,18 @@ public partial class @CONTROLLER: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""Fly/unfly"",
+                    ""action"": ""fly/unfly"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""ac4aaa8e-3928-422d-b20b-24b16b4cb269"",
+                    ""path"": ""<Keyboard>/f"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""fly/unfly"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -297,7 +358,18 @@ public partial class @CONTROLLER: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""Glide/unglide"",
+                    ""action"": ""glide/unglide"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""60c46543-6a97-404b-9bf5-bd7102e5be42"",
+                    ""path"": ""<Keyboard>/g"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""glide/unglide"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -308,7 +380,18 @@ public partial class @CONTROLLER: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""fast_fly_mode"",
+                    ""action"": ""speed_up"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""d1c8e769-3f98-4cda-8470-3676e2800ae4"",
+                    ""path"": ""<Keyboard>/e"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""speed_up"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -341,7 +424,7 @@ public partial class @CONTROLLER: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""Look"",
+                    ""action"": ""look"",
                     ""isComposite"": true,
                     ""isPartOfComposite"": false
                 },
@@ -352,7 +435,7 @@ public partial class @CONTROLLER: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""Look"",
+                    ""action"": ""look"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
                 },
@@ -363,7 +446,7 @@ public partial class @CONTROLLER: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""Look"",
+                    ""action"": ""look"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
                 },
@@ -374,7 +457,7 @@ public partial class @CONTROLLER: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""Look"",
+                    ""action"": ""look"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
                 },
@@ -385,7 +468,7 @@ public partial class @CONTROLLER: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""Look"",
+                    ""action"": ""look"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
                 },
@@ -396,14 +479,25 @@ public partial class @CONTROLLER: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""sprint"",
+                    ""action"": ""dash"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""d9e3b69d-7e7a-474b-ac8b-a9fba3fa9a00"",
+                    ""path"": ""<Keyboard>/q"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""dash"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
                 {
                     ""name"": """",
                     ""id"": ""e577e1d6-07d2-47a2-94ec-ce622eb96282"",
-                    ""path"": ""<Gamepad>/dpad/up"",
+                    ""path"": ""<Gamepad>/dpad/right"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
@@ -414,7 +508,7 @@ public partial class @CONTROLLER: IInputActionCollection2, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""b0996b40-658c-4b29-a0e9-52e558825374"",
-                    ""path"": ""<Gamepad>/dpad/down"",
+                    ""path"": ""<Gamepad>/dpad/left"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
@@ -447,11 +541,132 @@ public partial class @CONTROLLER: IInputActionCollection2, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""47d53ffe-6373-4638-9f6f-e12376fbcb1b"",
-                    ""path"": ""<Gamepad>/dpad/right"",
+                    ""path"": ""<Gamepad>/dpad/down"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""ROAR"",
+                    ""action"": ""roar"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""20c6e11f-37b9-4a32-b7ac-41fc9c92d6fd"",
+                    ""path"": ""<Keyboard>/z"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""roar"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""d8954e91-149d-4e7b-93f5-244b03329878"",
+                    ""path"": ""<Gamepad>/dpad/up"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""jump"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""95236aab-42c2-4b83-b0a2-872011c77903"",
+                    ""path"": ""<Keyboard>/space"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""jump"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""3b40ebaf-6172-4981-8dde-1eec270a9298"",
+                    ""path"": ""<Gamepad>/rightStickPress"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""lock/unlock_cursor"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""c83dc10b-0ad9-4c21-8741-6aed0ea31cde"",
+                    ""path"": ""<Keyboard>/l"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""lock/unlock_cursor"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""984e4d26-9e3f-476f-a6eb-f71d11e568e9"",
+                    ""path"": ""<Gamepad>/rightTrigger"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""sprint"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""28f5dec7-11d4-4616-945f-40f82f10b3ca"",
+                    ""path"": ""<Keyboard>/shift"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""sprint"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""acaa95a7-3369-4a76-a3cc-94b43584984b"",
+                    ""path"": ""<Keyboard>/r"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""respawn"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""2c1a3524-1ae7-4306-95ed-6ae0c03a03ec"",
+                    ""path"": ""<Gamepad>/start"",
+                    ""interactions"": ""Tap(duration=0.3)"",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""respawn"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""3991c9db-b81c-4fac-b6ef-bb8d55a6e4c9"",
+                    ""path"": ""<Gamepad>/start"",
+                    ""interactions"": ""Hold"",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""exit_game"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""18712834-b05f-45ea-b9ed-0bffa610c94a"",
+                    ""path"": ""<Keyboard>/escape"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""exit_game"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -475,18 +690,23 @@ public partial class @CONTROLLER: IInputActionCollection2, IDisposable
         // Player
         m_Player = asset.FindActionMap("Player", throwIfNotFound: true);
         m_Player_Move = m_Player.FindAction("Move", throwIfNotFound: true);
-        m_Player_Flyunfly = m_Player.FindAction("Fly/unfly", throwIfNotFound: true);
-        m_Player_Glideunglide = m_Player.FindAction("Glide/unglide", throwIfNotFound: true);
-        m_Player_fast_fly_mode = m_Player.FindAction("fast_fly_mode", throwIfNotFound: true);
+        m_Player_flyunfly = m_Player.FindAction("fly/unfly", throwIfNotFound: true);
+        m_Player_glideunglide = m_Player.FindAction("glide/unglide", throwIfNotFound: true);
+        m_Player_speed_up = m_Player.FindAction("speed_up", throwIfNotFound: true);
         m_Player_next_breath = m_Player.FindAction("next_breath", throwIfNotFound: true);
         m_Player_previus_breath = m_Player.FindAction("previus_breath", throwIfNotFound: true);
-        m_Player_Look = m_Player.FindAction("Look", throwIfNotFound: true);
-        m_Player_sprint = m_Player.FindAction("sprint", throwIfNotFound: true);
+        m_Player_look = m_Player.FindAction("look", throwIfNotFound: true);
+        m_Player_dash = m_Player.FindAction("dash", throwIfNotFound: true);
         m_Player_zoom_in = m_Player.FindAction("zoom_in", throwIfNotFound: true);
         m_Player_zoom_out = m_Player.FindAction("zoom_out", throwIfNotFound: true);
         m_Player_breath_weapon = m_Player.FindAction("breath_weapon", throwIfNotFound: true);
         m_Player_basic_attack = m_Player.FindAction("basic_attack", throwIfNotFound: true);
-        m_Player_ROAR = m_Player.FindAction("ROAR", throwIfNotFound: true);
+        m_Player_roar = m_Player.FindAction("roar", throwIfNotFound: true);
+        m_Player_jump = m_Player.FindAction("jump", throwIfNotFound: true);
+        m_Player_lockunlock_cursor = m_Player.FindAction("lock/unlock_cursor", throwIfNotFound: true);
+        m_Player_sprint = m_Player.FindAction("sprint", throwIfNotFound: true);
+        m_Player_respawn = m_Player.FindAction("respawn", throwIfNotFound: true);
+        m_Player_exit_game = m_Player.FindAction("exit_game", throwIfNotFound: true);
     }
 
     ~@CONTROLLER()
@@ -568,18 +788,23 @@ public partial class @CONTROLLER: IInputActionCollection2, IDisposable
     private readonly InputActionMap m_Player;
     private List<IPlayerActions> m_PlayerActionsCallbackInterfaces = new List<IPlayerActions>();
     private readonly InputAction m_Player_Move;
-    private readonly InputAction m_Player_Flyunfly;
-    private readonly InputAction m_Player_Glideunglide;
-    private readonly InputAction m_Player_fast_fly_mode;
+    private readonly InputAction m_Player_flyunfly;
+    private readonly InputAction m_Player_glideunglide;
+    private readonly InputAction m_Player_speed_up;
     private readonly InputAction m_Player_next_breath;
     private readonly InputAction m_Player_previus_breath;
-    private readonly InputAction m_Player_Look;
-    private readonly InputAction m_Player_sprint;
+    private readonly InputAction m_Player_look;
+    private readonly InputAction m_Player_dash;
     private readonly InputAction m_Player_zoom_in;
     private readonly InputAction m_Player_zoom_out;
     private readonly InputAction m_Player_breath_weapon;
     private readonly InputAction m_Player_basic_attack;
-    private readonly InputAction m_Player_ROAR;
+    private readonly InputAction m_Player_roar;
+    private readonly InputAction m_Player_jump;
+    private readonly InputAction m_Player_lockunlock_cursor;
+    private readonly InputAction m_Player_sprint;
+    private readonly InputAction m_Player_respawn;
+    private readonly InputAction m_Player_exit_game;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -596,17 +821,17 @@ public partial class @CONTROLLER: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @Move => m_Wrapper.m_Player_Move;
         /// <summary>
-        /// Provides access to the underlying input action "Player/Flyunfly".
+        /// Provides access to the underlying input action "Player/flyunfly".
         /// </summary>
-        public InputAction @Flyunfly => m_Wrapper.m_Player_Flyunfly;
+        public InputAction @flyunfly => m_Wrapper.m_Player_flyunfly;
         /// <summary>
-        /// Provides access to the underlying input action "Player/Glideunglide".
+        /// Provides access to the underlying input action "Player/glideunglide".
         /// </summary>
-        public InputAction @Glideunglide => m_Wrapper.m_Player_Glideunglide;
+        public InputAction @glideunglide => m_Wrapper.m_Player_glideunglide;
         /// <summary>
-        /// Provides access to the underlying input action "Player/fast_fly_mode".
+        /// Provides access to the underlying input action "Player/speed_up".
         /// </summary>
-        public InputAction @fast_fly_mode => m_Wrapper.m_Player_fast_fly_mode;
+        public InputAction @speed_up => m_Wrapper.m_Player_speed_up;
         /// <summary>
         /// Provides access to the underlying input action "Player/next_breath".
         /// </summary>
@@ -616,13 +841,13 @@ public partial class @CONTROLLER: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @previus_breath => m_Wrapper.m_Player_previus_breath;
         /// <summary>
-        /// Provides access to the underlying input action "Player/Look".
+        /// Provides access to the underlying input action "Player/look".
         /// </summary>
-        public InputAction @Look => m_Wrapper.m_Player_Look;
+        public InputAction @look => m_Wrapper.m_Player_look;
         /// <summary>
-        /// Provides access to the underlying input action "Player/sprint".
+        /// Provides access to the underlying input action "Player/dash".
         /// </summary>
-        public InputAction @sprint => m_Wrapper.m_Player_sprint;
+        public InputAction @dash => m_Wrapper.m_Player_dash;
         /// <summary>
         /// Provides access to the underlying input action "Player/zoom_in".
         /// </summary>
@@ -640,9 +865,29 @@ public partial class @CONTROLLER: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @basic_attack => m_Wrapper.m_Player_basic_attack;
         /// <summary>
-        /// Provides access to the underlying input action "Player/ROAR".
+        /// Provides access to the underlying input action "Player/roar".
         /// </summary>
-        public InputAction @ROAR => m_Wrapper.m_Player_ROAR;
+        public InputAction @roar => m_Wrapper.m_Player_roar;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/jump".
+        /// </summary>
+        public InputAction @jump => m_Wrapper.m_Player_jump;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/lockunlock_cursor".
+        /// </summary>
+        public InputAction @lockunlock_cursor => m_Wrapper.m_Player_lockunlock_cursor;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/sprint".
+        /// </summary>
+        public InputAction @sprint => m_Wrapper.m_Player_sprint;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/respawn".
+        /// </summary>
+        public InputAction @respawn => m_Wrapper.m_Player_respawn;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/exit_game".
+        /// </summary>
+        public InputAction @exit_game => m_Wrapper.m_Player_exit_game;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -672,27 +917,27 @@ public partial class @CONTROLLER: IInputActionCollection2, IDisposable
             @Move.started += instance.OnMove;
             @Move.performed += instance.OnMove;
             @Move.canceled += instance.OnMove;
-            @Flyunfly.started += instance.OnFlyunfly;
-            @Flyunfly.performed += instance.OnFlyunfly;
-            @Flyunfly.canceled += instance.OnFlyunfly;
-            @Glideunglide.started += instance.OnGlideunglide;
-            @Glideunglide.performed += instance.OnGlideunglide;
-            @Glideunglide.canceled += instance.OnGlideunglide;
-            @fast_fly_mode.started += instance.OnFast_fly_mode;
-            @fast_fly_mode.performed += instance.OnFast_fly_mode;
-            @fast_fly_mode.canceled += instance.OnFast_fly_mode;
+            @flyunfly.started += instance.OnFlyunfly;
+            @flyunfly.performed += instance.OnFlyunfly;
+            @flyunfly.canceled += instance.OnFlyunfly;
+            @glideunglide.started += instance.OnGlideunglide;
+            @glideunglide.performed += instance.OnGlideunglide;
+            @glideunglide.canceled += instance.OnGlideunglide;
+            @speed_up.started += instance.OnSpeed_up;
+            @speed_up.performed += instance.OnSpeed_up;
+            @speed_up.canceled += instance.OnSpeed_up;
             @next_breath.started += instance.OnNext_breath;
             @next_breath.performed += instance.OnNext_breath;
             @next_breath.canceled += instance.OnNext_breath;
             @previus_breath.started += instance.OnPrevius_breath;
             @previus_breath.performed += instance.OnPrevius_breath;
             @previus_breath.canceled += instance.OnPrevius_breath;
-            @Look.started += instance.OnLook;
-            @Look.performed += instance.OnLook;
-            @Look.canceled += instance.OnLook;
-            @sprint.started += instance.OnSprint;
-            @sprint.performed += instance.OnSprint;
-            @sprint.canceled += instance.OnSprint;
+            @look.started += instance.OnLook;
+            @look.performed += instance.OnLook;
+            @look.canceled += instance.OnLook;
+            @dash.started += instance.OnDash;
+            @dash.performed += instance.OnDash;
+            @dash.canceled += instance.OnDash;
             @zoom_in.started += instance.OnZoom_in;
             @zoom_in.performed += instance.OnZoom_in;
             @zoom_in.canceled += instance.OnZoom_in;
@@ -705,9 +950,24 @@ public partial class @CONTROLLER: IInputActionCollection2, IDisposable
             @basic_attack.started += instance.OnBasic_attack;
             @basic_attack.performed += instance.OnBasic_attack;
             @basic_attack.canceled += instance.OnBasic_attack;
-            @ROAR.started += instance.OnROAR;
-            @ROAR.performed += instance.OnROAR;
-            @ROAR.canceled += instance.OnROAR;
+            @roar.started += instance.OnRoar;
+            @roar.performed += instance.OnRoar;
+            @roar.canceled += instance.OnRoar;
+            @jump.started += instance.OnJump;
+            @jump.performed += instance.OnJump;
+            @jump.canceled += instance.OnJump;
+            @lockunlock_cursor.started += instance.OnLockunlock_cursor;
+            @lockunlock_cursor.performed += instance.OnLockunlock_cursor;
+            @lockunlock_cursor.canceled += instance.OnLockunlock_cursor;
+            @sprint.started += instance.OnSprint;
+            @sprint.performed += instance.OnSprint;
+            @sprint.canceled += instance.OnSprint;
+            @respawn.started += instance.OnRespawn;
+            @respawn.performed += instance.OnRespawn;
+            @respawn.canceled += instance.OnRespawn;
+            @exit_game.started += instance.OnExit_game;
+            @exit_game.performed += instance.OnExit_game;
+            @exit_game.canceled += instance.OnExit_game;
         }
 
         /// <summary>
@@ -722,27 +982,27 @@ public partial class @CONTROLLER: IInputActionCollection2, IDisposable
             @Move.started -= instance.OnMove;
             @Move.performed -= instance.OnMove;
             @Move.canceled -= instance.OnMove;
-            @Flyunfly.started -= instance.OnFlyunfly;
-            @Flyunfly.performed -= instance.OnFlyunfly;
-            @Flyunfly.canceled -= instance.OnFlyunfly;
-            @Glideunglide.started -= instance.OnGlideunglide;
-            @Glideunglide.performed -= instance.OnGlideunglide;
-            @Glideunglide.canceled -= instance.OnGlideunglide;
-            @fast_fly_mode.started -= instance.OnFast_fly_mode;
-            @fast_fly_mode.performed -= instance.OnFast_fly_mode;
-            @fast_fly_mode.canceled -= instance.OnFast_fly_mode;
+            @flyunfly.started -= instance.OnFlyunfly;
+            @flyunfly.performed -= instance.OnFlyunfly;
+            @flyunfly.canceled -= instance.OnFlyunfly;
+            @glideunglide.started -= instance.OnGlideunglide;
+            @glideunglide.performed -= instance.OnGlideunglide;
+            @glideunglide.canceled -= instance.OnGlideunglide;
+            @speed_up.started -= instance.OnSpeed_up;
+            @speed_up.performed -= instance.OnSpeed_up;
+            @speed_up.canceled -= instance.OnSpeed_up;
             @next_breath.started -= instance.OnNext_breath;
             @next_breath.performed -= instance.OnNext_breath;
             @next_breath.canceled -= instance.OnNext_breath;
             @previus_breath.started -= instance.OnPrevius_breath;
             @previus_breath.performed -= instance.OnPrevius_breath;
             @previus_breath.canceled -= instance.OnPrevius_breath;
-            @Look.started -= instance.OnLook;
-            @Look.performed -= instance.OnLook;
-            @Look.canceled -= instance.OnLook;
-            @sprint.started -= instance.OnSprint;
-            @sprint.performed -= instance.OnSprint;
-            @sprint.canceled -= instance.OnSprint;
+            @look.started -= instance.OnLook;
+            @look.performed -= instance.OnLook;
+            @look.canceled -= instance.OnLook;
+            @dash.started -= instance.OnDash;
+            @dash.performed -= instance.OnDash;
+            @dash.canceled -= instance.OnDash;
             @zoom_in.started -= instance.OnZoom_in;
             @zoom_in.performed -= instance.OnZoom_in;
             @zoom_in.canceled -= instance.OnZoom_in;
@@ -755,9 +1015,24 @@ public partial class @CONTROLLER: IInputActionCollection2, IDisposable
             @basic_attack.started -= instance.OnBasic_attack;
             @basic_attack.performed -= instance.OnBasic_attack;
             @basic_attack.canceled -= instance.OnBasic_attack;
-            @ROAR.started -= instance.OnROAR;
-            @ROAR.performed -= instance.OnROAR;
-            @ROAR.canceled -= instance.OnROAR;
+            @roar.started -= instance.OnRoar;
+            @roar.performed -= instance.OnRoar;
+            @roar.canceled -= instance.OnRoar;
+            @jump.started -= instance.OnJump;
+            @jump.performed -= instance.OnJump;
+            @jump.canceled -= instance.OnJump;
+            @lockunlock_cursor.started -= instance.OnLockunlock_cursor;
+            @lockunlock_cursor.performed -= instance.OnLockunlock_cursor;
+            @lockunlock_cursor.canceled -= instance.OnLockunlock_cursor;
+            @sprint.started -= instance.OnSprint;
+            @sprint.performed -= instance.OnSprint;
+            @sprint.canceled -= instance.OnSprint;
+            @respawn.started -= instance.OnRespawn;
+            @respawn.performed -= instance.OnRespawn;
+            @respawn.canceled -= instance.OnRespawn;
+            @exit_game.started -= instance.OnExit_game;
+            @exit_game.performed -= instance.OnExit_game;
+            @exit_game.canceled -= instance.OnExit_game;
         }
 
         /// <summary>
@@ -819,26 +1094,26 @@ public partial class @CONTROLLER: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnMove(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "Fly/unfly" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "fly/unfly" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnFlyunfly(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "Glide/unglide" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "glide/unglide" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnGlideunglide(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "fast_fly_mode" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "speed_up" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnFast_fly_mode(InputAction.CallbackContext context);
+        void OnSpeed_up(InputAction.CallbackContext context);
         /// <summary>
         /// Method invoked when associated input action "next_breath" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
@@ -854,19 +1129,19 @@ public partial class @CONTROLLER: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnPrevius_breath(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "Look" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "look" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnLook(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "sprint" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "dash" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnSprint(InputAction.CallbackContext context);
+        void OnDash(InputAction.CallbackContext context);
         /// <summary>
         /// Method invoked when associated input action "zoom_in" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
@@ -896,11 +1171,46 @@ public partial class @CONTROLLER: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnBasic_attack(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "ROAR" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "roar" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnROAR(InputAction.CallbackContext context);
+        void OnRoar(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "jump" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnJump(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "lock/unlock_cursor" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnLockunlock_cursor(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "sprint" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnSprint(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "respawn" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnRespawn(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "exit_game" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnExit_game(InputAction.CallbackContext context);
     }
 }

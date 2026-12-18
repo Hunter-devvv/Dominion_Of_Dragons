@@ -113,7 +113,7 @@ public class CAMERA : MonoBehaviour
     void Update()
     {
          delta = Mouse.current.delta.ReadValue();
-        delta += input2.Player.Look.ReadValue<Vector2>();
+        delta += input2.Player.look.ReadValue<Vector2>();
 
         if (data_script)
         {
@@ -131,7 +131,7 @@ public class CAMERA : MonoBehaviour
 
             Cursor.visible = false;
 
-            if (Input.GetKeyDown(KeyCode.L))
+            if (input2.Player.lockunlock_cursor.triggered == true)
             {
                 camera_locked = false;
             }
@@ -144,7 +144,7 @@ public class CAMERA : MonoBehaviour
 
                 Cursor.visible = true;
 
-            if (Input.GetKeyDown(KeyCode.L))
+            if (input2.Player.lockunlock_cursor.triggered==true)
             {
                 camera_locked = true;
             }

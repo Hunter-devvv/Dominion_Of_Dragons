@@ -271,7 +271,7 @@ public class Movement : MonoBehaviour
         stanima = Mathf.Clamp(stanima, 0, MAX_stanima);
 
         player.rotation = quaternion.Euler(0, 0, 0);
-        if (Input.GetKeyDown(KeyCode.F) || input2.Player.Flyunfly.triggered==true && player_stats.dead==false )
+        if (input2.Player.flyunfly.triggered==true && player_stats.dead==false )
         {
 
             
@@ -304,7 +304,7 @@ public class Movement : MonoBehaviour
 
 
         }
-        if (Input.GetKeyDown(KeyCode.G) || input2.Player.Glideunglide.triggered == true)
+        if ( input2.Player.glideunglide.triggered == true)
         {
 
             switch (mode)
@@ -348,7 +348,7 @@ public class Movement : MonoBehaviour
         }
 
 
-        if ((Input.GetKeyDown(KeyCode.E) || input2.Player.fast_fly_mode.triggered == true) && mode=='w' && falling>0.5f)
+        if ( input2.Player.speed_up.triggered == true && mode=='w' && falling>0.5f)
         {
 
         
@@ -474,7 +474,7 @@ public class Movement : MonoBehaviour
 
                         //movement
 
-                        if ((Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift) || input2.Player.sprint.IsInProgress()) && tired == 0)
+                        if ((input2.Player.sprint.IsInProgress()) && tired == 0)
                         {
                             player.linearVelocity = new Vector3(velocetyXZY.x * (((0.5f * forward) * walkspeed) * sprint_multiplier), player.linearVelocity.y, velocetyXZY.z * (((0.5f * forward) * walkspeed) * sprint_multiplier));
 
@@ -659,7 +659,7 @@ public class Movement : MonoBehaviour
                         //movement
 
 
-                        if ((Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift) || input2.Player.sprint.IsInProgress()) && tired == 0)
+                        if (input2.Player.sprint.IsInProgress() && tired == 0)
                         {
 
                             player.linearVelocity = new Vector3(velocetyXZY.x * (((0.5f * forward) * walkspeed) * sprint_multiplier), player.linearVelocity.y, velocetyXZY.z * (((0.5f * forward) * walkspeed) * sprint_multiplier));
@@ -917,7 +917,7 @@ public class Movement : MonoBehaviour
                                     //-------------------------------------------------------------
                                     //pressing e puts you in fast fly mode
                                     //---------------------------------------------------------------
-                                    if (Input.GetKeyDown(KeyCode.E) || input2.Player.fast_fly_mode.triggered == true)
+                                    if ( input2.Player.speed_up.triggered == true)
                                     {
                                         fast_fly = true;
                                         boost = 6f;

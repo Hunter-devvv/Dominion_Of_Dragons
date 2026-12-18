@@ -11,13 +11,13 @@
                     "type": "Value",
                     "id": "8f872705-e1d9-44bc-aa64-255406bc5e32",
                     "expectedControlType": "Vector2",
-                    "processors": "StickDeadzone",
+                    "processors": "",
                     "interactions": "",
                     "initialStateCheck": true,
                     "priority": 0
                 },
                 {
-                    "name": "Fly/unfly",
+                    "name": "fly/unfly",
                     "type": "Button",
                     "id": "d0944979-95b7-477a-81eb-00b62d3142d0",
                     "expectedControlType": "",
@@ -27,7 +27,7 @@
                     "priority": 0
                 },
                 {
-                    "name": "Glide/unglide",
+                    "name": "glide/unglide",
                     "type": "Button",
                     "id": "d5883810-d7e0-4a30-8588-2f4700327113",
                     "expectedControlType": "",
@@ -37,7 +37,7 @@
                     "priority": 0
                 },
                 {
-                    "name": "fast_fly_mode",
+                    "name": "speed_up",
                     "type": "Button",
                     "id": "65faf84d-8861-4a08-b691-5582ca250fc6",
                     "expectedControlType": "",
@@ -67,7 +67,7 @@
                     "priority": 0
                 },
                 {
-                    "name": "Look",
+                    "name": "look",
                     "type": "Value",
                     "id": "39d29de4-2a66-4926-bdc9-6d8011f8e325",
                     "expectedControlType": "Vector2",
@@ -77,7 +77,7 @@
                     "priority": 0
                 },
                 {
-                    "name": "sprint",
+                    "name": "dash",
                     "type": "Button",
                     "id": "4d8916d4-b6a3-4894-9e83-4aba268148a3",
                     "expectedControlType": "",
@@ -127,9 +127,59 @@
                     "priority": 0
                 },
                 {
-                    "name": "ROAR",
+                    "name": "roar",
                     "type": "Button",
                     "id": "c6bac226-4e99-43af-b500-5f4c37525974",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "jump",
+                    "type": "Button",
+                    "id": "5f04eb3a-ccd1-4761-95c1-23efa17e39f8",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "lock/unlock_cursor",
+                    "type": "Button",
+                    "id": "d965e4e3-4897-48fa-ac9f-247adcbb0294",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "sprint",
+                    "type": "Button",
+                    "id": "c0de7b3b-42cf-4549-b5b9-05b93564e9a9",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "respawn",
+                    "type": "Button",
+                    "id": "e9714997-8bc3-4f29-8996-35ba54fc060c",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "exit_game",
+                    "type": "Button",
+                    "id": "c43f6ef3-a321-47c4-9113-a2fe353c0ddc",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -154,7 +204,7 @@
                     "id": "2279c575-9b49-4f92-a009-20758a77b9c3",
                     "path": "<Gamepad>/leftStick/up",
                     "interactions": "",
-                    "processors": "",
+                    "processors": "StickDeadzone",
                     "groups": "",
                     "action": "Move",
                     "isComposite": false,
@@ -165,7 +215,7 @@
                     "id": "772e505e-6a2f-4e36-b3cb-52db5fbf4aeb",
                     "path": "<Gamepad>/leftStick/down",
                     "interactions": "",
-                    "processors": "",
+                    "processors": "StickDeadzone",
                     "groups": "",
                     "action": "Move",
                     "isComposite": false,
@@ -176,7 +226,7 @@
                     "id": "6598a1df-0093-4e7f-8c58-c7166f62f038",
                     "path": "<Gamepad>/leftStick/left",
                     "interactions": "",
-                    "processors": "",
+                    "processors": "StickDeadzone",
                     "groups": "",
                     "action": "Move",
                     "isComposite": false,
@@ -187,7 +237,7 @@
                     "id": "a1b0f3ce-b9d6-4231-963f-90d56169cac0",
                     "path": "<Gamepad>/leftStick/right",
                     "interactions": "",
-                    "processors": "",
+                    "processors": "StickDeadzone",
                     "groups": "",
                     "action": "Move",
                     "isComposite": false,
@@ -200,7 +250,18 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Fly/unfly",
+                    "action": "fly/unfly",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "ac4aaa8e-3928-422d-b20b-24b16b4cb269",
+                    "path": "<Keyboard>/f",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "fly/unfly",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -211,7 +272,18 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Glide/unglide",
+                    "action": "glide/unglide",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "60c46543-6a97-404b-9bf5-bd7102e5be42",
+                    "path": "<Keyboard>/g",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "glide/unglide",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -222,7 +294,18 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "fast_fly_mode",
+                    "action": "speed_up",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "d1c8e769-3f98-4cda-8470-3676e2800ae4",
+                    "path": "<Keyboard>/e",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "speed_up",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -255,7 +338,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Look",
+                    "action": "look",
                     "isComposite": true,
                     "isPartOfComposite": false
                 },
@@ -266,7 +349,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Look",
+                    "action": "look",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },
@@ -277,7 +360,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Look",
+                    "action": "look",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },
@@ -288,7 +371,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Look",
+                    "action": "look",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },
@@ -299,7 +382,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Look",
+                    "action": "look",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },
@@ -310,14 +393,25 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "sprint",
+                    "action": "dash",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "d9e3b69d-7e7a-474b-ac8b-a9fba3fa9a00",
+                    "path": "<Keyboard>/q",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "dash",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "",
                     "id": "e577e1d6-07d2-47a2-94ec-ce622eb96282",
-                    "path": "<Gamepad>/dpad/up",
+                    "path": "<Gamepad>/dpad/right",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -328,7 +422,7 @@
                 {
                     "name": "",
                     "id": "b0996b40-658c-4b29-a0e9-52e558825374",
-                    "path": "<Gamepad>/dpad/down",
+                    "path": "<Gamepad>/dpad/left",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -361,11 +455,132 @@
                 {
                     "name": "",
                     "id": "47d53ffe-6373-4638-9f6f-e12376fbcb1b",
-                    "path": "<Gamepad>/dpad/right",
+                    "path": "<Gamepad>/dpad/down",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "ROAR",
+                    "action": "roar",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "20c6e11f-37b9-4a32-b7ac-41fc9c92d6fd",
+                    "path": "<Keyboard>/z",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "roar",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "d8954e91-149d-4e7b-93f5-244b03329878",
+                    "path": "<Gamepad>/dpad/up",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "jump",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "95236aab-42c2-4b83-b0a2-872011c77903",
+                    "path": "<Keyboard>/space",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "jump",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "3b40ebaf-6172-4981-8dde-1eec270a9298",
+                    "path": "<Gamepad>/rightStickPress",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "lock/unlock_cursor",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "c83dc10b-0ad9-4c21-8741-6aed0ea31cde",
+                    "path": "<Keyboard>/l",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "lock/unlock_cursor",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "984e4d26-9e3f-476f-a6eb-f71d11e568e9",
+                    "path": "<Gamepad>/rightTrigger",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "sprint",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "28f5dec7-11d4-4616-945f-40f82f10b3ca",
+                    "path": "<Keyboard>/shift",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "sprint",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "acaa95a7-3369-4a76-a3cc-94b43584984b",
+                    "path": "<Keyboard>/r",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "respawn",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "2c1a3524-1ae7-4306-95ed-6ae0c03a03ec",
+                    "path": "<Gamepad>/start",
+                    "interactions": "Tap(duration=0.3)",
+                    "processors": "",
+                    "groups": "",
+                    "action": "respawn",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "3991c9db-b81c-4fac-b6ef-bb8d55a6e4c9",
+                    "path": "<Gamepad>/start",
+                    "interactions": "Hold",
+                    "processors": "",
+                    "groups": "",
+                    "action": "exit_game",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "18712834-b05f-45ea-b9ed-0bffa610c94a",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "exit_game",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
