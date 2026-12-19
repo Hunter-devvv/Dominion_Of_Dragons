@@ -6,6 +6,7 @@ using Unity.VisualScripting.Antlr3.Runtime.Misc;
 using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEngine.UI;
+using JetBrains.Annotations;
 
 public class Enemy_script : MonoBehaviour
 {
@@ -31,7 +32,7 @@ public class Enemy_script : MonoBehaviour
 
     public LineRenderer Line;
 
-    
+    public Diologe diologe_script;
 
     [Header("debugging/viewing vareables")]
 
@@ -104,6 +105,13 @@ public class Enemy_script : MonoBehaviour
 
      IEnumerator Melle_attack()
     {
+        float random = UnityEngine.Random.Range(0, 30f);
+        if (random > 29)
+        {
+            print("HEY!");
+            diologe_script.overhear("Solger", "*>Take THIS you dirty scoundrel!", 3f , enemy.position, 15);
+        }
+
         attacking = true;
         yield return new WaitForSeconds(0.2f);
 
@@ -254,6 +262,16 @@ arrow.SetActive(true);
         cooldown = 8f;
         attacking = false;
 
+        float curent_player_hp = player_stats.health;
+
+        yield return new WaitForSeconds(1.2f);
+
+        if (player_stats.health < curent_player_hp)
+        {
+           
+                diologe_script.overhear("Mage", "FEEL*> the wrath of my MAGIC!", 3.5f, enemy.position, 40);
+            
+        }
 
 
 

@@ -35,6 +35,8 @@ public class Diologe : MonoBehaviour
     public PlayerInput controler_input;
     private CONTROLLER input2;
 
+    
+
     [Header("debugging vareables")]
 
     public float id;
@@ -62,6 +64,7 @@ public class Diologe : MonoBehaviour
 
     public float delay = 0.05f;
 
+   
     //---------------------------------------------------------------
     //   * works like / normaly dose.
     //---------------------------------------------------------------
@@ -174,14 +177,84 @@ public class Diologe : MonoBehaviour
         }
     }
 
-    IEnumerator slowtext_overhear(string text_speak, float delay2)
+    IEnumerator slowtext_overhear(string text_speak, float delay2, Vector3 origin, float maxdistance)
     {
-        
+        id++;
+        float curentId = id;
+        Vector3 player_pos = player_Movement.player.position;
+        float true_type_delay = delay;
+        bool speshal_character = false;
+        float bonus_wait = 0;
+
         for (int i = 0; i < text_speak.Length; i++)
         {
+            bonus_wait = 0;
+            if (curentId != id)
+            {
+                diologe_text.text = "";
 
-            diologe_text.text = diologe_text.text + text_speak[i];
-            yield return new WaitForSeconds(delay);
+                break;
+            }
+            if (speshal_character == true)
+            {
+                speshal_character = false;
+                switch (text_speak[i])
+                {
+                    case '*':
+                        diologe_text.text = diologe_text.text + '*';
+                        break;
+                    case '>':
+                        true_type_delay *= 0.5f;
+
+                        break;
+
+                    case '<':
+                        true_type_delay *= 2f;
+                        break;
+
+                    case '_':
+                        bonus_wait = 1;
+                        break;
+
+                    default:
+                        diologe_text.text = diologe_text.text + text_speak[i];
+
+                        break;
+
+                }
+            }
+            else
+            {
+                Vector3 distance = new Vector3(Mathf.Abs(player_pos.x - origin.x), Mathf.Abs(player_pos.y - origin.y), Mathf.Abs(player_pos.z - origin.z));
+
+                float total_distance = distance.magnitude;
+
+                if (total_distance < maxdistance)
+                {
+                    if (text_speak[i] == '*')
+                    {
+
+                        speshal_character = true;
+
+                    }
+                    else
+                    {
+                        diologe_gui.SetActive(true);
+                        diologe_text.text = diologe_text.text + text_speak[i];
+                    }
+                       
+
+                }
+                else
+                {
+                    diologe_text.text = "";
+                    break;
+
+                }
+
+            }
+
+            yield return new WaitForSeconds(true_type_delay+bonus_wait);
 
         }
         yield return new WaitForSeconds(delay2);
@@ -191,7 +264,7 @@ public class Diologe : MonoBehaviour
 
     }
 
-    public void overhear(string NAME, string TXT, float duration  )
+    public void overhear(string NAME, string TXT, float duration, Vector3 origin, float maxdistance)
     {
         options_2.SetActive(false);
         options_3.SetActive(false);
@@ -200,7 +273,7 @@ public class Diologe : MonoBehaviour
         name_text.text = NAME;
         diologe_text.text = "";
         diologe_gui.SetActive(true);
-        StartCoroutine(slowtext_overhear(TXT, duration));
+        StartCoroutine(slowtext_overhear(TXT, duration,origin,maxdistance));
 
     }
 
@@ -315,6 +388,7 @@ public class Diologe : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        id = 0;
         Talking = false;
         numb_of_responce_options = 0;
 
@@ -358,7 +432,7 @@ public class Diologe : MonoBehaviour
           "option 1",
           "option 2",
           "option 3"
-          );
+          ); 
 
     }
 

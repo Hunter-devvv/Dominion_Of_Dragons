@@ -53,9 +53,18 @@ public class arrowscript : MonoBehaviour
 
                         player_stats.health -= damage * 0.5f;
                         player_movement.fast_fly = false;
-                        player_movement.fly_time = 0;
-                        Destroy(gameObject);
+                        player_movement.fly_time = Mathf.Clamp(player_movement.fly_time,0,0.5f);
+                        
+                        if (player_movement.tired >= 1)
+                        {
+                            player_movement.mode = 'w';
+                            player_movement.canfly = 6;
 
+          
+                        }
+                   
+
+                        Destroy(gameObject);
 
                         break;
 
