@@ -73,6 +73,7 @@ public class Diologe : MonoBehaviour
 
     IEnumerator slowtext(string text_speak, bool talk_end)
     {
+        diologe_text.text = "";
         float true_type_delay = delay;
         bool speshal_character = false;
         bool clear = false;
@@ -110,12 +111,12 @@ public class Diologe : MonoBehaviour
                     break;
 
                     case '>':
-                        true_type_delay *= 2f;
+                        true_type_delay *= 0.5f;
 
                     break;
 
                     case '<':
-                        true_type_delay *= 0.5f;
+                        true_type_delay *= 2f;
                     break;
 
                     case '_':
@@ -353,15 +354,15 @@ public class Diologe : MonoBehaviour
                     break;
 
                 case 2:
-                    options_2.SetActive(false);
-                    options_3.SetActive(true);
+                    options_2.SetActive(true);
+                    options_3.SetActive(false);
                     single_option.SetActive(false);
 
                     break;
 
                 case 3:
-                    options_2.SetActive(true);
-                    options_3.SetActive(false);
+                    options_2.SetActive(false);
+                    options_3.SetActive(true);
                     single_option.SetActive(false);
 
                     break;

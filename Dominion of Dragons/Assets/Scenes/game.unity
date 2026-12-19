@@ -683557,7 +683557,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 837689942}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 794001801}
+        m_TargetAssemblyTypeName: Diologe, Assembly-CSharp
+        m_MethodName: Press_button_2
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &837689942
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -765214,7 +765226,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 936937417}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 794001801}
+        m_TargetAssemblyTypeName: Diologe, Assembly-CSharp
+        m_MethodName: Press_button_1
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &936937417
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1022776,7 +1022800,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1255765598}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 794001801}
+        m_TargetAssemblyTypeName: Diologe, Assembly-CSharp
+        m_MethodName: Press_button_2
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1255765598
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1359338,8 +1359374,8 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 936937415}
-  - {fileID: 837689940}
   - {fileID: 2047628795}
+  - {fileID: 837689940}
   m_Father: {fileID: 2119855363}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
@@ -1602572,7 +1602608,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1961799342}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 794001801}
+        m_TargetAssemblyTypeName: Diologe, Assembly-CSharp
+        m_MethodName: Press_button_1
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1961799342
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1646504,7 +1646552,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2015211502}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 794001801}
+        m_TargetAssemblyTypeName: Diologe, Assembly-CSharp
+        m_MethodName: Press_button_1
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &2015211502
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1673951,7 +1674011,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2047628797}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 794001801}
+        m_TargetAssemblyTypeName: Diologe, Assembly-CSharp
+        m_MethodName: Press_button_3
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &2047628797
 MonoBehaviour:
   m_ObjectHideFlags: 0
