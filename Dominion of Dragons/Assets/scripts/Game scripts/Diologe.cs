@@ -47,9 +47,14 @@ public class Diologe : MonoBehaviour
 
     public int anser;
 
-    
+    int numb_of_responce_options = 0;
 
-    
+    string next_text_1="";
+
+    string next_text_2 = "";
+
+    string next_text_3 = "";
+
 
     //---------------------------------------------------------------
     //   * works like / normaly dose.
@@ -150,6 +155,7 @@ public class Diologe : MonoBehaviour
 
     IEnumerator slowtext_overhear(string text_speak, float type_delay, float delay2)
     {
+        
         for (int i = 0; i < text_speak.Length; i++)
         {
 
@@ -187,6 +193,11 @@ public class Diologe : MonoBehaviour
         options_3.SetActive(false);
         single_option.SetActive(false);
 
+        next_text_1 = TXT_After_options;
+
+        next.text = Option_text;
+
+        numb_of_responce_options = 1;
     }
 
     public void converstaion_2_options(string NAME, string TXT_Before_options, string TXT_After_options_1, string TXT_After_options_2, string Option_text_1, string Option_text_2)
@@ -198,9 +209,20 @@ public class Diologe : MonoBehaviour
         options_2.SetActive(false);
         options_3.SetActive(false);
         single_option.SetActive(false);
+        
+        next_text_1 = TXT_After_options_1;
+        next_text_2 = TXT_After_options_2;
+
+
+        option1.text = Option_text_1;
+        option1.text = Option_text_2;
+
+
+
+        numb_of_responce_options = 2;
 
     }
-    public void converstaion_3_options(string NAME, string TXT_Before_options, string TXT_After_options, string Option_text)
+    public void converstaion_3_options(string NAME, string TXT_Before_options, string TXT_After_options_1, string TXT_After_options_2, string TXT_After_options_3 , string Option_text_1, string Option_text_2, string Option_text_3)
     {
         anser = 0;
         Finished_diologe = false;
@@ -209,6 +231,18 @@ public class Diologe : MonoBehaviour
         options_2.SetActive(false);
         options_3.SetActive(false);
         single_option.SetActive(false);
+
+        next_text_1 = TXT_After_options_1;
+        next_text_2 = TXT_After_options_2;
+        next_text_3 = TXT_After_options_3;
+
+
+        optionA.text = Option_text_1;
+        optionB.text = Option_text_2;
+        optionC.text = Option_text_3;
+
+
+        numb_of_responce_options = 3;
 
     }
 
@@ -230,6 +264,12 @@ public class Diologe : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        numb_of_responce_options = 0;
+
+        next_text_1 = "";
+        next_text_2 = "";
+        next_text_3 = "";
+
         Finished_diologe = false;
         input2 = player_Movement.input2;
         diologe_gui.SetActive(false);
