@@ -45,6 +45,8 @@ public class Diologe : MonoBehaviour
 
     public bool Talking = false;
 
+    float delay = 0.05f;
+
     [Header("0=not ansered 1=option 1  2=option 2")]
 
     public int anser;
@@ -68,9 +70,9 @@ public class Diologe : MonoBehaviour
     //  *]   wait for mouse click, clear the text, and then continue
     //---------------------------------------------------------------
 
-    IEnumerator slowtext(string text_speak, float type_delay, bool talk_end)
+    IEnumerator slowtext(string text_speak, bool talk_end)
     {
-        float true_type_delay = type_delay;
+        float true_type_delay = delay;
         bool speshal_character = false;
         bool clear = false;
         float bonus_wait = 0;
@@ -153,29 +155,31 @@ public class Diologe : MonoBehaviour
         }
 
 
-        Finished_diologe = true;
 
         if (talk_end == true)
         {
             Talking = false;
+            diologe_gui.SetActive(false);
+            Finished_diologe = false;
 
         }
         else
         {
             Talking = true;
-            diologe_gui.SetActive(false);
+            Finished_diologe = true;
+
 
         }
     }
 
-    IEnumerator slowtext_overhear(string text_speak, float type_delay, float delay2)
+    IEnumerator slowtext_overhear(string text_speak, float delay2)
     {
         
         for (int i = 0; i < text_speak.Length; i++)
         {
 
             diologe_text.text = diologe_text.text + text_speak[i];
-            yield return new WaitForSeconds(type_delay);
+            yield return new WaitForSeconds(delay);
 
         }
         yield return new WaitForSeconds(delay2);
@@ -194,7 +198,7 @@ public class Diologe : MonoBehaviour
         name_text.text = NAME;
         diologe_text.text = "";
         diologe_gui.SetActive(true);
-        StartCoroutine(slowtext_overhear(TXT,0.05f, duration));
+        StartCoroutine(slowtext_overhear(TXT, duration));
 
     }
 
@@ -216,7 +220,7 @@ public class Diologe : MonoBehaviour
         numb_of_responce_options = 1;
 
         diologe_gui.SetActive(true);
-        StartCoroutine(slowtext(TXT_Before_options,0.05f,false));
+        StartCoroutine(slowtext(TXT_Before_options,false));
 
 
     }
@@ -245,7 +249,7 @@ public class Diologe : MonoBehaviour
         numb_of_responce_options = 2;
 
         diologe_gui.SetActive(true);
-        StartCoroutine(slowtext(TXT_Before_options, 0.05f, false));
+        StartCoroutine(slowtext(TXT_Before_options, false));
     }
     public void converstaion_3_options(string NAME, string TXT_Before_options, string TXT_After_options_1, string TXT_After_options_2, string TXT_After_options_3 , string Option_text_1, string Option_text_2, string Option_text_3)
     {
@@ -271,22 +275,31 @@ public class Diologe : MonoBehaviour
         numb_of_responce_options = 3;
 
         diologe_gui.SetActive(true);
-        StartCoroutine(slowtext(TXT_Before_options, 0.05f, false));
+        StartCoroutine(slowtext(TXT_Before_options, false));
 
     }
 
     public void Press_button_1()
     {
+        anser = 1;
+       
+        StartCoroutine(slowtext(next_text_1, true));
 
     }
     public void Press_button_2()
     {
 
+        anser = 2;
+
+        StartCoroutine(slowtext(next_text_2, true));
 
 
     }
     public void Press_button_3()
     {
+        anser = 3;
+
+        StartCoroutine(slowtext(next_text_3, true));
 
     }
 
@@ -305,11 +318,53 @@ public class Diologe : MonoBehaviour
         diologe_gui.SetActive(false);
         close_on_click = false;
         anser = 0;
+
+        converstaion_3_options(
+          "Hunter", "Hey this is hunter, just testing to see if this works *] " +
+          "*> this text should be fast *] " +
+          "*<*< and this text should be slow *]" +
+          " *> hear i should pause...*_before resumeing typing *]" +
+          "sellect a number to see what happens",
+          "you selected option 1",
+          "you selected option 2", 
+          "you sellected option 3", 
+          "option 1",
+          "option 2",
+          "option 3"
+          );
+
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        if (Talking == true && Finished_diologe == true)
+        {
+            Finished_diologe = false;
+
+            switch (numb_of_responce_options)
+            {
+                case 1:
+                    options_2.SetActive(false);
+                    options_3.SetActive(false);
+                    single_option.SetActive(true);
+
+                    break;
+
+                case 2:
+                    options_2.SetActive(false);
+                    options_3.SetActive(true);
+                    single_option.SetActive(false);
+
+                    break;
+
+                case 3:
+                    options_2.SetActive(true);
+                    options_3.SetActive(false);
+                    single_option.SetActive(false);
+
+                    break;
+            }
+        }
     }
 }
