@@ -45,7 +45,6 @@ public class Diologe : MonoBehaviour
 
     public bool Talking = false;
 
-    float delay = 0.05f;
 
     [Header("0=not ansered 1=option 1  2=option 2")]
 
@@ -59,7 +58,9 @@ public class Diologe : MonoBehaviour
 
     string next_text_3 = "";
 
+    [Header("editable vareables")]
 
+    public float delay = 0.05f;
 
     //---------------------------------------------------------------
     //   * works like / normaly dose.

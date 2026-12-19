@@ -647249,6 +647249,7 @@ GameObject:
   - component: {fileID: 794001795}
   - component: {fileID: 794001799}
   - component: {fileID: 794001800}
+  - component: {fileID: 794001801}
   m_Layer: 6
   m_Name: Canvas
   m_TagString: Untagged
@@ -647471,6 +647472,38 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &794001801
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 794001794}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe36678df14f2254a87a854dfd721cae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Diologe
+  diologe_text: {fileID: 594589915}
+  name_text: {fileID: 1370622809}
+  option1: {fileID: 224883039}
+  option2: {fileID: 2080513313}
+  optionA: {fileID: 803447879}
+  optionB: {fileID: 1007547067}
+  optionC: {fileID: 1821266874}
+  next: {fileID: 172781346}
+  diologe_gui: {fileID: 2119855362}
+  options_2: {fileID: 1523116276}
+  options_3: {fileID: 1678980030}
+  single_option: {fileID: 1684280469}
+  player_Movement: {fileID: 288496591}
+  controler_input: {fileID: 288496596}
+  id: 0
+  close_on_click: 0
+  Finished_diologe: 0
+  Talking: 0
+  anser: 0
+  delay: 0.06
 --- !u!1 &794207571
 GameObject:
   m_ObjectHideFlags: 0
@@ -655895,7 +655928,7 @@ GameObject:
   - component: {fileID: 803447880}
   - component: {fileID: 803447879}
   m_Layer: 6
-  m_Name: opton 1 text
+  m_Name: opton a text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -822095,7 +822128,7 @@ GameObject:
   - component: {fileID: 1007547068}
   - component: {fileID: 1007547067}
   m_Layer: 6
-  m_Name: opton 1 text
+  m_Name: opton b text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1491358,7 +1491391,7 @@ GameObject:
   - component: {fileID: 1821266875}
   - component: {fileID: 1821266874}
   m_Layer: 6
-  m_Name: opton 1 text
+  m_Name: opton c text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
