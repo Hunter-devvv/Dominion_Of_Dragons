@@ -338,7 +338,8 @@ public class Diologe : MonoBehaviour
         //---------------------------------------------------------------
 
         converstaion_3_options(
-          "Hunter", "Hey this is hunter, just testing to see if this works *] " +
+          "Hunter",
+          "Hey this is hunter, just testing to see if this works *] " +
           "*> this text should be fast *] " +
           "*<*< and this text should be slow *]" +
           " *> hear i should pause...*_before resumeing typing *]" +
