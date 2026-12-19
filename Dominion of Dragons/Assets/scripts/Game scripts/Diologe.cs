@@ -476,32 +476,64 @@ public class Diologe : MonoBehaviour
         //  *4   set name to name4
         //---------------------------------------------------------------
 
-          set_2_names("Hunter", "defenetly not hunter");
+        set_4_names("1 eyed guard", "fat guard", "scientist", "all" );
 
-          converstaion_3_options(
-          "Hunter",
+        converstaion_3_options("fat guard", "" +
+            "its kinda weird that his dad just gave him to us like that *]" +
+            "*1 no its not,*<*- dragens are selfish, *-*>any dragon would give up his son up for themselfs if they had to *< *]" +
+            "*3 yes of course thats why all the kingdoms should be ruled be our glorious wizard *] he will rule with justes and power *]" +
+            "*1 the egg is craracking so shut your mouth moron *]" +
+            "*2 hey you little stupid dragen",
 
-          "Hey this is hunter, just testing to see if this works *] " +
-          "*> this text should be fast *] " +
-          "*<*< and this text should be slow *]" +
-          " *> hear i should pause...*_before resumeing typing *]" +
-          " *2 hi this is um*<*<...*_*> bob,*-*> yes, bob, just testing to make shure multiple people can speak*]" +
+            "*2 pitafull you think your father cares about you *] he aboundend you hes the resen your here *]",
+            "*3 the wiserd? you could hear us in your egg hmm intresting *] well forget it we won't tell you anything your are test subject and nothing more *]" +
+            "*2 ya whatever that means you heared about the FACT THAT YOUR DAD DOUSNT LOVE YOU *]",
+            "*4 hahhahahahhahahahhhahhaa *]" +
+            "*2 you think your tough or cool or something *]",
 
-          "*1 sellect a number to see what happens",
+            "Shudup! my daddy will save me and beet you all up",
+            "Whos the wizrrd? whyd he put me here!",
+            "*Roar at them as loud as possible*"
 
-          "you selected option 1 *] " +
-          "and thats the diolge system so far! (yes i still remeber you pressed option 1) *]",
+            );
 
-          "you selected option 2 *] " +
-          "and thats the diolge system so far! (yes i still remeber you pressed option 2) *]",
 
-          "you sellected option 3 *] " +
-          "and thats the diolge system so far! (yes i still remeber you pressed option 3) *]", 
 
-          "option 1",
-          "option 2",
-          "option 3"
-          ); 
+
+
+
+
+
+
+
+         // set_2_names("Hunter", "defenetly not hunter");
+
+        // converstaion_3_options(
+        //"Hunter",
+
+        //"Hey this is hunter, just testing to see if this works *] " +
+        //"*> this text should be fast *] " +
+        //"*<*< and this text should be slow *]" +
+        //" *> hear i should pause...*_before resumeing typing *]" +
+        //" *2 hi this is um*<*<...*_*> bob,*-*> yes, bob, just testing to make shure multiple people can speak*]" +
+
+        //"*1 sellect a number to see what happens",
+
+        //"you selected option 1 *] " +
+        //"and thats the diolge system so far! (yes i still remeber you pressed option 1) *]",
+
+        //"you selected option 2 *] " +
+        //"and thats the diolge system so far! (yes i still remeber you pressed option 2) *]",
+
+        //"you sellected option 3 *] " +
+        //"and thats the diolge system so far! (yes i still remeber you pressed option 3) *]", 
+
+        //"option 1",
+        //"option 2",
+        //"option 3"
+        //); 
+
+
 
     }
 
