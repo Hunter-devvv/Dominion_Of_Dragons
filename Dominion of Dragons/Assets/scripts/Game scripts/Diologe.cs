@@ -327,7 +327,16 @@ public class Diologe : MonoBehaviour
         diologe_gui.SetActive(false);
         close_on_click = false;
         anser = 0;
-        
+
+        //---------------------------------------------------------------
+        //   * works like / normaly dose.
+        //---------------------------------------------------------------
+        //  *<   slow down text type
+        //  *>   speed up text type
+        //  *_   pause for 1 second=
+        //  *]   wait for mouse click, clear the text, and then continue
+        //---------------------------------------------------------------
+
         converstaion_3_options(
           "Hunter", "Hey this is hunter, just testing to see if this works *] " +
           "*> this text should be fast *] " +
