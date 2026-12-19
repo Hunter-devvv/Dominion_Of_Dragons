@@ -43,6 +43,8 @@ public class Diologe : MonoBehaviour
 
     public bool Finished_diologe=false;
 
+    public bool Talking = false;
+
     [Header("0=not ansered 1=option 1  2=option 2")]
 
     public int anser;
@@ -56,6 +58,7 @@ public class Diologe : MonoBehaviour
     string next_text_3 = "";
 
 
+
     //---------------------------------------------------------------
     //   * works like / normaly dose.
     //---------------------------------------------------------------
@@ -65,7 +68,7 @@ public class Diologe : MonoBehaviour
     //  *]   wait for mouse click, clear the text, and then continue
     //---------------------------------------------------------------
 
-    IEnumerator slowtext(string text_speak, float type_delay)
+    IEnumerator slowtext(string text_speak, float type_delay, bool talk_end)
     {
         float true_type_delay = type_delay;
         bool speshal_character = false;
@@ -151,6 +154,18 @@ public class Diologe : MonoBehaviour
 
 
         Finished_diologe = true;
+
+        if (talk_end == true)
+        {
+            Talking = false;
+
+        }
+        else
+        {
+            Talking = true;
+            diologe_gui.SetActive(false);
+
+        }
     }
 
     IEnumerator slowtext_overhear(string text_speak, float type_delay, float delay2)
@@ -185,6 +200,7 @@ public class Diologe : MonoBehaviour
 
     public void converstaion_1_option(string NAME, string TXT_Before_options, string TXT_After_options, string Option_text)
     {
+        Talking = true;
         anser = 0;
         Finished_diologe = false;
 
@@ -198,10 +214,17 @@ public class Diologe : MonoBehaviour
         next.text = Option_text;
 
         numb_of_responce_options = 1;
+
+        diologe_gui.SetActive(true);
+        StartCoroutine(slowtext(TXT_Before_options,0.05f,false));
+
+
     }
 
     public void converstaion_2_options(string NAME, string TXT_Before_options, string TXT_After_options_1, string TXT_After_options_2, string Option_text_1, string Option_text_2)
     {
+        Talking = true;
+
         anser = 0;
         Finished_diologe = false;
 
@@ -221,9 +244,12 @@ public class Diologe : MonoBehaviour
 
         numb_of_responce_options = 2;
 
+        diologe_gui.SetActive(true);
+        StartCoroutine(slowtext(TXT_Before_options, 0.05f, false));
     }
     public void converstaion_3_options(string NAME, string TXT_Before_options, string TXT_After_options_1, string TXT_After_options_2, string TXT_After_options_3 , string Option_text_1, string Option_text_2, string Option_text_3)
     {
+        Talking = true;
         anser = 0;
         Finished_diologe = false;
 
@@ -243,6 +269,9 @@ public class Diologe : MonoBehaviour
 
 
         numb_of_responce_options = 3;
+
+        diologe_gui.SetActive(true);
+        StartCoroutine(slowtext(TXT_Before_options, 0.05f, false));
 
     }
 
@@ -264,6 +293,7 @@ public class Diologe : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        Talking = false;
         numb_of_responce_options = 0;
 
         next_text_1 = "";
