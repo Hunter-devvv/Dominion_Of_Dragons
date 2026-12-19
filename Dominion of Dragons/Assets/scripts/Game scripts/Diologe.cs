@@ -1,6 +1,6 @@
 using System.Collections;
 using TMPro;
-using UnityEditor.Build;
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -54,24 +54,34 @@ public class Diologe : MonoBehaviour
 
     int numb_of_responce_options = 0;
 
-    string next_text_1="";
+    public string next_text_1="";
 
-    string next_text_2 = "";
+    public string next_text_2 = "";
 
-    string next_text_3 = "";
+    public string next_text_3 = "";
+
+    public string name_1 = "";
+    public string name_2 = "";
+    public string name_3 = "";
+    public string name_4 = "";
 
     [Header("editable vareables")]
 
     public float delay = 0.05f;
 
-   
+
     //---------------------------------------------------------------
     //   * works like / normaly dose.
     //---------------------------------------------------------------
     //  *<   slow down text type
     //  *>   speed up text type
-    //  *_   pause for 1 second=
+    //  *_   pause for 1 second
+    //  *-   pause for 0.3 seconds
     //  *]   wait for mouse click, clear the text, and then continue
+    //  *1   set name to name1
+    //  *2   set name to name2
+    //  *3   set name to name3
+    //  *4   set name to name4
     //---------------------------------------------------------------
 
     IEnumerator slowtext(string text_speak, bool talk_end)
@@ -125,6 +135,26 @@ public class Diologe : MonoBehaviour
                     case '_':
                         bonus_wait = 1;
                      break;
+
+                    case '-':
+                        bonus_wait = 0.3f;
+                        break;
+
+                    case '1':
+                        name_text.text = name_1;
+                        break;
+
+                    case '2':
+                        name_text.text = name_2;
+                        break;
+
+                    case '3':
+                        name_text.text = name_3;
+                        break;
+
+                    case '4':
+                        name_text.text = name_4;
+                        break;
 
                     default:
                         diologe_text.text = diologe_text.text + text_speak[i];
@@ -216,6 +246,9 @@ public class Diologe : MonoBehaviour
                         bonus_wait = 1;
                         break;
 
+                    case '-':
+                        bonus_wait = 0.3f;
+                        break;
                     default:
                         diologe_text.text = diologe_text.text + text_speak[i];
 
@@ -262,6 +295,28 @@ public class Diologe : MonoBehaviour
 
         diologe_gui.SetActive(false);
 
+    }
+
+    public void set_2_names(string N1,string N2)
+    {
+        name_1 = N1;
+        name_2 = N2;
+    }
+
+    public void set_3_names(string N1, string N2, string N3)
+    {
+        name_1 = N1;
+        name_2 = N2;
+        name_3 = N3;
+
+    }
+
+    public void set_4_names(string N1, string N2, string N3, string N4)
+    {
+        name_1 = N1;
+        name_2 = N2;
+        name_3 = N3;
+        name_4 = N4;
     }
 
     public void overhear(string NAME, string TXT, float duration, Vector3 origin, float maxdistance)
@@ -396,6 +451,11 @@ public class Diologe : MonoBehaviour
         next_text_2 = "";
         next_text_3 = "";
 
+        name_1 = "";
+        name_2 = "";
+        name_3 = "";
+        name_4 = "";
+
         Finished_diologe = false;
         input2 = player_Movement.input2;
         diologe_gui.SetActive(false);
@@ -407,18 +467,27 @@ public class Diologe : MonoBehaviour
         //---------------------------------------------------------------
         //  *<   slow down text type
         //  *>   speed up text type
-        //  *_   pause for 1 second=
+        //  *_   pause for 1 second
+        //  *-   pause for 0.3 seconds
         //  *]   wait for mouse click, clear the text, and then continue
+        //  *1   set name to name1
+        //  *2   set name to name2
+        //  *3   set name to name3
+        //  *4   set name to name4
         //---------------------------------------------------------------
 
-        converstaion_3_options(
+          set_2_names("Hunter", "defenetly not hunter");
+
+          converstaion_3_options(
           "Hunter",
 
           "Hey this is hunter, just testing to see if this works *] " +
           "*> this text should be fast *] " +
           "*<*< and this text should be slow *]" +
           " *> hear i should pause...*_before resumeing typing *]" +
-          "sellect a number to see what happens",
+          " *2 hi this is um*<*<...*_*> bob,*-*> yes, bob, just testing to make shure multiple people can speak*]" +
+
+          "*1 sellect a number to see what happens",
 
           "you selected option 1 *] " +
           "and thats the diolge system so far! (yes i still remeber you pressed option 1) *]",
