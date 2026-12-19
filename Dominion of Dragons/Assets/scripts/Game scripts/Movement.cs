@@ -39,7 +39,7 @@ public class Movement : MonoBehaviour
     public stats player_stats;
 
     public PlayerInput controler_input;
-    private CONTROLLER input2;
+    public CONTROLLER input2;
 
     public LayerMask floor;
 
