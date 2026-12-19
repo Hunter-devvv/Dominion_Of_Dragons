@@ -286,7 +286,9 @@ public class Diologe : MonoBehaviour
         anser = 1;
        
         StartCoroutine(slowtext(next_text_1, true));
-
+        options_2.SetActive(false);
+        options_3.SetActive(false);
+        single_option.SetActive(false);
     }
     public void Press_button_2()
     {
@@ -294,7 +296,9 @@ public class Diologe : MonoBehaviour
         anser = 2;
 
         StartCoroutine(slowtext(next_text_2, true));
-
+        options_2.SetActive(false);
+        options_3.SetActive(false);
+        single_option.SetActive(false);
 
     }
     public void Press_button_3()
@@ -302,6 +306,9 @@ public class Diologe : MonoBehaviour
         anser = 3;
 
         StartCoroutine(slowtext(next_text_3, true));
+        options_2.SetActive(false);
+        options_3.SetActive(false);
+        single_option.SetActive(false);
 
     }
 
@@ -320,16 +327,23 @@ public class Diologe : MonoBehaviour
         diologe_gui.SetActive(false);
         close_on_click = false;
         anser = 0;
-
+        
         converstaion_3_options(
           "Hunter", "Hey this is hunter, just testing to see if this works *] " +
           "*> this text should be fast *] " +
           "*<*< and this text should be slow *]" +
           " *> hear i should pause...*_before resumeing typing *]" +
           "sellect a number to see what happens",
-          "you selected option 1",
-          "you selected option 2", 
-          "you sellected option 3", 
+
+          "you selected option 1 *] " +
+          "and thats the diolge system so far! (yes i still remeber you pressed option 1) *]",
+
+          "you selected option 2 *] " +
+          "and thats the diolge system so far! (yes i still remeber you pressed option 2) *]",
+
+          "you sellected option 3 *] " +
+          "and thats the diolge system so far! (yes i still remeber you pressed option 3) *]", 
+
           "option 1",
           "option 2",
           "option 3"
