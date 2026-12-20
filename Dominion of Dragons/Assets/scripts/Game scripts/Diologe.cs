@@ -476,24 +476,36 @@ public class Diologe : MonoBehaviour
         //  *4   set name to name4
         //---------------------------------------------------------------
 
-        set_4_names("1 eyed guard", "fat guard", "scientist", "all" );
+        set_4_names("1 eyed guard", "fat guard", "scientist", "both gaurds" );
 
-        converstaion_3_options("fat guard", "" +
-            "its kinda weird that his dad just gave him to us like that *]" +
-            "*1 no its not,*<*- dragens are selfish, *-*>any dragon would give up his son up for themselfs if they had to *< *]" +
-            "*3 yes of course thats why all the kingdoms should be ruled be our glorious wizard *] he will rule with justes and power *]" +
-            "*1 the egg is craracking so shut your mouth moron *]" +
-            "*2 hey you little stupid dragen",
+        converstaion_3_options("scientist", "" +
+              "Finally, I was beginning to wonder if you two would ever come back! *]" +
+              "You do have the egg,*-*< right?*>*]" +
+              "*2 Of course we got the egg!*- that was the whole reason we left, *- IDIOT! *]" +
+              "*3 Hmmmm*<...*-*> good to see that you remembered that this time. *]" +
+              "*2 *< WHAT?*-*> did you think we would fail or something?*]" +
+              "*1 I would *<NEVER*> fail the wizard *]" +
+              "*3 Oh, NEVERMIND,*- let me just put the egg in the cage where it belongs *]" +
+              "if The wizards theory is correct,*- this should give us immense power! *] " +
+              "*1 I will say,*- I expected a whole lot more fighting on this mission*]" +
+              "*2 I agree,*- it feels odd to me that his dad would just give him to us so willingly *]" +
+              "*1 Perhaps it would be strange for a human, but it makes perfect sense for a dragon*]" +
+              "*< Dragons are selfish by nature, *-*>any dragon would give up his son up for themselves if they had the chance*]" +
+              "*3 I am in complete agreement with this statement, the dragon kingdom would benefit greatly from being ruled by our glorious wizard! *] " +
+              "he Will be more just and powerful than that coward of a king could ever dream of being!*]" +
+              "*1 The egg is cracking! everyone, shut your mouths!*]" +
+              "*2 Hey!*- you little stupid dragon!",
 
-            "*2 pitafull you think your father cares about you *] he aboundend you hes the resen your here *]",
-            "*3 the wiserd? you could hear us in your egg hmm intresting *] well forget it we won't tell you anything your are test subject and nothing more *]" +
-            "*2 ya whatever that means you heared about the FACT THAT YOUR DAD DOUSNT LOVE YOU *]",
-            "*4 hahhahahahhahahahhhahhaa *]" +
-            "*2 you think your tough or cool or something *]",
+              "*2 How pitiful,*- you think your father cares about you? *] he abounded you!*_ in fact,*- he's the reason you're here! *]",
+              "*3 The wizard?*- you could hear us in your egg?*- interesting*<...*> *] well forget it,*- we won't tell you anything,*- you're our test subject and nothing more! *]" +
+              "*2 Ya whatever,*- I guess that means you head about the fact that YOUR DAD DOESN'T LOVE YOU! *]",
+              "*4 Hahhahahahhahahahhhahhaa *]" +
+              "*2 You think you're tough or cool or something?*] my grandma could yell louder than that! *]",
 
-            "Shudup! my daddy will save me and beet you all up",
-            "Whos the wizrrd? whyd he put me here!",
-            "*Roar at them as loud as possible*"
+              "Shut up! my daddy will save me and beat you up!",
+              "Whos the wizard? Why'd he put me here!",
+              "*Roar at them as loud as possible*"
+
 
             );
 
