@@ -557,7 +557,7 @@ public class Diologe : MonoBehaviour
               "*3 I am in complete agreement with this statement,*- the dragon kingdom would benefit greatly from being ruled by our glorious wizard! *] " +
               "he Will be more just and powerful than that coward of a king could ever dream of being!*]" +
               "*1*!The egg is cracking!*- everyone, shut your mouths*] *!" +
-              "*1 well lookie hear,*- " + player_name + " finaly joined us.*_How are you doing,*- you ugly lizard? *]" +
+              "*1 well lookie hear,*- " + player_name + " finaly joined us.*_ How are you doing,*- you ugly lizard? *]" +
               "*2 Are you serious?,*- his name is " + player_name + "?*_ thats the stupidest name ive ever heard!",
 
               "*2 How pitiful,*- you think your father cares about you? *] he abounded you!*_ in fact,*- he's the reason you're here! *]*E",
