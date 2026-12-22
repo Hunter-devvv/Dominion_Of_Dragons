@@ -195,6 +195,12 @@ public class Movement : MonoBehaviour
 
     void Update()
     {
+       
+        if (player_stats.Hached == false)
+        {
+            player.useGravity = false;
+            player.linearVelocity = new(0, 0, 0);
+        }
         if (data_script)
         {
             if (data_script.dificulty == 2 && tired > 0 && mode == 'f')
@@ -234,7 +240,7 @@ public class Movement : MonoBehaviour
 
         forward = 0;
         side = 0;
-        if (player_stats.dead == false)
+        if (player_stats.dead == false && player_stats.Hached == true)
         {
             if (Input.GetKey(KeyCode.W) || input2.Player.Move.ReadValue<Vector2>().y >= 0.3f)   //gets keybinds
             {
@@ -274,8 +280,10 @@ public class Movement : MonoBehaviour
 
         stanima = Mathf.Clamp(stanima, 0, MAX_stanima);
 
+        
+
         player.rotation = quaternion.Euler(0, 0, 0);
-        if (input2.Player.flyunfly.triggered==true && player_stats.dead==false )
+        if (input2.Player.flyunfly.triggered==true && player_stats.dead==false && player_stats.Hached==true )
         {
 
             
@@ -366,7 +374,7 @@ public class Movement : MonoBehaviour
 
         }
 
-        if (player_stats.dead == false)
+        if (player_stats.dead == false && player_stats.Hached == true)
         {
             switch (mode)
             {

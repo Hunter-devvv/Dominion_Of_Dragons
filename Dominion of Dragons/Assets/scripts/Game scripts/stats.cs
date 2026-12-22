@@ -21,6 +21,8 @@ public class stats : MonoBehaviour
 
     public int lightning_breath_level = 0;
 
+    public bool Hached =false;
+
     public GameObject data_object;
     public Data_save data_script;
 
@@ -31,6 +33,7 @@ public class stats : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        Hached = false;
         Time.timeScale = 1f;
         stanima_rechargeing = 0;
         dead = false;

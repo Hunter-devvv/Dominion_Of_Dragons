@@ -26,6 +26,7 @@ public class Menuscript : MonoBehaviour
 
     public TextMeshProUGUI dificulty_description;
 
+    public TextMeshProUGUI name_enter;
     public float mouse_x = 0;
     public float mouse_y = 0;
 
@@ -98,9 +99,9 @@ public class Menuscript : MonoBehaviour
         }
     }
 
-    public void change_name(string new_name)
+    public void change_name()
     {
-        data_script.name = new_name;
+        data_script.player_name = name_enter.text;
 
     }
     public void start_game()
