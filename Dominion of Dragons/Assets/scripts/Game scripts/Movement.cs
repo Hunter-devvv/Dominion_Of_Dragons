@@ -726,7 +726,7 @@ public class Movement : MonoBehaviour
                         print(1);
                         Ray down_ray = new Ray(player.position, Vector3.down);
 
-                        if (Physics.Raycast(down_ray, out RaycastHit hit, (player.gameObject.transform.lossyScale.y/2)+0.2f , floor))
+                        if (Physics.Raycast(down_ray, out RaycastHit hit, (player.gameObject.transform.lossyScale.y/2)+0.35f , floor))
                         {
                             jump_cooldown = 0.5f;
                             print(2);

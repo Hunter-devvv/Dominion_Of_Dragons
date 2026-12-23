@@ -29,7 +29,9 @@ public class Blink : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        Top.gameObject.SetActive(true);
+        bottom.gameObject.SetActive(true);
+
         if (timer < max_timer)
         {
             timer += Time.deltaTime;

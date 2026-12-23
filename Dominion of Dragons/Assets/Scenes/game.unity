@@ -589662,10 +589662,10 @@ MonoBehaviour:
   bottom: {fileID: 986673511}
   timer: 0
   max_timer: 8
-  start_open1: 1
-  end_open1: 2
+  start_open1: 1.5
+  end_open1: 2.5
   close2: 3
-  open2: 4
+  open2: 3.5
   timer2: 0
   pos_y: 0
   presentage: 0
@@ -732244,7 +732244,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &986673511
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1559635,7 +1559635,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2098109618
 RectTransform:
   m_ObjectHideFlags: 0
