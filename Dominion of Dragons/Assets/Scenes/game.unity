@@ -16359,6 +16359,118 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1698671548}
   m_LocalEulerAnglesHint: {x: 0, y: 53.797, z: 0}
+--- !u!1 &19856819
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 19856823}
+  - component: {fileID: 19856822}
+  - component: {fileID: 19856821}
+  - component: {fileID: 19856820}
+  m_Layer: 0
+  m_Name: Sphere
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!135 &19856820
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 19856819}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.5
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!23 &19856821
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 19856819}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &19856822
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 19856819}
+  m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!4 &19856823
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 19856819}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -22.08628, y: -19.8, z: -7.04785}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &19913460
 GameObject:
   m_ObjectHideFlags: 0
@@ -129887,7 +129999,10 @@ MonoBehaviour:
   damagetick: 0.4
   lightnightcharge: 1
   flamedamage: 10
-  lightningdamage: 70
+  lightningdamagemin: 30
+  lightningdamagemax: 100
+  lighningdamage: 0
+  lighningsurpressing: 0
   icedamage: 20
   code2: {fileID: 1970598128}
   breathD: {fileID: 857935156}
@@ -133906,7 +134021,10 @@ MonoBehaviour:
   damagetick: 0.4
   lightnightcharge: 1
   flamedamage: 10
-  lightningdamage: 70
+  lightningdamagemin: 30
+  lightningdamagemax: 100
+  lighningdamage: 0
+  lighningsurpressing: 0
   icedamage: 20
   code2: {fileID: 1970598128}
   breathD: {fileID: 857935156}
@@ -147196,7 +147314,10 @@ MonoBehaviour:
   damagetick: 0.4
   lightnightcharge: 1
   flamedamage: 10
-  lightningdamage: 70
+  lightningdamagemin: 30
+  lightningdamagemax: 100
+  lighningdamage: 0
+  lighningsurpressing: 0
   icedamage: 20
   code2: {fileID: 1970598128}
   breathD: {fileID: 857935156}
@@ -292534,7 +292655,10 @@ MonoBehaviour:
   damagetick: 0.4
   lightnightcharge: 1
   flamedamage: 10
-  lightningdamage: 70
+  lightningdamagemin: 30
+  lightningdamagemax: 100
+  lighningdamage: 0
+  lighningsurpressing: 0
   icedamage: 20
   code2: {fileID: 1970598128}
   breathD: {fileID: 857935156}
@@ -318723,7 +318847,10 @@ MonoBehaviour:
   damagetick: 0.4
   lightnightcharge: 1
   flamedamage: 10
-  lightningdamage: 70
+  lightningdamagemin: 30
+  lightningdamagemax: 100
+  lighningdamage: 0
+  lighningsurpressing: 0
   icedamage: 20
   code2: {fileID: 1970598128}
   breathD: {fileID: 857935156}
@@ -410708,7 +410835,10 @@ MonoBehaviour:
   damagetick: 0.4
   lightnightcharge: 1
   flamedamage: 10
-  lightningdamage: 70
+  lightningdamagemin: 30
+  lightningdamagemax: 100
+  lighningdamage: 0
+  lighningsurpressing: 0
   icedamage: 20
   code2: {fileID: 1970598128}
   breathD: {fileID: 857935156}
@@ -798255,7 +798385,10 @@ MonoBehaviour:
   damagetick: 0.4
   lightnightcharge: 1
   flamedamage: 10
-  lightningdamage: 70
+  lightningdamagemin: 30
+  lightningdamagemax: 100
+  lighningdamage: 0
+  lighningsurpressing: 0
   icedamage: 20
   code2: {fileID: 1970598128}
   breathD: {fileID: 857935156}
@@ -1166180,7 +1166313,10 @@ MonoBehaviour:
   damagetick: 0.4
   lightnightcharge: 1
   flamedamage: 10
-  lightningdamage: 70
+  lightningdamagemin: 30
+  lightningdamagemax: 100
+  lighningdamage: 0
+  lighningsurpressing: 0
   icedamage: 20
   code2: {fileID: 1970598128}
   breathD: {fileID: 857935156}
@@ -1178740,7 +1178876,10 @@ MonoBehaviour:
   damagetick: 0.4
   lightnightcharge: 1
   flamedamage: 10
-  lightningdamage: 70
+  lightningdamagemin: 30
+  lightningdamagemax: 100
+  lighningdamage: 0
+  lighningsurpressing: 0
   icedamage: 20
   code2: {fileID: 1970598128}
   breathD: {fileID: 857935156}
@@ -1269616,7 +1269755,10 @@ MonoBehaviour:
   damagetick: 0.4
   lightnightcharge: 1
   flamedamage: 10
-  lightningdamage: 70
+  lightningdamagemin: 30
+  lightningdamagemax: 100
+  lighningdamage: 0
+  lighningsurpressing: 0
   icedamage: 20
   code2: {fileID: 1970598128}
   breathD: {fileID: 857935156}
@@ -1306620,7 +1306762,10 @@ MonoBehaviour:
   damagetick: 0.4
   lightnightcharge: 1
   flamedamage: 10
-  lightningdamage: 70
+  lightningdamagemin: 30
+  lightningdamagemax: 100
+  lighningdamage: 0
+  lighningsurpressing: 0
   icedamage: 20
   code2: {fileID: 1970598128}
   breathD: {fileID: 857935156}
@@ -1388179,7 +1388324,10 @@ MonoBehaviour:
   damagetick: 0.4
   lightnightcharge: 1
   flamedamage: 10
-  lightningdamage: 70
+  lightningdamagemin: 30
+  lightningdamagemax: 100
+  lighningdamage: 0
+  lighningsurpressing: 0
   icedamage: 20
   code2: {fileID: 1970598128}
   breathD: {fileID: 857935156}
@@ -1464582,12 +1464730,14 @@ MonoBehaviour:
   damagecollider: {fileID: 857935151}
   ice_vfx: {fileID: 1560522943}
   fire_vfx: {fileID: 1717113596}
+  damageorb: {fileID: 19856819}
   player_stats: {fileID: 288496595}
   distancemax: 1000
   playerpos: {x: 0, y: 0, z: 0}
   timer: 0
   timerlimit: 0.4
   hitpoint: {x: 1, y: 1, z: 1}
+  testtransform: {x: 1, y: 1, z: 1}
   Flamebreath: 1
   iceBreath: 0
   lightnighbreath: 0
@@ -1513573,7 +1513723,10 @@ MonoBehaviour:
   damagetick: 0.4
   lightnightcharge: 1
   flamedamage: 10
-  lightningdamage: 70
+  lightningdamagemin: 30
+  lightningdamagemax: 100
+  lighningdamage: 0
+  lighningsurpressing: 0
   icedamage: 20
   code2: {fileID: 1970598128}
   breathD: {fileID: 857935156}
@@ -1596303,3 +1596456,4 @@ SceneRoots:
   - {fileID: 780051234}
   - {fileID: 9574097}
   - {fileID: 1581704172}
+  - {fileID: 19856823}

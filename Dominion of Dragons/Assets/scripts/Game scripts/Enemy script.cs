@@ -535,7 +535,10 @@ arrow.SetActive(true);
     private bool setbackup = true;
     public float lightnightcharge = 1f;
     public float flamedamage = 10f;
-    public float lightningdamage = 70f;
+    public float lightningdamagemin = 30f;
+    public float lightningdamagemax = 100f;
+    public float lighningdamage = 0.0f;
+    public float lighningsurpressing = 0.0f; //the number it divides by to get the finnal number for the damage
     public float icedamage = 20f;
     public BreathCode code2;
     public breathdamage breathD;
@@ -562,7 +565,14 @@ arrow.SetActive(true);
                 timer2 = 0;
                 if (lightnighbreath == true)
                 {
-                    helth_current = helth_current - lightningdamage;
+                    lighningdamage = lightnightcharge + Time.deltaTime;
+                    lighningdamage = lighningdamage * 0.7f;
+                    //helth_current = helth_current - lightningdamage;
+                    if(Input.GetKeyUp(KeyCode.Mouse0))
+                    {
+                        if (lighningdamage >= lightningdamagemax) { lighningdamage = lightningdamagemax;}
+                        if (lighningdamage <= lightningdamagemin) { lighningdamage = lightningdamagemin;}
+                    }
                 }
                 if (iceBreath == true)
                 {

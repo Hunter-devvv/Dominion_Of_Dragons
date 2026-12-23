@@ -15,6 +15,7 @@ public class BreathCode : MonoBehaviour
     public GameObject ice_vfx;
 
     public GameObject fire_vfx;
+    public GameObject damageorb;
 
     public stats player_stats;
 
@@ -23,6 +24,7 @@ public class BreathCode : MonoBehaviour
     public float timer = 0f;
     public float timerlimit = 0f; //the max timer, used for damage and effect timer
     public Vector3 hitpoint = new(1f, 1f, 1f);
+    public Vector3 testtransform = new(1f, 1f, 1f);
     public bool Flamebreath = true;
     public bool iceBreath = false;
     public bool lightnighbreath = false;
@@ -52,13 +54,11 @@ public class BreathCode : MonoBehaviour
         {
             damagecollider.SetActive(false);
         }
-        if (Input.GetKeyDown(KeyCode.Alpha1) || input2.Player.next_breath.triggered==true) { Flamebreath = true; iceBreath = false; lightnighbreath = false; Debug.Log("flamebreath");  rend.material.color = flamecolor; }
-        if (Input.GetKeyDown(KeyCode.Alpha2)) { lightnighbreath = true; Flamebreath = false; iceBreath = false; Debug.Log("Lightbreath"); rend.material.color = lightnighingcolor; }
-        if (Input.GetKeyDown(KeyCode.Alpha3) || input2.Player.previus_breath.triggered == true) { iceBreath = true; lightnighbreath = false; Flamebreath = false; Debug.Log("icebreath"); rend.material.color = snowcolor; }
+        if (Input.GetKeyDown(KeyCode.Alpha1) || input2.Player.next_breath.triggered==true) { Flamebreath = true; iceBreath = false; lightnighbreath = false; Debug.Log("flamebreath");}
+        if (Input.GetKeyDown(KeyCode.Alpha2)) { lightnighbreath = true; Flamebreath = false; iceBreath = false; Debug.Log("Lightbreath");}
+        if (Input.GetKeyDown(KeyCode.Alpha3) || input2.Player.previus_breath.triggered == true) { iceBreath = true; lightnighbreath = false; Flamebreath = false; Debug.Log("icebreath");}
         if ((Input.GetKey(KeyCode.Mouse0)||input2.Player.breath_weapon.inProgress) && player_stats.stanima_breath>0)
         {
-            //if (Targeteffect2 == null)
-            //{ Debug.Log("didn't get obj"); }
             damagecollider.SetActive(true);
             player_stats.stanima_breath = Mathf.Clamp(player_stats.stanima_breath- (Time.deltaTime * 12),0,player_stats.stanima_breath_max);
             player_stats.stanima_rechargeing = 2;
@@ -73,19 +73,28 @@ public class BreathCode : MonoBehaviour
                 ice_vfx.SetActive(false);
                 fire_vfx.SetActive(true);
             }
-            //playerpos = player.transform.position;
-            //Vector3 fwd = transform.TransformDirection(Vector3.forward);
-            //if (Physics.Raycast(transform.position, fwd, out RaycastHit hit, distancemax))
-            //{
-            //    Debug.DrawRay(transform.position, fwd * distancemax, Color.yellow);
-            //    hitpoint = hit.point;
-            //    Debug.Log("hit point = " + hitpoint);
-            //}
-            //if (timer == timerlimit)
-            //{
-            //    timer = 0;
-            //    Instantiate(breath, playerpos, transform.rotation);
-            //}
+            else if (lightnighbreath == true)
+            {
+                ice_vfx.SetActive(false);
+                fire_vfx.SetActive(false);
+            }
+           
+        }
+        if (lightnighbreath == true)
+        {
+            playerpos = player.transform.position;
+            Vector3 fwd = transform.TransformDirection(Vector3.forward);
+
+            if (Input.GetKeyUp(KeyCode.Mouse0))
+            {
+                if (Physics.Raycast(transform.position, fwd, out RaycastHit hit, distancemax))
+                {
+                    hitpoint = hit.point;
+                    Debug.Log("hit point = " + hitpoint);
+                }
+                Instantiate(damageorb, hitpoint, Quaternion.identity);
+                damageorb.transform.localScale = testtransform;
+            }
         }
     }
 
@@ -98,10 +107,10 @@ public class BreathCode : MonoBehaviour
     }
 
     public GameObject Targeteffect2;  //the breath effect obj, used to set the transform for that
-    private void OnTriggerExit(Collider other)
-    {
-        Debug.Log("Exitdebug");
-        Targeteffect2 = other.gameObject;
-        Targeteffect2.GetComponent<breathvisualmovement>().raypos = hitpoint;
-    }
+    //private void OnTriggerExit(Collider other)
+    //{
+    //    Debug.Log("Exitdebug");
+    //    Targeteffect2 = other.gameObject;
+    //    Targeteffect2.GetComponent<breathvisualmovement>().raypos = hitpoint;
+    //}
 }
