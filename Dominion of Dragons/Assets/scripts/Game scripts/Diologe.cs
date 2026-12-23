@@ -275,7 +275,17 @@ public class Diologe : MonoBehaviour
             }
           
 
-            yield return new WaitForSeconds(true_type_delay+bonus_wait);
+            if (input2.Player.basic_attack.IsInProgress() || Input.GetMouseButton(0))
+            {
+                yield return new WaitForSeconds((true_type_delay + bonus_wait)/4);
+
+            }
+            else
+            {
+                yield return new WaitForSeconds(true_type_delay + bonus_wait);
+
+            }
+
 
 
 
@@ -538,39 +548,40 @@ public class Diologe : MonoBehaviour
         yield return null;
         yield return null;
         yield return null;
-        set_4_names("1 eyed guard", "fat guard", "scientist", "both gaurds");
+        set_4_names("one-eyed guard", "fat guard", "scientist", "both guards");
 
 
         converstaion_3_options("scientist", "" +
-              "Finally, I was beginning to wonder if you two would ever come back! *]" +
-              "You do have the egg,*-*< right?*>*]" +
+              "*<Finally*>,*- I was beginning to wonder if you two would ever come back! *]" +
+              "You do have the egg,*- right?*]" +
               "*2 Of course we got the egg!*- that was the whole reason we left, *- IDIOT! *]" +
               "*3 Hmmmm*<...*-*> good to see that you remembered that this time. *]" +
               "*2 *< WHAT?*-*> did you think we would fail or something?*]" +
               "*1 I would *<NEVER*> fail the wizard *]" +
               "*3 Oh, NEVERMIND,*- let me just put the egg in the cage where it belongs *]" +
-              "if The wizards theory is correct,*- this should give us immense power! *] " +
+              "if The wizards theory is correct,*- this should give us *<immense*>*> power!*< *] " +
               "*1 I will say,*- I expected a whole lot more fighting on this mission*]" +
               "*2 I agree,*- it feels odd to me that his dad would just give him to us so willingly *]" +
-              "*1 Perhaps it would be strange for a human,*- but it makes perfect sense for a dragon*]" +
-              "*< Dragons are selfish by nature, *-*>any dragon would give up his son up for themselves if they had the chance*]" +
+              "*1 Perhaps it would be strange for a human,*- but it makes *>perfect sense for a dragon*<*]" +
+              "*< Dragons*> are *<selfish*> by nature, *-any dragon would give up his son up for themselves if they had the chance*]" +
               "*3 I am in complete agreement with this statement,*- the dragon kingdom would benefit greatly from being ruled by our glorious wizard! *] " +
-              "he Will be more just and powerful than that coward of a king could ever dream of being!*]" +
-              "*1*!The egg is cracking!*- everyone, shut your mouths*] *!" +
-              "*1 well lookie hear,*- " + player_name + " finaly joined us.*_How are you doing,*- you ugly lizard? *]" +
+              "He will be more just and powerful than that coward of a king could ever dream of being!*]" +
+              "*1*!The egg is cracking!*- everyone, *>shut your mouths*<*] *!" +
+              "*1 well lookie hear,*- " + player_name + " finally joined us.*_ How are you doing,*- you ugly lizard? *]" +
               "*2 Are you serious?,*- his name is " + player_name + "?*_ thats the stupidest name ive ever heard!",
 
-              "*2 How pitiful,*- you think your father cares about you? *] he abounded you!*_ in fact,*- he's the reason you're here! *]*E",
-              "*2 Oh look!*- The lizard can talk!*_ too bad he has a big Mouth.*]*1 we won't tell you anything,*- you're our test subject and nothing more! *]*E",
+              "*2 How pitiful,*- you think your family cares about you? *] you father is the reason you're here in the first place!*_ nobody is coming to get you.*] just face it, you'll *<NEVER*> escape*]*E",
+              "*2 Oh look!*- The lizard can talk!*_ Too bad he has a big mouth.*]*1 we won't tell you anything,*- you're our test subject and nothing more! *]*E",
               "*4 Hahhahahahhahahahhhahhaa *]" +
               "*2 You think you're tough or cool or something?*] my grandma could yell louder than that! *]*E",
 
-              "Shut up! my daddy will save me and beat you up!",
-              "Where am i? Why'd you put me here!",
+              "Shut up! my family will save me and beat you up!",
+              "Where am I? Why'd you put me here!",
               "*Roar at them as loud as possible*"
 
 
             );
+
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
