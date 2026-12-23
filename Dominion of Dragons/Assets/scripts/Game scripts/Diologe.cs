@@ -538,7 +538,7 @@ public class Diologe : MonoBehaviour
         yield return null;
         yield return null;
         yield return null;
-        set_4_names("1 eyed guard", "fat guard", "scientist", "both gaurds");
+        set_4_names("guard 1", "guard 2", "scientist", "both gaurds");
 
 
         converstaion_3_options("scientist", "" +
@@ -560,12 +560,12 @@ public class Diologe : MonoBehaviour
               "*1 well lookie hear,*- " + player_name + " finaly joined us.*_ How are you doing,*- you ugly lizard? *]" +
               "*2 Are you serious?,*- his name is " + player_name + "?*_ thats the stupidest name ive ever heard!",
 
-              "*2 How pitiful,*- you think your father cares about you? *] he abounded you!*_ in fact,*- he's the reason you're here! *]*E",
+              "*2 How pitiful,*- you think your famaly cares about you? *] you father is the reason you're here in the first place!*_ nobody is comeing to get you*] just face it, you'll never escape*]*E",
               "*2 Oh look!*- The lizard can talk!*_ too bad he has a big Mouth.*]*1 we won't tell you anything,*- you're our test subject and nothing more! *]*E",
               "*4 Hahhahahahhahahahhhahhaa *]" +
               "*2 You think you're tough or cool or something?*] my grandma could yell louder than that! *]*E",
 
-              "Shut up! my daddy will save me and beat you up!",
+              "Shut up! my family will save me and beat you up!",
               "Where am i? Why'd you put me here!",
               "*Roar at them as loud as possible*"
 
