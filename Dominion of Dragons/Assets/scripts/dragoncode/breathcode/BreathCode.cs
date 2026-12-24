@@ -61,7 +61,22 @@ public class BreathCode : MonoBehaviour
         {
             damagecollider.SetActive(true);
             player_stats.stanima_breath = Mathf.Clamp(player_stats.stanima_breath- (Time.deltaTime * 12),0,player_stats.stanima_breath_max);
-            player_stats.stanima_rechargeing = 2;
+
+            if (player_stats.stanima_breath == 0)
+            {
+                player_stats.stanima_rechargeing = 6;
+
+            }
+            else if (player_stats.stanima_breath < player_stats.stanima_breath_max * 0.25)
+            {
+
+                player_stats.stanima_rechargeing = 3;
+            }
+            else
+            {
+                player_stats.stanima_rechargeing = 1.5f;
+
+            }
             if (iceBreath == true)
             {
                 ice_vfx.SetActive(true);

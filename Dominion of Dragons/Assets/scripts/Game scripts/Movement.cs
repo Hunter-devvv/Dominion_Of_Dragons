@@ -89,6 +89,8 @@ public class Movement : MonoBehaviour
 
     public bool energy_draining = false;
 
+    public int netted = 0;
+
     public GameObject data_object;
     public Data_save data_script;
 
@@ -511,7 +513,7 @@ public class Movement : MonoBehaviour
 
                             if (player_hitbox.collideing > 0 && falling == 0 && energy_draining == false)
                             {
-                                stanima -= Time.deltaTime * STANIMA_walk_multiplier;
+                                stanima -= (Time.deltaTime * STANIMA_walk_multiplier*(1/((netted*1)+1)) );
 
                             }
 
@@ -589,7 +591,7 @@ public class Movement : MonoBehaviour
 
                             if (player_hitbox.collideing > 0 && falling == 0 && energy_draining == false)
                             {
-                                stanima -= Time.deltaTime * STANIMA_walk_multiplier;
+                                stanima -= Time.deltaTime * STANIMA_walk_multiplier * (1 / ((netted * 1) + 1));
 
                             }
 
@@ -602,7 +604,7 @@ public class Movement : MonoBehaviour
 
                             if (player_hitbox.collideing > 0 && falling == 0 && energy_draining == false)
                             {
-                                stanima -= Time.deltaTime * STANIMA_walk_multiplier;
+                                stanima -= Time.deltaTime * STANIMA_walk_multiplier * (1 / ((netted * 1) + 1));
 
                             }
 
@@ -692,7 +694,7 @@ public class Movement : MonoBehaviour
 
                             if (player_hitbox.collideing > 0 && falling == 0 && energy_draining == false)
                             {
-                                stanima -= Time.deltaTime * STANIMA_walk_multiplier;
+                                stanima -= Time.deltaTime * STANIMA_walk_multiplier * (1 / ((netted * 1) + 1));
 
                             }
 
@@ -706,7 +708,7 @@ public class Movement : MonoBehaviour
 
                         if (player_hitbox.collideing > 0 && falling == 0 && energy_draining == false)
                         {
-                            stanima -= (Time.deltaTime) * STANIMA_stand_multiplier;
+                            stanima -= (Time.deltaTime) * STANIMA_stand_multiplier * (1 / ((netted * 1) + 1));
 
                         }
 
@@ -1229,7 +1231,7 @@ public class Movement : MonoBehaviour
                     {
                         if (just_switched <= 0)
                         {
-                            stanima -= Time.deltaTime * STANIMA_glide_multiplier;
+                            stanima -= Time.deltaTime * STANIMA_glide_multiplier * (1 / ((netted * 1) + 1));
 
                         }
                         else

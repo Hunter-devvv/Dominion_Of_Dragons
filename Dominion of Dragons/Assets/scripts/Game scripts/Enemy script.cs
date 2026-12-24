@@ -16,6 +16,7 @@ public class Enemy_script : MonoBehaviour
 
      public Rigidbody player;
 
+
     public stats player_stats;
 
     public Movement player_movement;
@@ -386,7 +387,7 @@ arrow.SetActive(true);
 
 
 
-        if (see_player == true && stunned == false && is_alive == true)
+        if (see_player == true && stunned == false && is_alive == true && player_stats.Hached == true)
         {
 
         //attacks start
@@ -453,7 +454,7 @@ arrow.SetActive(true);
             //movement start
 
             float finalspeed = speed * (1 - Frozen);
-            if (player_movement.mode == 'w' && standing_guard == false && stunned == false && is_alive==true)
+            if (player_movement.mode == 'w' && standing_guard == false && stunned == false && is_alive==true && player_stats.Hached == true) 
             {
                 switch (type)
                 {

@@ -13,6 +13,8 @@ public class stats : MonoBehaviour
 
     public int skill_points = 0;
 
+    public Movement player_movement;
+
     public float stanima_breath = 100;
     public float stanima_breath_max = 100;
 
@@ -29,6 +31,8 @@ public class stats : MonoBehaviour
     public bool dead = false;
 
     public float stanima_rechargeing=0;
+
+    
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -94,7 +98,7 @@ public class stats : MonoBehaviour
         {
             health = Mathf.Clamp(health + ((Time.deltaTime * 1.2f) * (health_max / 100)), 0, health_max);
         }
-        if (stanima_breath < stanima_breath_max)
+        if (stanima_breath < stanima_breath_max && player_movement.energy_draining==false )
         {
             if (stanima_rechargeing > 0)
             {
